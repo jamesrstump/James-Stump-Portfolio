@@ -3,6 +3,22 @@ import React, { useState, useEffect, useRef } from 'react';
 // Base64 encoded placeholder image
 const PLACEHOLDER_IMAGE = 'data:image/webp;base64,UklGRkIEAABXRUJQVlA4WAoAAAAwAAAALwAALwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBILgEAAA2AUG1b3earg99BmYLgoNRBqqBUAZsCQMESBRcFjYMlDqiCUQc46L2B/1RAREwAllNdCUkExBhOU0RhMkripRCyUqmdYgEyGoulUZOPuaxGXm17n0Uckd/tt3HZ/hslxdGPS+wXylIX/Ht2heLu4t+pJRi6/+GVsGDZNPHFH3hSt3tmwVXW7kFoNjBDAmDBl3QDCMUIZkhQ4Ey6gWGFzSyIlwoKzGvJTVbchOBWsSN8OiT6cDFIbuc1s1OQzMJYM5tSUKwCMG9YtUCjidMEpMEw6gGg0cTHP6TBsPF46mrJJPbPsOuIRdrhZWx/WRzwZn+2DDzeditbzF/egzt1VCT9YPHoj6JAOCBj3GqbK7Uj8rrB7XOktkf26GZl5IJp7lE0Tm1SshICSCmcw4jlVlA4IB4BAABQBwCdASowADAAPlEmj0YjoiEhI4gAcAoJaQAM5OugOeszBPKv/D9T/qgegAogaXNhUfj4ry3gFfDutS6nqSTZ3AQAAP753YJSJ1BzQNHs+lIg/f9Y1gyNXgwO4teAsX8B4785pzJ/3PtUvyIB3AxnzZ5Y8yej//HPJN9X+xtoJJ5FS/2k90bVhIVAI2LjotbXLTAHo30jCrKrcCcreF9e9vJZgQKtvrIuzhR56f9PU1x3lWpcX97UqEf02mv5Ko/bpkYSWO9ew4Lx52U4ENiQCygY10mnxp+mVziDqrOjDLPKzxh3waTtZvkz/UktS2Fdcv2xrhYMJSrdDNsK0bupoBVtAE76EueolKt0Mv7UhNCuM3OyPplqrPbpAAAA';
 
+// Work page images - Import your images here
+// Example: import googleHero from './assets/images/work/google-hero.jpg';
+// For now, we'll use placeholder paths that you can replace with actual imports
+const WORK_IMAGES = {
+  google: {
+    hero: null, // Replace with: import googleHero from './assets/images/work/google-hero.jpg';
+    left: null, // Replace with: import googleLeft from './assets/images/work/google-left.jpg';
+    right: null, // Replace with: import googleRight from './assets/images/work/google-right.jpg';
+  },
+  puma: {
+    hero: null, // Replace with: import pumaHero from './assets/images/work/puma-hero.jpg';
+    left: null, // Replace with: import pumaLeft from './assets/images/work/puma-left.jpg';
+    right: null, // Replace with: import pumaRight from './assets/images/work/puma-right.jpg';
+  },
+};
+
 
 const LogoSVG = () => (
   <svg width="100%" height="100%" viewBox="0 0 1260 208" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMin meet">
@@ -59,6 +75,7 @@ export default function AgencyHomepage() {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isNavCompact, setIsNavCompact] = useState(false);
   const projectsRef = useRef(null);
+  const navRef = useRef(null);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -91,9 +108,10 @@ export default function AgencyHomepage() {
     }
 
     const handleScroll = () => {
-      if (projectsRef.current) {
+      if (projectsRef.current && navRef.current) {
         const projectsTop = projectsRef.current.getBoundingClientRect().top;
-        setIsNavCompact(projectsTop <= 50);
+        const navHeight = navRef.current.getBoundingClientRect().height;
+        setIsNavCompact(projectsTop <= navHeight);
       }
     };
 
@@ -166,17 +184,19 @@ export default function AgencyHomepage() {
       )}
       {/* Desktop Navigation */}
       {!isMobile && (
-        <nav style={{
-          position: 'fixed',
-          top: '0',
-          left: '0',
-          right: '0',
-          padding: isNavCompact ? '10px 20px' : '10px',
-          display: 'flex',
-          gap: '5px',
-          zIndex: 100,
-          transition: 'padding 0.3s ease',
-        }}>
+        <nav 
+          ref={navRef}
+          style={{
+            position: 'fixed',
+            top: '0',
+            left: '0',
+            right: '0',
+            padding: isNavCompact ? '10px 20px' : '10px',
+            display: 'flex',
+            gap: '5px',
+            zIndex: 100,
+            transition: 'padding 0.3s ease',
+          }}>
           {/* Work Tab - 25% when inactive, 50% when active */}
           <button
             onMouseEnter={() => setIsHoveringClickable(true)}
@@ -543,8 +563,36 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
               aspectRatio: '1260 / 710',
               backgroundColor: 'black',
               borderRadius: '5px',
+              overflow: 'hidden',
+              position: 'relative',
             }} 
-          />
+          >
+            {WORK_IMAGES.google.hero ? (
+              <img 
+                src={WORK_IMAGES.google.hero}
+                alt="Google project hero"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  display: 'block',
+                }}
+              />
+            ) : (
+              <div style={{
+                width: '100%',
+                height: '100%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'white',
+                fontSize: '14px',
+                opacity: 0.5,
+              }}>
+                Google Hero Image
+              </div>
+            )}
+          </div>
 
           {/* Split Left */}
           <div 
@@ -554,8 +602,36 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
               aspectRatio: '625 / 516',
               backgroundColor: 'black',
               borderRadius: '5px',
+              overflow: 'hidden',
+              position: 'relative',
             }} 
-          />
+          >
+            {WORK_IMAGES.google.left ? (
+              <img 
+                src={WORK_IMAGES.google.left}
+                alt="Google project left"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  display: 'block',
+                }}
+              />
+            ) : (
+              <div style={{
+                width: '100%',
+                height: '100%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'white',
+                fontSize: '14px',
+                opacity: 0.5,
+              }}>
+                Google Left
+              </div>
+            )}
+          </div>
 
           {/* Split Right */}
           <div 
@@ -565,8 +641,36 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
               aspectRatio: '625 / 516',
               backgroundColor: 'black',
               borderRadius: '5px',
+              overflow: 'hidden',
+              position: 'relative',
             }} 
-          />
+          >
+            {WORK_IMAGES.google.right ? (
+              <img 
+                src={WORK_IMAGES.google.right}
+                alt="Google project right"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  display: 'block',
+                }}
+              />
+            ) : (
+              <div style={{
+                width: '100%',
+                height: '100%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'white',
+                fontSize: '14px',
+                opacity: 0.5,
+              }}>
+                Google Right
+              </div>
+            )}
+          </div>
         </section>
 
         {/* Second Showcase Grid - Puma */}
@@ -591,8 +695,36 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
               aspectRatio: '1260 / 710',
               backgroundColor: '#1F1F24',
               borderRadius: '5px',
+              overflow: 'hidden',
+              position: 'relative',
             }} 
-          />
+          >
+            {WORK_IMAGES.puma.hero ? (
+              <img 
+                src={WORK_IMAGES.puma.hero}
+                alt="Puma project hero"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  display: 'block',
+                }}
+              />
+            ) : (
+              <div style={{
+                width: '100%',
+                height: '100%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'white',
+                fontSize: '14px',
+                opacity: 0.5,
+              }}>
+                Puma Hero Image
+              </div>
+            )}
+          </div>
 
           {/* Split Left */}
           <div 
@@ -602,8 +734,36 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
               aspectRatio: '625 / 516',
               backgroundColor: '#1F1F24',
               borderRadius: '5px',
+              overflow: 'hidden',
+              position: 'relative',
             }} 
-          />
+          >
+            {WORK_IMAGES.puma.left ? (
+              <img 
+                src={WORK_IMAGES.puma.left}
+                alt="Puma project left"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  display: 'block',
+                }}
+              />
+            ) : (
+              <div style={{
+                width: '100%',
+                height: '100%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'white',
+                fontSize: '14px',
+                opacity: 0.5,
+              }}>
+                Puma Left
+              </div>
+            )}
+          </div>
 
           {/* Split Right */}
           <div 
@@ -613,8 +773,36 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
               aspectRatio: '625 / 516',
               backgroundColor: '#1F1F24',
               borderRadius: '5px',
+              overflow: 'hidden',
+              position: 'relative',
             }} 
-          />
+          >
+            {WORK_IMAGES.puma.right ? (
+              <img 
+                src={WORK_IMAGES.puma.right}
+                alt="Puma project right"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  display: 'block',
+                }}
+              />
+            ) : (
+              <div style={{
+                width: '100%',
+                height: '100%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'white',
+                fontSize: '14px',
+                opacity: 0.5,
+              }}>
+                Puma Right
+              </div>
+            )}
+          </div>
         </section>
       </div>
     </>
