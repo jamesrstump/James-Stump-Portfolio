@@ -1,23 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
+import googleLogo from './assets/images/partners/client-google.png';
+import teamPlaceholder from './assets/images/team/James Stump : Design.png';
 
 // Base64 encoded placeholder image
 const PLACEHOLDER_IMAGE = 'data:image/webp;base64,UklGRkIEAABXRUJQVlA4WAoAAAAwAAAALwAALwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBILgEAAA2AUG1b3earg99BmYLgoNRBqqBUAZsCQMESBRcFjYMlDqiCUQc46L2B/1RAREwAllNdCUkExBhOU0RhMkripRCyUqmdYgEyGoulUZOPuaxGXm17n0Uckd/tt3HZ/hslxdGPS+wXylIX/Ht2heLu4t+pJRi6/+GVsGDZNPHFH3hSt3tmwVXW7kFoNjBDAmDBl3QDCMUIZkhQ4Ey6gWGFzSyIlwoKzGvJTVbchOBWsSN8OiT6cDFIbuc1s1OQzMJYM5tSUKwCMG9YtUCjidMEpMEw6gGg0cTHP6TBsPF46mrJJPbPsOuIRdrhZWx/WRzwZn+2DDzeditbzF/egzt1VCT9YPHoj6JAOCBj3GqbK7Uj8rrB7XOktkf26GZl5IJp7lE0Tm1SshICSCmcw4jlVlA4IB4BAABQBwCdASowADAAPlEmj0YjoiEhI4gAcAoJaQAM5OugOeszBPKv/D9T/qgegAogaXNhUfj4ry3gFfDutS6nqSTZ3AQAAP753YJSJ1BzQNHs+lIg/f9Y1gyNXgwO4teAsX8B4785pzJ/3PtUvyIB3AxnzZ5Y8yej//HPJN9X+xtoJJ5FS/2k90bVhIVAI2LjotbXLTAHo30jCrKrcCcreF9e9vJZgQKtvrIuzhR56f9PU1x3lWpcX97UqEf02mv5Ko/bpkYSWO9ew4Lx52U4ENiQCygY10mnxp+mVziDqrOjDLPKzxh3waTtZvkz/UktS2Fdcv2xrhYMJSrdDNsK0bupoBVtAE76EueolKt0Mv7UhNCuM3OyPplqrPbpAAAA';
-
-// Work page images - Import your images here
-// Example: import googleHero from './assets/images/work/google-hero.jpg';
-// For now, we'll use placeholder paths that you can replace with actual imports
-const WORK_IMAGES = {
-  google: {
-    hero: null, // Replace with: import googleHero from './assets/images/work/google-hero.jpg';
-    left: null, // Replace with: import googleLeft from './assets/images/work/google-left.jpg';
-    right: null, // Replace with: import googleRight from './assets/images/work/google-right.jpg';
-  },
-  puma: {
-    hero: null, // Replace with: import pumaHero from './assets/images/work/puma-hero.jpg';
-    left: null, // Replace with: import pumaLeft from './assets/images/work/puma-left.jpg';
-    right: null, // Replace with: import pumaRight from './assets/images/work/puma-right.jpg';
-  },
-};
 
 
 const LogoSVG = () => (
@@ -140,7 +126,7 @@ export default function AgencyHomepage() {
 
   return (
     <div style={{
-      backgroundColor: '#fafafa',
+      backgroundColor: '#ffffff',
       minHeight: '100vh',
       width: '100%',
       fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif",
@@ -172,10 +158,10 @@ export default function AgencyHomepage() {
         }}>
           {isHoveringProject && (
             <span style={{
-              fontSize: '13px',
-              fontWeight: '500',
+              fontSize: '14px',
+              fontWeight: '400',
               color: 'black',
-              letterSpacing: '-0.15px',
+              letterSpacing: '-0.1px',
             }}>
               {hoveredProject}
             </span>
@@ -203,6 +189,7 @@ export default function AgencyHomepage() {
             onMouseLeave={() => setIsHoveringClickable(false)}
             onClick={() => handleTabClick('work')}
             style={{
+              font: 'inherit',
               width: activeTab === 'work' ? '50%' : '25%',
               backgroundColor: 'rgba(239, 237, 233, 0.6)',
               backdropFilter: 'blur(20px)',
@@ -215,10 +202,10 @@ export default function AgencyHomepage() {
             }}
           >
             <span style={{
-              fontSize: '13px',
-              fontWeight: '500',
+              fontSize: '14px',
+              fontWeight: '400',
               color: activeTab === 'work' ? 'black' : '#777',
-              letterSpacing: '-0.15px',
+              letterSpacing: '-0.1px',
             }}>
               Work
             </span>
@@ -230,6 +217,7 @@ export default function AgencyHomepage() {
             onMouseLeave={() => setIsHoveringClickable(false)}
             onClick={() => handleTabClick('about')}
             style={{
+              font: 'inherit',
               width: activeTab === 'about' ? '50%' : '25%',
               backgroundColor: 'rgba(239, 237, 233, 0.6)',
               backdropFilter: 'blur(20px)',
@@ -242,10 +230,10 @@ export default function AgencyHomepage() {
             }}
           >
             <span style={{
-              fontSize: '13px',
-              fontWeight: '500',
+              fontSize: '14px',
+              fontWeight: '400',
               color: activeTab === 'about' ? 'black' : '#777',
-              letterSpacing: '-0.15px',
+              letterSpacing: '-0.1px',
             }}>
               About
             </span>
@@ -263,6 +251,7 @@ export default function AgencyHomepage() {
             <button
               onClick={() => handleTabClick('contact')}
               style={{
+                font: 'inherit',
                 width: '100%',
                 backgroundColor: 'rgba(239, 237, 233, 0.6)',
                 backdropFilter: 'blur(20px)',
@@ -274,10 +263,10 @@ export default function AgencyHomepage() {
               }}
             >
               <span style={{
-                fontSize: '13px',
-                fontWeight: '500',
+                fontSize: '14px',
+                fontWeight: '400',
                 color: '#777',
-                letterSpacing: '-0.15px',
+                letterSpacing: '-0.1px',
               }}>
                 Contact
               </span>
@@ -303,7 +292,9 @@ export default function AgencyHomepage() {
                   href="mailto:hello@thisplace.com" 
                   style={{
                     display: 'block',
-                    fontSize: '13px',
+                    fontSize: '14px',
+                    fontWeight: '400',
+                    letterSpacing: '-0.1px',
                     color: '#777',
                     textDecoration: 'none',
                     marginBottom: '5px',
@@ -318,7 +309,9 @@ export default function AgencyHomepage() {
                   href="mailto:careers@thisplace.com" 
                   style={{
                     display: 'block',
-                    fontSize: '13px',
+                    fontSize: '14px',
+                    fontWeight: '400',
+                    letterSpacing: '-0.1px',
                     color: '#777',
                     textDecoration: 'none',
                     cursor: 'none',
@@ -350,7 +343,9 @@ export default function AgencyHomepage() {
             }}>
               <a href="mailto:hello@thisplace.com" style={{
                 display: 'block',
-                fontSize: '13px',
+                fontSize: '14px',
+                fontWeight: '400',
+                letterSpacing: '-0.1px',
                 color: '#777',
                 textDecoration: 'none',
                 marginBottom: '5px',
@@ -359,7 +354,9 @@ export default function AgencyHomepage() {
               </a>
               <a href="mailto:careers@thisplace.com" style={{
                 display: 'block',
-                fontSize: '13px',
+                fontSize: '14px',
+                fontWeight: '400',
+                letterSpacing: '-0.1px',
                 color: '#777',
                 textDecoration: 'none',
               }}>
@@ -380,6 +377,7 @@ export default function AgencyHomepage() {
             <button
               onClick={() => handleTabClick('work')}
               style={{
+                font: 'inherit',
                 flex: 1,
                 backgroundColor: 'rgba(239, 237, 233, 0.6)',
                 backdropFilter: 'blur(20px)',
@@ -391,10 +389,10 @@ export default function AgencyHomepage() {
               }}
             >
               <span style={{
-                fontSize: '13px',
-                fontWeight: '500',
+                fontSize: '14px',
+                fontWeight: '400',
                 color: activeTab === 'work' ? 'black' : '#777',
-                letterSpacing: '-0.15px',
+                letterSpacing: '-0.1px',
               }}>
                 Work
               </span>
@@ -403,6 +401,7 @@ export default function AgencyHomepage() {
             <button
               onClick={() => handleTabClick('about')}
               style={{
+                font: 'inherit',
                 flex: 1,
                 backgroundColor: 'rgba(239, 237, 233, 0.6)',
                 backdropFilter: 'blur(20px)',
@@ -414,10 +413,10 @@ export default function AgencyHomepage() {
               }}
             >
               <span style={{
-                fontSize: '13px',
-                fontWeight: '500',
+                fontSize: '14px',
+                fontWeight: '400',
                 color: activeTab === 'about' ? 'black' : '#777',
-                letterSpacing: '-0.15px',
+                letterSpacing: '-0.1px',
               }}>
                 About
               </span>
@@ -426,6 +425,7 @@ export default function AgencyHomepage() {
             <button
               onClick={() => handleTabClick('contact')}
               style={{
+                font: 'inherit',
                 flex: 1,
                 backgroundColor: 'rgba(239, 237, 233, 0.6)',
                 backdropFilter: 'blur(20px)',
@@ -437,10 +437,10 @@ export default function AgencyHomepage() {
               }}
             >
               <span style={{
-                fontSize: '13px',
-                fontWeight: '500',
+                fontSize: '14px',
+                fontWeight: '400',
                 color: '#777',
-                letterSpacing: '-0.15px',
+                letterSpacing: '-0.1px',
               }}>
                 Contact
               </span>
@@ -513,10 +513,10 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
         }}
       >
         <p style={{
-          fontSize: '15px',
+          fontSize: '14px',
           color: '#777',
-          fontWeight: '500',
-          letterSpacing: '-0.15px',
+          fontWeight: '400',
+          letterSpacing: '-0.1px',
           margin: 0,
         }}>
           A strategy and design company<br />
@@ -563,36 +563,8 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
               aspectRatio: '1260 / 710',
               backgroundColor: 'black',
               borderRadius: '5px',
-              overflow: 'hidden',
-              position: 'relative',
             }} 
-          >
-            {WORK_IMAGES.google.hero ? (
-              <img 
-                src={WORK_IMAGES.google.hero}
-                alt="Google project hero"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  display: 'block',
-                }}
-              />
-            ) : (
-              <div style={{
-                width: '100%',
-                height: '100%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'white',
-                fontSize: '14px',
-                opacity: 0.5,
-              }}>
-                Google Hero Image
-              </div>
-            )}
-          </div>
+          />
 
           {/* Split Left */}
           <div 
@@ -602,36 +574,8 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
               aspectRatio: '625 / 516',
               backgroundColor: 'black',
               borderRadius: '5px',
-              overflow: 'hidden',
-              position: 'relative',
             }} 
-          >
-            {WORK_IMAGES.google.left ? (
-              <img 
-                src={WORK_IMAGES.google.left}
-                alt="Google project left"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  display: 'block',
-                }}
-              />
-            ) : (
-              <div style={{
-                width: '100%',
-                height: '100%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'white',
-                fontSize: '14px',
-                opacity: 0.5,
-              }}>
-                Google Left
-              </div>
-            )}
-          </div>
+          />
 
           {/* Split Right */}
           <div 
@@ -641,36 +585,8 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
               aspectRatio: '625 / 516',
               backgroundColor: 'black',
               borderRadius: '5px',
-              overflow: 'hidden',
-              position: 'relative',
             }} 
-          >
-            {WORK_IMAGES.google.right ? (
-              <img 
-                src={WORK_IMAGES.google.right}
-                alt="Google project right"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  display: 'block',
-                }}
-              />
-            ) : (
-              <div style={{
-                width: '100%',
-                height: '100%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'white',
-                fontSize: '14px',
-                opacity: 0.5,
-              }}>
-                Google Right
-              </div>
-            )}
-          </div>
+          />
         </section>
 
         {/* Second Showcase Grid - Puma */}
@@ -695,36 +611,8 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
               aspectRatio: '1260 / 710',
               backgroundColor: '#1F1F24',
               borderRadius: '5px',
-              overflow: 'hidden',
-              position: 'relative',
             }} 
-          >
-            {WORK_IMAGES.puma.hero ? (
-              <img 
-                src={WORK_IMAGES.puma.hero}
-                alt="Puma project hero"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  display: 'block',
-                }}
-              />
-            ) : (
-              <div style={{
-                width: '100%',
-                height: '100%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'white',
-                fontSize: '14px',
-                opacity: 0.5,
-              }}>
-                Puma Hero Image
-              </div>
-            )}
-          </div>
+          />
 
           {/* Split Left */}
           <div 
@@ -734,36 +622,8 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
               aspectRatio: '625 / 516',
               backgroundColor: '#1F1F24',
               borderRadius: '5px',
-              overflow: 'hidden',
-              position: 'relative',
             }} 
-          >
-            {WORK_IMAGES.puma.left ? (
-              <img 
-                src={WORK_IMAGES.puma.left}
-                alt="Puma project left"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  display: 'block',
-                }}
-              />
-            ) : (
-              <div style={{
-                width: '100%',
-                height: '100%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'white',
-                fontSize: '14px',
-                opacity: 0.5,
-              }}>
-                Puma Left
-              </div>
-            )}
-          </div>
+          />
 
           {/* Split Right */}
           <div 
@@ -773,36 +633,8 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
               aspectRatio: '625 / 516',
               backgroundColor: '#1F1F24',
               borderRadius: '5px',
-              overflow: 'hidden',
-              position: 'relative',
             }} 
-          >
-            {WORK_IMAGES.puma.right ? (
-              <img 
-                src={WORK_IMAGES.puma.right}
-                alt="Puma project right"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  display: 'block',
-                }}
-              />
-            ) : (
-              <div style={{
-                width: '100%',
-                height: '100%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'white',
-                fontSize: '14px',
-                opacity: 0.5,
-              }}>
-                Puma Right
-              </div>
-            )}
-          </div>
+          />
         </section>
       </div>
     </>
@@ -846,14 +678,6 @@ function AboutContent({ isMobile }) {
     { id: 25, name: 'Cass Morgan', department: 'Creative' },
     { id: 26, name: 'Mackenzie Conrad', department: 'Design' },
     { id: 27, name: 'Lynette Webb', department: 'Production' },
-    { id: 28, name: 'Dusan Hamlin', department: 'Strategy' },
-    { id: 29, name: 'Mia DiMaio', department: 'Design' },
-    { id: 30, name: 'Virgilio Jarrín', department: 'Creative' },
-    { id: 31, name: 'Kai Mao', department: 'Development' },
-    { id: 32, name: 'Sid Biswas', department: 'Strategy' },
-    { id: 33, name: 'Chris Ennis', department: 'Design' },
-    { id: 34, name: 'Pixelated Jane', department: 'Creative' },
-    { id: 35, name: 'Perry Ellis', department: 'Strategy' },
   ];
 
   const handleMemberHover = (member) => {
@@ -871,8 +695,9 @@ function AboutContent({ isMobile }) {
       gap: '10px',
       paddingBottom: '40px',
     }}>
-      {/* Hero Section */}
-      <div 
+      {/* Introduction Section */}
+      <section 
+        id="introduction"
         ref={heroRef}
         style={{
           gridColumn: isMobile ? '1' : '2 / 5',
@@ -885,13 +710,13 @@ function AboutContent({ isMobile }) {
         }}
       >
         <p style={{
-          fontSize: '12px',
+          fontSize: '14px',
           color: '#777',
-          fontWeight: '500',
+          fontWeight: '400',
           letterSpacing: '-0.1px',
           lineHeight: '1.4',
           margin: 0,
-          maxWidth: '288px',
+          maxWidth: '320px',
         }}>
           Small team. Smart moves. Big impact. We work alongside your team, make the thinking tangible, and build foundations that others can scale.
         </p>
@@ -899,7 +724,7 @@ function AboutContent({ isMobile }) {
         {/* Hero Video/Image */}
         <div style={{
           width: '100%',
-          aspectRatio: '945 / 533',
+          aspectRatio: isMobile ? '9 / 16' : '945 / 533',
           backgroundColor: 'black',
           borderRadius: '5px',
           overflow: 'hidden',
@@ -909,17 +734,18 @@ function AboutContent({ isMobile }) {
         }}>
           <span style={{
             color: 'white',
-            fontSize: '48px',
-            fontWeight: '600',
-            letterSpacing: '-1px',
+            fontSize: '14px',
+            fontWeight: '400',
+            letterSpacing: '-0.1px',
           }}>
             This Place.
           </span>
         </div>
-      </div>
+      </section>
 
       {/* Partners Section */}
-      <div 
+      <section 
+        id="partners"
         ref={partnersRef}
         style={{
           gridColumn: isMobile ? '1' : '2 / 5',
@@ -933,9 +759,9 @@ function AboutContent({ isMobile }) {
         }}
       >
         <p style={{
-          fontSize: '12px',
+          fontSize: '14px',
           color: '#777',
-          fontWeight: '500',
+          fontWeight: '400',
           letterSpacing: '-0.1px',
           lineHeight: '1.4',
           margin: 0,
@@ -946,17 +772,16 @@ function AboutContent({ isMobile }) {
         {/* Client Logos - Horizontal Row */}
         <div style={{
           display: 'flex',
-          gap: '4px',
+          gap: '12px',
           flexWrap: 'wrap',
         }}>
-          {[1,2,3,4,5,6,7].map((i) => (
+          {[1,2,3,4,5,6].map((i) => (
             <div 
               key={i} 
               style={{
-                flex: '1 1 0',
-                minWidth: '0',
+                width: '114px',
                 height: '114px',
-                backgroundColor: '#f3f5f6',
+                backgroundColor: 'white',
                 borderRadius: '5px',
                 display: 'flex',
                 alignItems: 'center',
@@ -964,14 +789,27 @@ function AboutContent({ isMobile }) {
                 opacity: partnersVisible ? 1 : 0,
                 transform: partnersVisible ? 'translateY(0)' : 'translateY(20px)',
                 transition: `opacity 0.6s ease ${0.3 + i * 0.05}s, transform 0.6s ease ${0.3 + i * 0.05}s`,
+                overflow: 'hidden',
               }}
-            />
+            >
+              <img 
+                src={googleLogo}
+                alt={`Partner logo ${i}`}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'contain',
+                  padding: '16px',
+                }}
+              />
+            </div>
           ))}
         </div>
-      </div>
+      </section>
 
       {/* Services Section */}
-      <div 
+      <section 
+        id="services"
         ref={servicesRef}
         style={{
           gridColumn: isMobile ? '1' : '2 / 5',
@@ -985,9 +823,9 @@ function AboutContent({ isMobile }) {
         }}
       >
         <p style={{
-          fontSize: '12px',
+          fontSize: '14px',
           color: '#777',
-          fontWeight: '500',
+          fontWeight: '400',
           letterSpacing: '-0.1px',
           lineHeight: '1.4',
           margin: 0,
@@ -999,110 +837,122 @@ function AboutContent({ isMobile }) {
         {/* Services Columns */}
         <div style={{
           display: 'flex',
-          gap: '16px',
-          marginTop: '0',
+          gap: '24px',
+          marginTop: '24px',
         }}>
-          {/* We Shape Column */}
+          {/* A partner to plan your future Column */}
           <div style={{
             flex: 1,
-            borderTop: '1px solid #e0e0e0',
-            paddingTop: '24px',
+            maxWidth: '360px',
           }}>
             <p style={{
-              fontSize: '12px',
+              fontSize: '14px',
               color: '#777',
-              fontWeight: '500',
+              fontWeight: '400',
               letterSpacing: '-0.1px',
               lineHeight: '1.4',
-              margin: '0 0 10px 0',
+              margin: '0 0 24px 0',
             }}>
-              We shape
+              A partner to plan your future
             </p>
 
             <div style={{
               display: 'flex',
               flexDirection: 'column',
-              gap: '4px',
+              gap: '12px',
             }}>
-              <BulletItem 
-                text="Brand positioning and architecture"
+              <ServiceItem 
+                title="AI strategy"
+                body="Positioning, architecture and naming, go to market"
                 isVisible={servicesVisible}
                 delay={0.3}
               />
-              <BulletItem 
-                text="Product and experience strategy"
+              <ServiceItem 
+                title="Brand strategy"
+                body="Positioning, architecture and naming, go to market"
                 isVisible={servicesVisible}
                 delay={0.35}
               />
-              <BulletItem 
-                text="Organizational design and operating model advice"
+              <ServiceItem 
+                title="Product strategy"
+                body="New proposition and product development"
                 isVisible={servicesVisible}
                 delay={0.4}
               />
-              <BulletItem 
-                text="Evaluating marketing investment and focus"
+              <ServiceItem 
+                title="Experience strategy"
+                body="Experience visioning and ideation, service design"
                 isVisible={servicesVisible}
                 delay={0.45}
+              />
+              <ServiceItem 
+                title="Org enablement"
+                body="Organizational design, strategic planning, optimizing process"
+                isVisible={servicesVisible}
+                delay={0.5}
               />
             </div>
           </div>
 
-          {/* We Create Column */}
+          {/* A partner to bring your brand to life Column */}
           <div style={{
             flex: 1,
-            borderTop: '1px solid #e0e0e0',
-            paddingTop: '24px',
+            maxWidth: '360px',
           }}>
             <p style={{
-              fontSize: '12px',
+              fontSize: '14px',
               color: '#777',
-              fontWeight: '500',
+              fontWeight: '400',
               letterSpacing: '-0.1px',
               lineHeight: '1.4',
-              margin: '0 0 10px 0',
+              margin: '0 0 24px 0',
             }}>
-              We create
+              A partner to bring your brand to life
             </p>
 
             <div style={{
               display: 'flex',
               flexDirection: 'column',
-              gap: '4px',
+              gap: '12px',
             }}>
-              <BulletItem 
-                text="Brand positioning and architecture"
+              <ServiceItem 
+                title="Creative concepting"
+                body="Showcasing the future of the brand"
                 isVisible={servicesVisible}
                 delay={0.3}
               />
-              <BulletItem 
-                text="Product and experience strategy"
+              <ServiceItem 
+                title="Brand identity & design"
+                body="Design systems, GTM toolkits and assets"
                 isVisible={servicesVisible}
                 delay={0.35}
               />
-              <BulletItem 
-                text="Organizational design and operating model advice"
+              <ServiceItem 
+                title="Experience prototyping"
+                body="XYZ"
                 isVisible={servicesVisible}
                 delay={0.4}
               />
-              <BulletItem 
-                text="Evaluating marketing investment and focus"
+              <ServiceItem 
+                title="Customer experience design"
+                body="Digital, product and physical retail design"
                 isVisible={servicesVisible}
                 delay={0.45}
               />
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Team Section */}
-      <div 
+      <section 
+        id="team"
         ref={teamRef}
         style={{
           gridColumn: isMobile ? '1' : '2 / 5',
           marginTop: '100px',
           display: 'flex',
           flexDirection: 'column',
-          gap: '40px',
           opacity: teamVisible ? 1 : 0,
           transform: teamVisible ? 'translateY(0)' : 'translateY(40px)',
           transition: 'opacity 0.8s ease, transform 0.8s ease',
@@ -1112,15 +962,14 @@ function AboutContent({ isMobile }) {
         <div style={{
           display: 'flex',
           flexDirection: 'column',
-          gap: '16px',
         }}>
           <p style={{
-            fontSize: '12px',
+            fontSize: '14px',
             color: '#777',
-            fontWeight: '500',
+            fontWeight: '400',
             letterSpacing: '-0.1px',
             lineHeight: '1.4',
-            margin: 0,
+            margin: '0 0 16px 0',
           }}>
             Small team. Smart f#@&!$.
           </p>
@@ -1140,9 +989,10 @@ function AboutContent({ isMobile }) {
                 onFocus={() => handleMemberHover(member)}
                 onBlur={handleMemberLeave}
                 style={{
+                  font: 'inherit',
                   width: '48px',
                   height: '48px',
-                  backgroundColor: '#f3f5f6',
+                  backgroundColor: 'transparent',
                   borderRadius: '0px',
                   overflow: 'hidden',
                   opacity: teamVisible ? (hoveredMember?.id === member.id ? 0.8 : 1) : 0,
@@ -1155,7 +1005,7 @@ function AboutContent({ isMobile }) {
                 aria-label={`${member.name}, ${member.department}`}
               >
                 <img 
-                  src={PLACEHOLDER_IMAGE} 
+                  src={teamPlaceholder} 
                   alt={member.name}
                   style={{
                     width: '100%',
@@ -1171,9 +1021,7 @@ function AboutContent({ isMobile }) {
 
         {/* Team Footer */}
         <div style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '16px',
+          marginTop: '40px',
         }}>
           <div style={{
             height: '16px', // Fixed height to prevent layout shift
@@ -1182,9 +1030,9 @@ function AboutContent({ isMobile }) {
           }}>
             {hoveredMember && (
               <p style={{
-                fontSize: '12px',
+                fontSize: '14px',
                 color: 'black',
-                fontWeight: '500',
+                fontWeight: '400',
                 letterSpacing: '-0.1px',
                 lineHeight: '1.4',
                 margin: 0,
@@ -1193,27 +1041,8 @@ function AboutContent({ isMobile }) {
               </p>
             )}
           </div>
-
-          <button style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            backgroundColor: 'rgba(239, 237, 233, 0.6)',
-            backdropFilter: 'blur(20px)',
-            border: 'none',
-            borderRadius: '5px',
-            padding: '3px 10px',
-            fontSize: '10px',
-            fontWeight: '500',
-            color: '#777',
-            letterSpacing: '-0.1px',
-            cursor: isMobile ? 'pointer' : 'none',
-            alignSelf: 'flex-start',
-          }}>
-            Learn more
-          </button>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
@@ -1237,9 +1066,9 @@ function BulletItem({ text, isVisible, delay }) {
         flexShrink: 0,
       }} />
       <p style={{
-        fontSize: '12px',
+        fontSize: '14px',
         color: 'black',
-        fontWeight: '500',
+        fontWeight: '400',
         letterSpacing: '-0.1px',
         lineHeight: '1.4',
         margin: 0,
@@ -1250,24 +1079,53 @@ function BulletItem({ text, isVisible, delay }) {
   );
 }
 
+function ServiceItem({ title, body, isVisible, delay }) {
+  return (
+    <div style={{
+      opacity: isVisible ? 1 : 0,
+      transform: isVisible ? 'translateX(0)' : 'translateX(-10px)',
+      transition: `opacity 0.6s ease ${delay}s, transform 0.6s ease ${delay}s`,
+    }}>
+      <p style={{
+        fontSize: '14px',
+        color: 'black',
+        fontWeight: '500',
+        letterSpacing: '-0.1px',
+        lineHeight: '1.4',
+        margin: '0 0 4px 0',
+      }}>
+        {title}
+      </p>
+      <p style={{
+        fontSize: '14px',
+        color: '#777',
+        fontWeight: '400',
+        letterSpacing: '-0.1px',
+        lineHeight: '1.4',
+        margin: 0,
+      }}>
+        {body}
+      </p>
+    </div>
+  );
+}
+
 function Footer({ isMobile }) {
   return (
     <footer style={{
-      padding: '10px',
+      padding: '200px 10px 0 10px',
       paddingBottom: isMobile ? '120px' : '0',
-      minHeight: '200px',
       display: 'flex',
       flexDirection: 'column',
-      justifyContent: 'flex-end',
     }}>
       {/* Faded Logo - Desktop only */}
       {!isMobile && (
         <div style={{
           width: '100%',
           opacity: 0.1,
-          paddingBottom: '0',
+          lineHeight: 0,
         }}>
-          <LogoCroppedSVG />
+          <LogoSVG />
         </div>
       )}
     </footer>
