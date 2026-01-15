@@ -470,6 +470,16 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
   const [heroRef, heroVisible] = useScrollAnimation();
   const [googleRef, googleVisible] = useScrollAnimation();
   const [pumaRef, pumaVisible] = useScrollAnimation();
+  const [firstHeroImageVisible, setFirstHeroImageVisible] = useState(false);
+
+  // Animate first hero image immediately on mount
+  useEffect(() => {
+    // Small delay to ensure smooth animation
+    const timer = setTimeout(() => {
+      setFirstHeroImageVisible(true);
+    }, 100);
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleProjectsAreaEnter = () => {
     if (!isMobile) {
@@ -549,12 +559,9 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
             display: 'grid',
             gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)',
             gap: '10px',
-            opacity: googleVisible ? 1 : 0,
-            transform: googleVisible ? 'translateY(0)' : 'translateY(40px)',
-            transition: 'opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s',
           }}
         >
-          {/* Full Width */}
+          {/* Full Width - First Hero Image */}
           <div 
             onMouseEnter={() => handleProjectNameEnter('Google')}
             onMouseLeave={handleProjectNameLeave}
@@ -563,6 +570,9 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
               aspectRatio: '1260 / 710',
               backgroundColor: 'black',
               borderRadius: '5px',
+              opacity: firstHeroImageVisible ? 1 : 0,
+              transform: firstHeroImageVisible ? 'translateY(0)' : 'translateY(40px)',
+              transition: 'opacity 0.8s ease, transform 0.8s ease',
             }} 
           />
 
@@ -574,6 +584,9 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
               aspectRatio: '625 / 516',
               backgroundColor: 'black',
               borderRadius: '5px',
+              opacity: googleVisible ? 1 : 0,
+              transform: googleVisible ? 'translateY(0)' : 'translateY(40px)',
+              transition: 'opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s',
             }} 
           />
 
@@ -585,6 +598,9 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
               aspectRatio: '625 / 516',
               backgroundColor: 'black',
               borderRadius: '5px',
+              opacity: googleVisible ? 1 : 0,
+              transform: googleVisible ? 'translateY(0)' : 'translateY(40px)',
+              transition: 'opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s',
             }} 
           />
         </section>
