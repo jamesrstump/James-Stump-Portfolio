@@ -7,6 +7,9 @@ import cocaColaLogo from './assets/images/partners/partner-cokacola.png';
 import woolworthsLogo from './assets/images/partners/partner-woolworthsgroup.png';
 import teamPlaceholder from './assets/images/team/James Stump : Design.png';
 import aboutHeroVideo from './assets/videos/about/tp-about-hero.mp4?url';
+import googleHeroVideo from './assets/videos/work/Gemini/tp-gemini-hero.mp4?url';
+import googleLeftVideo from './assets/videos/work/Gemini/tp-gemini-left.mp4?url';
+import googleRightVideo from './assets/videos/work/Gemini/tp-gemini-right.mp4?url';
 
 // Video path helper - constructs paths for Vite static assets
 // Videos are optional, so paths may not resolve until files are added
@@ -33,13 +36,7 @@ const getVideoPath = (path) => {
   }
 };
 
-// Work page videos
-const googleHeroVideo = getVideoPath('./assets/videos/work/Gemini/tp-gemini-hero.mp4');
-const googleLeftVideo = getVideoPath('./assets/videos/work/Gemini/tp-gemini-left.mp4');
-const googleRightVideo = getVideoPath('./assets/videos/work/Gemini/tp-gemini-right.mp4');
-// #region agent log
-fetch('http://127.0.0.1:7242/ingest/be8946b0-485c-4360-8e03-bf7ad43606f6',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AgencyHomepage.tsx:30',message:'Gemini video paths initialized',data:{heroUrl:googleHeroVideo,leftUrl:googleLeftVideo,rightUrl:googleRightVideo},timestamp:Date.now(),sessionId:'debug-session',runId:'initial',hypothesisId:'A,B,C'})}).catch(()=>{});
-// #endregion
+// Work page videos - Puma videos still use getVideoPath for now
 const pumaHeroVideo = getVideoPath('./assets/videos/work/puma-hero.mp4');
 const pumaHeroWebm = getVideoPath('./assets/videos/work/puma-hero.webm');
 const pumaLeftVideo = getVideoPath('./assets/videos/work/puma-left.mp4');
@@ -800,7 +797,7 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
           <Video
             src={googleHeroVideo}
             aspectRatio="1260 / 710"
-            onMouseEnter={() => handleProjectNameEnter('Gemini on Android')}
+            onMouseEnter={() => handleProjectNameEnter('Google Gemini')}
             onMouseLeave={handleProjectNameLeave}
             style={{
               gridColumn: isMobile ? '1' : '1 / -1',
@@ -814,7 +811,7 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
           <Video
             src={googleLeftVideo}
             aspectRatio="625 / 710"
-            onMouseEnter={() => handleProjectNameEnter('Gemini on Android')}
+            onMouseEnter={() => handleProjectNameEnter('Google Gemini')}
             onMouseLeave={handleProjectNameLeave}
             style={{
               opacity: googleVisible ? 1 : 0,
@@ -827,7 +824,7 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
           <Video
             src={googleRightVideo}
             aspectRatio="625 / 710"
-            onMouseEnter={() => handleProjectNameEnter('Gemini on Android')}
+            onMouseEnter={() => handleProjectNameEnter('Google Gemini')}
             onMouseLeave={handleProjectNameLeave}
             style={{
               opacity: googleVisible ? 1 : 0,
