@@ -12,13 +12,23 @@ import aboutHeroVideo from './assets/videos/about/tp-about-hero.mp4?url';
 // Videos are optional, so paths may not resolve until files are added
 // This function creates proper asset URLs that Vite can serve
 const getVideoPath = (path) => {
+  // #region agent log
+  fetch('http://127.0.0.1:7242/ingest/be8946b0-485c-4360-8e03-bf7ad43606f6',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AgencyHomepage.tsx:14',message:'getVideoPath called',data:{inputPath:path,importMetaUrl:import.meta.url},timestamp:Date.now(),sessionId:'debug-session',runId:'initial',hypothesisId:'A,B,C'})}).catch(()=>{});
+  // #endregion
   try {
     // In Vite, use new URL with import.meta.url for static assets in src/
     // This creates a proper URL that Vite's dev server and build can handle
-    return new URL(path, import.meta.url).href;
+    const url = new URL(path, import.meta.url).href;
+    // #region agent log
+    fetch('http://127.0.0.1:7242/ingest/be8946b0-485c-4360-8e03-bf7ad43606f6',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AgencyHomepage.tsx:19',message:'getVideoPath success',data:{inputPath:path,resultUrl:url},timestamp:Date.now(),sessionId:'debug-session',runId:'initial',hypothesisId:'A,C'})}).catch(()=>{});
+    // #endregion
+    return url;
   } catch (e) {
     // If URL construction fails (e.g., file doesn't exist), return the path as-is
     // The Video component will handle 404s gracefully
+    // #region agent log
+    fetch('http://127.0.0.1:7242/ingest/be8946b0-485c-4360-8e03-bf7ad43606f6',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AgencyHomepage.tsx:23',message:'getVideoPath error',data:{inputPath:path,errorMessage:e.message,errorStack:e.stack,returningRawPath:path},timestamp:Date.now(),sessionId:'debug-session',runId:'initial',hypothesisId:'C'})}).catch(()=>{});
+    // #endregion
     return path;
   }
 };
@@ -27,6 +37,9 @@ const getVideoPath = (path) => {
 const googleHeroVideo = getVideoPath('./assets/videos/work/Gemini/tp-gemini-hero.mp4');
 const googleLeftVideo = getVideoPath('./assets/videos/work/Gemini/tp-gemini-left.mp4');
 const googleRightVideo = getVideoPath('./assets/videos/work/Gemini/tp-gemini-right.mp4');
+// #region agent log
+fetch('http://127.0.0.1:7242/ingest/be8946b0-485c-4360-8e03-bf7ad43606f6',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AgencyHomepage.tsx:30',message:'Gemini video paths initialized',data:{heroUrl:googleHeroVideo,leftUrl:googleLeftVideo,rightUrl:googleRightVideo},timestamp:Date.now(),sessionId:'debug-session',runId:'initial',hypothesisId:'A,B,C'})}).catch(()=>{});
+// #endregion
 const pumaHeroVideo = getVideoPath('./assets/videos/work/puma-hero.mp4');
 const pumaHeroWebm = getVideoPath('./assets/videos/work/puma-hero.webm');
 const pumaLeftVideo = getVideoPath('./assets/videos/work/puma-left.mp4');
@@ -100,6 +113,15 @@ function Video({
   const videoRef = useRef(null);
   const containerRef = useRef(null);
 
+  // Log video src when component renders with src
+  useEffect(() => {
+    if (shouldLoad && src) {
+      // #region agent log
+      fetch('http://127.0.0.1:7242/ingest/be8946b0-485c-4360-8e03-bf7ad43606f6',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AgencyHomepage.tsx:108',message:'Video component rendered with src',data:{src:src,shouldLoad:shouldLoad,webmSrc:webmSrc},timestamp:Date.now(),sessionId:'debug-session',runId:'initial',hypothesisId:'A,B,C'})}).catch(()=>{});
+      // #endregion
+    }
+  }, [shouldLoad, src, webmSrc]);
+
   // Lazy load video when it enters viewport (unless loadImmediately is true)
   useEffect(() => {
     if (loadImmediately) {
@@ -137,6 +159,9 @@ function Video({
   // Handle video load error - log for debugging
   const handleError = (e) => {
     console.error('Video load error:', e, 'Source:', src);
+    // #region agent log
+    fetch('http://127.0.0.1:7242/ingest/be8946b0-485c-4360-8e03-bf7ad43606f6',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AgencyHomepage.tsx:143',message:'Video load error',data:{src:src,errorType:e.type,errorCode:videoRef.current?.error?.code,videoNetworkState:videoRef.current?.networkState,videoReadyState:videoRef.current?.readyState},timestamp:Date.now(),sessionId:'debug-session',runId:'initial',hypothesisId:'A,B,C,D,E'})}).catch(()=>{});
+    // #endregion
     if (videoRef.current) {
       // Don't hide on error, just log it
       console.error('Video element:', videoRef.current);
@@ -146,6 +171,9 @@ function Video({
   // Handle video load success
   const handleLoadedData = () => {
     console.log('Video loaded successfully:', src);
+    // #region agent log
+    fetch('http://127.0.0.1:7242/ingest/be8946b0-485c-4360-8e03-bf7ad43606f6',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AgencyHomepage.tsx:154',message:'Video loaded successfully',data:{src:src,videoSrc:videoRef.current?.src,videoCurrentSrc:videoRef.current?.currentSrc},timestamp:Date.now(),sessionId:'debug-session',runId:'initial',hypothesisId:'A,B,C'})}).catch(()=>{});
+    // #endregion
     if (videoRef.current) {
       // Ensure video plays
       videoRef.current.play().catch(err => {
