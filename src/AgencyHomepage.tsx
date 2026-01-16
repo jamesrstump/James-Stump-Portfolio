@@ -1,6 +1,38 @@
 import React, { useState, useEffect, useRef } from 'react';
-import googleLogo from './assets/images/partners/client-google.png';
+import googleLogo from './assets/images/partners/partner-google.png';
+import olympicsLogo from './assets/images/partners/partner-ioc.png';
+import tmobileLogo from './assets/images/partners/partner-tmobile.png';
+import nikeLogo from './assets/images/partners/partner-nike.png';
+import cocaColaLogo from './assets/images/partners/partner-cokacola.png';
+import woolworthsLogo from './assets/images/partners/partner-woolworthsgroup.png';
 import teamPlaceholder from './assets/images/team/James Stump : Design.png';
+import aboutHeroVideo from './assets/videos/about/tp-about-hero.mp4?url';
+
+// Video path helper - constructs paths for Vite static assets
+// Videos are optional, so paths may not resolve until files are added
+// This function creates proper asset URLs that Vite can serve
+const getVideoPath = (path) => {
+  try {
+    // In Vite, use new URL with import.meta.url for static assets in src/
+    // This creates a proper URL that Vite's dev server and build can handle
+    return new URL(path, import.meta.url).href;
+  } catch (e) {
+    // If URL construction fails (e.g., file doesn't exist), return the path as-is
+    // The Video component will handle 404s gracefully
+    return path;
+  }
+};
+
+// Work page videos
+const googleHeroVideo = getVideoPath('./assets/videos/work/Gemini/tp-gemini-hero.mp4');
+const googleLeftVideo = getVideoPath('./assets/videos/work/Gemini/tp-gemini-left.mp4');
+const googleRightVideo = getVideoPath('./assets/videos/work/Gemini/tp-gemini-right.mp4');
+const pumaHeroVideo = getVideoPath('./assets/videos/work/puma-hero.mp4');
+const pumaHeroWebm = getVideoPath('./assets/videos/work/puma-hero.webm');
+const pumaLeftVideo = getVideoPath('./assets/videos/work/puma-left.mp4');
+const pumaLeftWebm = getVideoPath('./assets/videos/work/puma-left.webm');
+const pumaRightVideo = getVideoPath('./assets/videos/work/puma-right.mp4');
+const pumaRightWebm = getVideoPath('./assets/videos/work/puma-right.webm');
 
 // Base64 encoded placeholder image
 const PLACEHOLDER_IMAGE = 'data:image/webp;base64,UklGRkIEAABXRUJQVlA4WAoAAAAwAAAALwAALwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBILgEAAA2AUG1b3earg99BmYLgoNRBqqBUAZsCQMESBRcFjYMlDqiCUQc46L2B/1RAREwAllNdCUkExBhOU0RhMkripRCyUqmdYgEyGoulUZOPuaxGXm17n0Uckd/tt3HZ/hslxdGPS+wXylIX/Ht2heLu4t+pJRi6/+GVsGDZNPHFH3hSt3tmwVXW7kFoNjBDAmDBl3QDCMUIZkhQ4Ey6gWGFzSyIlwoKzGvJTVbchOBWsSN8OiT6cDFIbuc1s1OQzMJYM5tSUKwCMG9YtUCjidMEpMEw6gGg0cTHP6TBsPF46mrJJPbPsOuIRdrhZWx/WRzwZn+2DDzeditbzF/egzt1VCT9YPHoj6JAOCBj3GqbK7Uj8rrB7XOktkf26GZl5IJp7lE0Tm1SshICSCmcw4jlVlA4IB4BAABQBwCdASowADAAPlEmj0YjoiEhI4gAcAoJaQAM5OugOeszBPKv/D9T/qgegAogaXNhUfj4ry3gFfDutS6nqSTZ3AQAAP753YJSJ1BzQNHs+lIg/f9Y1gyNXgwO4teAsX8B4785pzJ/3PtUvyIB3AxnzZ5Y8yej//HPJN9X+xtoJJ5FS/2k90bVhIVAI2LjotbXLTAHo30jCrKrcCcreF9e9vJZgQKtvrIuzhR56f9PU1x3lWpcX97UqEf02mv5Ko/bpkYSWO9ew4Lx52U4ENiQCygY10mnxp+mVziDqrOjDLPKzxh3waTtZvkz/UktS2Fdcv2xrhYMJSrdDNsK0bupoBVtAE76EueolKt0Mv7UhNCuM3OyPplqrPbpAAAA';
@@ -50,6 +82,149 @@ function useScrollAnimation() {
   return [ref, isVisible];
 }
 
+// Video component with lazy loading, responsive loading, and image fallback
+function Video({ 
+  src, 
+  webmSrc, 
+  poster, 
+  aspectRatio, 
+  style = {}, 
+  className = '',
+  onMouseEnter,
+  onMouseLeave,
+  loadImmediately = false,
+  ...props 
+}) {
+  const [shouldLoad, setShouldLoad] = useState(loadImmediately);
+  const [isInView, setIsInView] = useState(false);
+  const videoRef = useRef(null);
+  const containerRef = useRef(null);
+
+  // Lazy load video when it enters viewport (unless loadImmediately is true)
+  useEffect(() => {
+    if (loadImmediately) {
+      setShouldLoad(true);
+      return;
+    }
+
+    if (!containerRef.current) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsInView(true);
+          // Small delay to ensure smooth loading
+          setTimeout(() => {
+            setShouldLoad(true);
+          }, 100);
+        }
+      },
+      {
+        threshold: 0.1,
+        rootMargin: '50px'
+      }
+    );
+
+    observer.observe(containerRef.current);
+
+    return () => {
+      if (containerRef.current) {
+        observer.unobserve(containerRef.current);
+      }
+    };
+  }, [loadImmediately]);
+
+  // Handle video load error - log for debugging
+  const handleError = (e) => {
+    console.error('Video load error:', e, 'Source:', src);
+    if (videoRef.current) {
+      // Don't hide on error, just log it
+      console.error('Video element:', videoRef.current);
+    }
+  };
+
+  // Handle video load success
+  const handleLoadedData = () => {
+    console.log('Video loaded successfully:', src);
+    if (videoRef.current) {
+      // Ensure video plays
+      videoRef.current.play().catch(err => {
+        console.error('Video play error:', err);
+      });
+    }
+  };
+
+  return (
+    <div
+      ref={containerRef}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      style={{
+        position: 'relative',
+        aspectRatio: aspectRatio,
+        borderRadius: '5px',
+        overflow: 'hidden',
+        backgroundColor: 'black',
+        ...style,
+      }}
+      className={className}
+    >
+      {/* Poster image fallback */}
+      {poster && (
+        <img
+          src={poster}
+          alt=""
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            display: shouldLoad ? 'none' : 'block',
+          }}
+        />
+      )}
+      
+      {/* Video element */}
+      {shouldLoad && src && (
+        <video
+          ref={videoRef}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload={loadImmediately ? "auto" : "metadata"}
+          onError={handleError}
+          onLoadedData={handleLoadedData}
+          onCanPlay={() => {
+            if (videoRef.current) {
+              videoRef.current.play().catch(err => {
+                console.error('Video autoplay failed:', err);
+              });
+            }
+          }}
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            zIndex: 1,
+          }}
+          {...props}
+        >
+          {webmSrc && <source src={webmSrc} type="video/webm" />}
+          <source src={src} type="video/mp4" />
+          {/* Fallback text if video fails */}
+          Your browser does not support the video tag.
+        </video>
+      )}
+    </div>
+  );
+}
+
 export default function AgencyHomepage() {
   const [activeTab, setActiveTab] = useState('work');
   const [contactDropdownOpen, setContactDropdownOpen] = useState(false);
@@ -62,6 +237,7 @@ export default function AgencyHomepage() {
   const [isNavCompact, setIsNavCompact] = useState(false);
   const projectsRef = useRef(null);
   const navRef = useRef(null);
+  const contactRef = useRef(null);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -107,6 +283,20 @@ export default function AgencyHomepage() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [isMobile, activeTab]);
 
+  // Click outside handler to close Contact dropdown (Desktop only)
+  useEffect(() => {
+    if (isMobile || !contactDropdownOpen) return;
+
+    const handleClickOutside = (event) => {
+      if (contactRef.current && !contactRef.current.contains(event.target)) {
+        setContactDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isMobile, contactDropdownOpen]);
+
   const handleTabClick = (tab) => {
     if (tab === 'contact') {
       setContactDropdownOpen(!contactDropdownOpen);
@@ -132,40 +322,38 @@ export default function AgencyHomepage() {
       fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif",
       fontStyle: 'normal',
       paddingBottom: isMobile ? '100px' : '0',
-      cursor: isMobile ? 'auto' : 'none',
+      cursor: isMobile ? 'auto' : (isHoveringProject ? 'none' : 'auto'),
     }}>
       {/* Custom Cursor */}
-      {!isMobile && (
+      {!isMobile && isHoveringProject && (
         <div style={{
           position: 'fixed',
           left: `${cursorPos.x}px`,
           top: `${cursorPos.y}px`,
-          width: isHoveringProject ? 'auto' : '32px',
+          width: 'auto',
           height: '32px',
-          backgroundColor: isHoveringProject ? 'rgba(239, 237, 233, 0.6)' : isHoveringClickable ? 'black' : 'transparent',
-          border: (isHoveringProject || isHoveringClickable) ? 'none' : '2px solid black',
-          borderRadius: isHoveringProject ? '16px' : '50%',
+          backgroundColor: 'rgba(239, 237, 233, 0.6)',
+          border: 'none',
+          borderRadius: '16px',
           transform: 'translate(-50%, -50%)',
           pointerEvents: 'none',
           zIndex: 9999,
           transition: 'none',
-          backdropFilter: isHoveringProject ? 'blur(20px)' : 'none',
+          backdropFilter: 'blur(20px)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: isHoveringProject ? '0 24px' : '0',
+          padding: '0 24px',
           whiteSpace: 'nowrap',
         }}>
-          {isHoveringProject && (
-            <span style={{
-              fontSize: '14px',
-              fontWeight: '400',
-              color: 'black',
-              letterSpacing: '-0.1px',
-            }}>
-              {hoveredProject}
-            </span>
-          )}
+          <span style={{
+            fontSize: '14px',
+            fontWeight: '400',
+            color: 'black',
+            letterSpacing: '-0.1px',
+          }}>
+            {hoveredProject}
+          </span>
         </div>
       )}
       {/* Desktop Navigation */}
@@ -180,6 +368,7 @@ export default function AgencyHomepage() {
             padding: isNavCompact ? '10px 20px' : '10px',
             display: 'flex',
             gap: '5px',
+            alignItems: 'flex-start',
             zIndex: 100,
             transition: 'padding 0.3s ease',
           }}>
@@ -196,9 +385,13 @@ export default function AgencyHomepage() {
               border: 'none',
               borderRadius: '5px',
               padding: '5px 10px',
-              cursor: 'none',
+              cursor: 'pointer',
               transition: 'all 0.3s ease',
               textAlign: 'left',
+              height: '30px',
+              display: 'flex',
+              alignItems: 'center',
+              alignSelf: 'flex-start',
             }}
           >
             <span style={{
@@ -224,9 +417,13 @@ export default function AgencyHomepage() {
               border: 'none',
               borderRadius: '5px',
               padding: '5px 10px',
-              cursor: 'none',
+              cursor: 'pointer',
               transition: 'all 0.3s ease',
               textAlign: 'left',
+              height: '30px',
+              display: 'flex',
+              alignItems: 'center',
+              alignSelf: 'flex-start',
             }}
           >
             <span style={{
@@ -241,11 +438,14 @@ export default function AgencyHomepage() {
 
           {/* Contact Tab - ALWAYS 25% */}
           <div 
+            ref={contactRef}
             onMouseEnter={() => setIsHoveringClickable(true)}
             onMouseLeave={() => setIsHoveringClickable(false)}
             style={{
               width: '25%',
-              position: 'relative',
+              display: 'flex',
+              flexDirection: 'column',
+              alignSelf: 'flex-start',
             }}
           >
             <button
@@ -258,8 +458,16 @@ export default function AgencyHomepage() {
                 border: 'none',
                 borderRadius: '5px',
                 padding: '5px 10px',
-                cursor: 'none',
+                cursor: 'pointer',
                 textAlign: 'left',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'flex-start',
+                justifyContent: 'flex-start',
+                transition: 'all 0.3s ease',
+                overflow: 'hidden',
+                minHeight: '30px',
+                alignSelf: 'flex-start',
               }}
             >
               <span style={{
@@ -267,24 +475,21 @@ export default function AgencyHomepage() {
                 fontWeight: '400',
                 color: '#777',
                 letterSpacing: '-0.1px',
+                lineHeight: '1.4',
               }}>
                 Contact
               </span>
-            </button>
-
-            {/* Contact Dropdown */}
-            {contactDropdownOpen && (
+              
+              {/* Contact Email Links - Expand inline */}
               <div style={{
-                position: 'absolute',
-                top: 'calc(100% + 5px)',
-                left: '0',
+                maxHeight: contactDropdownOpen ? '100px' : '0',
+                opacity: contactDropdownOpen ? 1 : 0,
+                overflow: 'hidden',
+                transition: 'max-height 0.3s ease, opacity 0.3s ease',
+                display: 'flex',
+                flexDirection: 'column',
+                paddingTop: contactDropdownOpen ? '5px' : '0',
                 width: '100%',
-                backgroundColor: 'rgba(239, 237, 233, 0.6)',
-                backdropFilter: 'blur(20px)',
-                borderRadius: '5px',
-                padding: '15px',
-                zIndex: 10,
-                boxSizing: 'border-box',
               }}>
                 <a 
                   onMouseEnter={() => setIsHoveringClickable(true)}
@@ -298,7 +503,8 @@ export default function AgencyHomepage() {
                     color: '#777',
                     textDecoration: 'none',
                     marginBottom: '5px',
-                    cursor: 'none',
+                    cursor: 'pointer',
+                    lineHeight: '1.4',
                   }}
                 >
                   hello@thisplace.com
@@ -314,13 +520,14 @@ export default function AgencyHomepage() {
                     letterSpacing: '-0.1px',
                     color: '#777',
                     textDecoration: 'none',
-                    cursor: 'none',
+                    cursor: 'pointer',
+                    lineHeight: '1.4',
                   }}
                 >
                   careers@thisplace.com
                 </a>
               </div>
-            )}
+            </button>
           </div>
         </nav>
       )}
@@ -561,47 +768,44 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
             gap: '10px',
           }}
         >
-          {/* Full Width - First Hero Image */}
-          <div 
-            onMouseEnter={() => handleProjectNameEnter('Google')}
+          {/* Full Width - First Hero Video */}
+          <Video
+            src={googleHeroVideo}
+            aspectRatio="1260 / 710"
+            onMouseEnter={() => handleProjectNameEnter('Gemini on Android')}
             onMouseLeave={handleProjectNameLeave}
             style={{
               gridColumn: isMobile ? '1' : '1 / -1',
-              aspectRatio: '1260 / 710',
-              backgroundColor: 'black',
-              borderRadius: '5px',
               opacity: firstHeroImageVisible ? 1 : 0,
               transform: firstHeroImageVisible ? 'translateY(0)' : 'translateY(40px)',
               transition: 'opacity 0.8s ease, transform 0.8s ease',
-            }} 
+            }}
           />
 
           {/* Split Left */}
-          <div 
-            onMouseEnter={() => handleProjectNameEnter('Google')}
+          <Video
+            src={googleLeftVideo}
+            aspectRatio="625 / 710"
+            onMouseEnter={() => handleProjectNameEnter('Gemini on Android')}
             onMouseLeave={handleProjectNameLeave}
             style={{
-              aspectRatio: '625 / 516',
-              backgroundColor: 'black',
-              borderRadius: '5px',
               opacity: googleVisible ? 1 : 0,
               transform: googleVisible ? 'translateY(0)' : 'translateY(40px)',
               transition: 'opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s',
-            }} 
+            }}
           />
 
           {/* Split Right */}
-          <div 
-            onMouseEnter={() => handleProjectNameEnter('Google')}
+          <Video
+            src={googleRightVideo}
+            aspectRatio="625 / 710"
+            onMouseEnter={() => handleProjectNameEnter('Gemini on Android')}
             onMouseLeave={handleProjectNameLeave}
             style={{
-              aspectRatio: '625 / 516',
-              backgroundColor: 'black',
-              borderRadius: '5px',
               opacity: googleVisible ? 1 : 0,
               transform: googleVisible ? 'translateY(0)' : 'translateY(40px)',
               transition: 'opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s',
-            }} 
+            }}
           />
         </section>
 
@@ -619,37 +823,40 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
           }}
         >
           {/* Full Width */}
-          <div 
+          <Video
+            src={pumaHeroVideo}
+            webmSrc={pumaHeroWebm}
+            aspectRatio="1260 / 710"
             onMouseEnter={() => handleProjectNameEnter('Puma')}
             onMouseLeave={handleProjectNameLeave}
             style={{
               gridColumn: isMobile ? '1' : '1 / -1',
-              aspectRatio: '1260 / 710',
               backgroundColor: '#1F1F24',
-              borderRadius: '5px',
-            }} 
+            }}
           />
 
           {/* Split Left */}
-          <div 
+          <Video
+            src={pumaLeftVideo}
+            webmSrc={pumaLeftWebm}
+            aspectRatio="625 / 516"
             onMouseEnter={() => handleProjectNameEnter('Puma')}
             onMouseLeave={handleProjectNameLeave}
             style={{
-              aspectRatio: '625 / 516',
               backgroundColor: '#1F1F24',
-              borderRadius: '5px',
-            }} 
+            }}
           />
 
           {/* Split Right */}
-          <div 
+          <Video
+            src={pumaRightVideo}
+            webmSrc={pumaRightWebm}
+            aspectRatio="625 / 516"
             onMouseEnter={() => handleProjectNameEnter('Puma')}
             onMouseLeave={handleProjectNameLeave}
             style={{
-              aspectRatio: '625 / 516',
               backgroundColor: '#1F1F24',
-              borderRadius: '5px',
-            }} 
+            }}
           />
         </section>
       </div>
@@ -663,6 +870,16 @@ function AboutContent({ isMobile }) {
   const [servicesRef, servicesVisible] = useScrollAnimation();
   const [teamRef, teamVisible] = useScrollAnimation();
   const [hoveredMember, setHoveredMember] = useState(null);
+
+  // Partner logos in order
+  const partnerLogos = [
+    { logo: googleLogo, name: 'Google' },
+    { logo: olympicsLogo, name: 'Olympics' },
+    { logo: tmobileLogo, name: 'T-Mobile' },
+    { logo: nikeLogo, name: 'Nike' },
+    { logo: cocaColaLogo, name: 'Coca Cola' },
+    { logo: woolworthsLogo, name: 'Woolworths Group' },
+  ];
 
   // Team member data with real names from Figma and placeholder departments
   const teamMembers = [
@@ -738,25 +955,14 @@ function AboutContent({ isMobile }) {
         </p>
 
         {/* Hero Video/Image */}
-        <div style={{
-          width: '100%',
-          aspectRatio: isMobile ? '9 / 16' : '945 / 533',
-          backgroundColor: 'black',
-          borderRadius: '5px',
-          overflow: 'hidden',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}>
-          <span style={{
-            color: 'white',
-            fontSize: '14px',
-            fontWeight: '400',
-            letterSpacing: '-0.1px',
-          }}>
-            This Place.
-          </span>
-        </div>
+        <Video
+          src={aboutHeroVideo}
+          aspectRatio={isMobile ? '9 / 16' : '945 / 533'}
+          loadImmediately={true}
+          style={{
+            width: '100%',
+          }}
+        />
       </section>
 
       {/* Partners Section */}
@@ -788,20 +994,21 @@ function AboutContent({ isMobile }) {
         {/* Client Logos - Horizontal Row */}
         <div style={{
           display: 'flex',
-          gap: '12px',
+          gap: '80px',
           flexWrap: 'wrap',
+          alignItems: 'flex-start',
         }}>
-          {[1,2,3,4,5,6].map((i) => (
+          {partnerLogos.map((partner, i) => (
             <div 
               key={i} 
               style={{
-                width: '114px',
                 height: '114px',
+                width: 'auto',
                 backgroundColor: 'white',
                 borderRadius: '5px',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'center',
+                justifyContent: 'flex-start',
                 opacity: partnersVisible ? 1 : 0,
                 transform: partnersVisible ? 'translateY(0)' : 'translateY(20px)',
                 transition: `opacity 0.6s ease ${0.3 + i * 0.05}s, transform 0.6s ease ${0.3 + i * 0.05}s`,
@@ -809,13 +1016,13 @@ function AboutContent({ isMobile }) {
               }}
             >
               <img 
-                src={googleLogo}
-                alt={`Partner logo ${i}`}
+                src={partner.logo}
+                alt={`${partner.name} logo`}
                 style={{
-                  width: '100%',
                   height: '100%',
+                  width: 'auto',
                   objectFit: 'contain',
-                  padding: '16px',
+                  display: 'block',
                 }}
               />
             </div>
@@ -1016,7 +1223,7 @@ function AboutContent({ isMobile }) {
                   transition: `transform 0.4s ease ${0.2 + (i * 0.02)}s`,
                   border: 'none',
                   padding: 0,
-                  cursor: isMobile ? 'pointer' : 'none',
+                  cursor: 'default',
                 }}
                 aria-label={`${member.name}, ${member.department}`}
               >
@@ -1140,8 +1347,21 @@ function Footer({ isMobile }) {
           width: '100%',
           opacity: 0.1,
           lineHeight: 0,
+          marginBottom: '0',
+          paddingBottom: '0',
+          position: 'relative',
+          height: '120px',
+          overflow: 'hidden',
         }}>
-          <LogoSVG />
+          <div style={{
+            width: '100%',
+            aspectRatio: '1260 / 208',
+            position: 'absolute',
+            top: 0,
+            left: 0,
+          }}>
+            <LogoSVG />
+          </div>
         </div>
       )}
     </footer>
