@@ -7,42 +7,68 @@ import cocaColaLogo from './assets/images/partners/partner-cokacola.png';
 import woolworthsLogo from './assets/images/partners/partner-woolworthsgroup.png';
 import teamPlaceholder from './assets/images/team/James Stump : Design.png';
 import aboutHeroVideo from './assets/videos/about/tp-about-hero.mp4?url';
-import googleHeroVideo from './assets/videos/work/Gemini/tp-gemini-hero.mp4?url';
-import googleLeftVideo from './assets/videos/work/Gemini/tp-gemini-left.mp4?url';
-import googleRightVideo from './assets/videos/work/Gemini/tp-gemini-right.mp4?url';
 
-// Video path helper - constructs paths for Vite static assets
-// Videos are optional, so paths may not resolve until files are added
-// This function creates proper asset URLs that Vite can serve
-const getVideoPath = (path) => {
-  // #region agent log
-  fetch('http://127.0.0.1:7242/ingest/be8946b0-485c-4360-8e03-bf7ad43606f6',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AgencyHomepage.tsx:14',message:'getVideoPath called',data:{inputPath:path,importMetaUrl:import.meta.url},timestamp:Date.now(),sessionId:'debug-session',runId:'initial',hypothesisId:'A,B,C'})}).catch(()=>{});
-  // #endregion
-  try {
-    // In Vite, use new URL with import.meta.url for static assets in src/
-    // This creates a proper URL that Vite's dev server and build can handle
-    const url = new URL(path, import.meta.url).href;
-    // #region agent log
-    fetch('http://127.0.0.1:7242/ingest/be8946b0-485c-4360-8e03-bf7ad43606f6',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AgencyHomepage.tsx:19',message:'getVideoPath success',data:{inputPath:path,resultUrl:url},timestamp:Date.now(),sessionId:'debug-session',runId:'initial',hypothesisId:'A,C'})}).catch(()=>{});
-    // #endregion
-    return url;
-  } catch (e) {
-    // If URL construction fails (e.g., file doesn't exist), return the path as-is
-    // The Video component will handle 404s gracefully
-    // #region agent log
-    fetch('http://127.0.0.1:7242/ingest/be8946b0-485c-4360-8e03-bf7ad43606f6',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AgencyHomepage.tsx:23',message:'getVideoPath error',data:{inputPath:path,errorMessage:e.message,errorStack:e.stack,returningRawPath:path},timestamp:Date.now(),sessionId:'debug-session',runId:'initial',hypothesisId:'C'})}).catch(()=>{});
-    // #endregion
-    return path;
-  }
-};
+// Google Gemini videos - organized by type in subfolders
+import googleHeroVideo from './assets/videos/work/gemini/mp4/tp-gemini-hero.mp4?url';
+import googleHeroVideoMobile from './assets/videos/work/gemini/mp4/mobile-tp-gemini-hero.mp4?url';
+import googleLeftVideo from './assets/videos/work/gemini/mp4/tp-gemini-left.mp4?url';
+import googleRightVideo from './assets/videos/work/gemini/mp4/tp-gemini-right.mp4?url';
 
-// Work page videos - Puma videos still use getVideoPath for now
-const pumaHeroVideo = getVideoPath('./assets/videos/work/puma-hero.mp4');
-const pumaHeroWebm = getVideoPath('./assets/videos/work/puma-hero.webm');
-const pumaLeftVideo = getVideoPath('./assets/videos/work/puma-left.mp4');
-const pumaLeftWebm = getVideoPath('./assets/videos/work/puma-left.webm');
-const pumaRightVideo = getVideoPath('./assets/videos/work/puma-right.mp4');
-const pumaRightWebm = getVideoPath('./assets/videos/work/puma-right.webm');
+// Google Gemini WebM videos (optional, for better compression)
+import googleHeroVideoWebm from './assets/videos/work/gemini/webm/tp-gemini-hero.webm?url';
+import googleHeroVideoMobileWebm from './assets/videos/work/gemini/webm/mobile-tp-gemini-hero.webm?url';
+import googleLeftVideoWebm from './assets/videos/work/gemini/webm/tp-gemini-left.webm?url';
+import googleRightVideoWebm from './assets/videos/work/gemini/webm/tp-gemini-right.webm?url';
+
+// Google Gemini poster images (optional fallback)
+import googleHeroPoster from './assets/videos/work/gemini/jpeg/tp-gemini-hero.jpg';
+import googleHeroMobilePoster from './assets/videos/work/gemini/jpeg/mobile-tp-gemini-hero.jpg';
+import googleLeftPoster from './assets/videos/work/gemini/jpeg/tp-gemini-left.jpg';
+import googleRightPoster from './assets/videos/work/gemini/jpeg/tp-gemini-right.jpg';
+
+// Puma videos - organized by type in subfolders
+// TODO: Uncomment these imports once MP4 files are uploaded to Puma/mp4/
+// Uncomment when ready:
+// import pumaHeroVideo from './assets/videos/work/Puma/mp4/puma-hero.mp4?url';
+// import pumaHeroVideoMobile from './assets/videos/work/Puma/mp4/mobile-puma-hero.mp4?url';
+// import pumaLeftVideo from './assets/videos/work/Puma/mp4/puma-left.mp4?url';
+// import pumaRightVideo from './assets/videos/work/Puma/mp4/puma-right.mp4?url';
+const pumaHeroVideo = null;
+const pumaHeroVideoMobile = null;
+const pumaLeftVideo = null;
+const pumaRightVideo = null;
+
+// Puma WebM videos (optional, for better compression)
+// TODO: Uncomment these imports once WebM files are uploaded to Puma/webm/
+// let pumaHeroVideoWebm = null;
+// let pumaHeroVideoMobileWebm = null;
+// let pumaLeftVideoWebm = null;
+// let pumaRightVideoWebm = null;
+// Uncomment when ready:
+// import pumaHeroVideoWebm from './assets/videos/work/Puma/webm/puma-hero.webm?url';
+// import pumaHeroVideoMobileWebm from './assets/videos/work/Puma/webm/mobile-puma-hero.webm?url';
+// import pumaLeftVideoWebm from './assets/videos/work/Puma/webm/puma-left.webm?url';
+// import pumaRightVideoWebm from './assets/videos/work/Puma/webm/puma-right.webm?url';
+const pumaHeroVideoWebm = null;
+const pumaHeroVideoMobileWebm = null;
+const pumaLeftVideoWebm = null;
+const pumaRightVideoWebm = null;
+
+// Puma poster images (optional fallback)
+// TODO: Uncomment these imports once JPG files are uploaded to Puma/jpg/
+// let pumaHeroPoster = null;
+// let pumaHeroMobilePoster = null;
+// let pumaLeftPoster = null;
+// let pumaRightPoster = null;
+// Uncomment when ready:
+// import pumaHeroPoster from './assets/videos/work/Puma/jpg/puma-hero.jpg';
+// import pumaHeroMobilePoster from './assets/videos/work/Puma/jpg/mobile-puma-hero.jpg';
+// import pumaLeftPoster from './assets/videos/work/Puma/jpg/puma-left.jpg';
+// import pumaRightPoster from './assets/videos/work/Puma/jpg/puma-right.jpg';
+const pumaHeroPoster = null;
+const pumaHeroMobilePoster = null;
+const pumaLeftPoster = null;
+const pumaRightPoster = null;
 
 // Base64 encoded placeholder image
 const PLACEHOLDER_IMAGE = 'data:image/webp;base64,UklGRkIEAABXRUJQVlA4WAoAAAAwAAAALwAALwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBILgEAAA2AUG1b3earg99BmYLgoNRBqqBUAZsCQMESBRcFjYMlDqiCUQc46L2B/1RAREwAllNdCUkExBhOU0RhMkripRCyUqmdYgEyGoulUZOPuaxGXm17n0Uckd/tt3HZ/hslxdGPS+wXylIX/Ht2heLu4t+pJRi6/+GVsGDZNPHFH3hSt3tmwVXW7kFoNjBDAmDBl3QDCMUIZkhQ4Ey6gWGFzSyIlwoKzGvJTVbchOBWsSN8OiT6cDFIbuc1s1OQzMJYM5tSUKwCMG9YtUCjidMEpMEw6gGg0cTHP6TBsPF46mrJJPbPsOuIRdrhZWx/WRzwZn+2DDzeditbzF/egzt1VCT9YPHoj6JAOCBj3GqbK7Uj8rrB7XOktkf26GZl5IJp7lE0Tm1SshICSCmcw4jlVlA4IB4BAABQBwCdASowADAAPlEmj0YjoiEhI4gAcAoJaQAM5OugOeszBPKv/D9T/qgegAogaXNhUfj4ry3gFfDutS6nqSTZ3AQAAP753YJSJ1BzQNHs+lIg/f9Y1gyNXgwO4teAsX8B4785pzJ/3PtUvyIB3AxnzZ5Y8yej//HPJN9X+xtoJJ5FS/2k90bVhIVAI2LjotbXLTAHo30jCrKrcCcreF9e9vJZgQKtvrIuzhR56f9PU1x3lWpcX97UqEf02mv5Ko/bpkYSWO9ew4Lx52U4ENiQCygY10mnxp+mVziDqrOjDLPKzxh3waTtZvkz/UktS2Fdcv2xrhYMJSrdDNsK0bupoBVtAE76EueolKt0Mv7UhNCuM3OyPplqrPbpAAAA';
@@ -260,9 +286,13 @@ export default function AgencyHomepage() {
   const [isHoveringClickable, setIsHoveringClickable] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isNavCompact, setIsNavCompact] = useState(false);
+  const [hoveredNavTab, setHoveredNavTab] = useState(null);
+  const [navBottomPosition, setNavBottomPosition] = useState(20);
   const projectsRef = useRef(null);
   const navRef = useRef(null);
   const contactRef = useRef(null);
+  const mobileNavRef = useRef(null);
+  const footerRef = useRef(null);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -308,6 +338,76 @@ export default function AgencyHomepage() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [isMobile, activeTab]);
 
+  // Scroll listener for mobile nav position (scroll-linked movement)
+  // Nav moves up when logo comes into view, pushed by the logo
+  useEffect(() => {
+    if (!isMobile) {
+      setNavBottomPosition(20);
+      return;
+    }
+
+    let rafId = null;
+
+    const handleScroll = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+      }
+
+      rafId = requestAnimationFrame(() => {
+        if (!footerRef.current) {
+          setNavBottomPosition(20);
+          return;
+        }
+
+        const footerRect = footerRef.current.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const documentHeight = Math.max(
+          document.body.scrollHeight,
+          document.body.offsetHeight,
+          document.documentElement.clientHeight,
+          document.documentElement.scrollHeight,
+          document.documentElement.offsetHeight
+        );
+        
+        // Calculate how close we are to the bottom of the document
+        // The logo is 120px tall (LogoCroppedSVG viewBox height = 140, but typically renders smaller)
+        const maxScroll = documentHeight - windowHeight;
+        const distanceFromBottom = maxScroll - scrollTop;
+        
+        // Logo height - approximate height of the cropped logo
+        const logoHeight = 120;
+        const maxMovement = 140; // 20px to 160px
+        
+        let newPosition = 20; // Default position at bottom
+        
+        // Start moving nav when we're within logoHeight pixels of the bottom
+        // Progress: 0 when far from bottom, 1 when at bottom (distanceFromBottom = 0)
+        if (distanceFromBottom <= logoHeight && distanceFromBottom >= 0) {
+          const progress = 1 - (distanceFromBottom / logoHeight);
+          // Map progress to nav position (20px to 160px)
+          // When at bottom (progress = 1), nav at 160px
+          newPosition = 20 + (progress * maxMovement);
+        } else if (distanceFromBottom < 0) {
+          // At or past bottom (shouldn't happen, but handle edge case)
+          newPosition = 160;
+        }
+        
+        setNavBottomPosition(newPosition);
+      });
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll(); // Check initial position
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+      }
+    };
+  }, [isMobile, activeTab]);
+
   // Click outside handler to close Contact dropdown (Desktop only)
   useEffect(() => {
     if (isMobile || !contactDropdownOpen) return;
@@ -344,9 +444,10 @@ export default function AgencyHomepage() {
       backgroundColor: '#ffffff',
       minHeight: '100vh',
       width: '100%',
+      overflowX: 'hidden',
       fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif",
       fontStyle: 'normal',
-      paddingBottom: isMobile ? '100px' : '0',
+      paddingBottom: isMobile ? '0' : '0',
       cursor: isMobile ? 'auto' : (isHoveringProject ? 'none' : 'auto'),
     }}>
       {/* Custom Cursor */}
@@ -399,13 +500,19 @@ export default function AgencyHomepage() {
           }}>
           {/* Work Tab - 25% when inactive, 50% when active */}
           <button
-            onMouseEnter={() => setIsHoveringClickable(true)}
-            onMouseLeave={() => setIsHoveringClickable(false)}
+            onMouseEnter={() => {
+              setIsHoveringClickable(true);
+              setHoveredNavTab('work');
+            }}
+            onMouseLeave={() => {
+              setIsHoveringClickable(false);
+              setHoveredNavTab(null);
+            }}
             onClick={() => handleTabClick('work')}
             style={{
               font: 'inherit',
               width: activeTab === 'work' ? '50%' : '25%',
-              backgroundColor: 'rgba(239, 237, 233, 0.6)',
+              backgroundColor: hoveredNavTab === 'work' ? 'rgba(204, 202, 198, 0.4)' : 'rgba(239, 237, 233, 0.6)',
               backdropFilter: 'blur(20px)',
               border: 'none',
               borderRadius: '5px',
@@ -422,7 +529,7 @@ export default function AgencyHomepage() {
             <span style={{
               fontSize: '14px',
               fontWeight: '400',
-              color: activeTab === 'work' ? 'black' : '#777',
+              color: activeTab === 'work' ? 'black' : 'rgba(0, 0, 0, 0.6)',
               letterSpacing: '-0.1px',
             }}>
               Work
@@ -431,13 +538,19 @@ export default function AgencyHomepage() {
 
           {/* About Tab - 25% when inactive, 50% when active */}
           <button
-            onMouseEnter={() => setIsHoveringClickable(true)}
-            onMouseLeave={() => setIsHoveringClickable(false)}
+            onMouseEnter={() => {
+              setIsHoveringClickable(true);
+              setHoveredNavTab('about');
+            }}
+            onMouseLeave={() => {
+              setIsHoveringClickable(false);
+              setHoveredNavTab(null);
+            }}
             onClick={() => handleTabClick('about')}
             style={{
               font: 'inherit',
               width: activeTab === 'about' ? '50%' : '25%',
-              backgroundColor: 'rgba(239, 237, 233, 0.6)',
+              backgroundColor: hoveredNavTab === 'about' ? 'rgba(204, 202, 198, 0.4)' : 'rgba(239, 237, 233, 0.6)',
               backdropFilter: 'blur(20px)',
               border: 'none',
               borderRadius: '5px',
@@ -454,7 +567,7 @@ export default function AgencyHomepage() {
             <span style={{
               fontSize: '14px',
               fontWeight: '400',
-              color: activeTab === 'about' ? 'black' : '#777',
+              color: activeTab === 'about' ? 'black' : 'rgba(0, 0, 0, 0.6)',
               letterSpacing: '-0.1px',
             }}>
               About
@@ -474,11 +587,19 @@ export default function AgencyHomepage() {
             }}
           >
             <button
+              onMouseEnter={() => {
+                setIsHoveringClickable(true);
+                setHoveredNavTab('contact');
+              }}
+              onMouseLeave={() => {
+                setIsHoveringClickable(false);
+                setHoveredNavTab(null);
+              }}
               onClick={() => handleTabClick('contact')}
               style={{
                 font: 'inherit',
                 width: '100%',
-                backgroundColor: 'rgba(239, 237, 233, 0.6)',
+                backgroundColor: hoveredNavTab === 'contact' ? 'rgba(204, 202, 198, 0.4)' : 'rgba(239, 237, 233, 0.6)',
                 backdropFilter: 'blur(20px)',
                 border: 'none',
                 borderRadius: '5px',
@@ -498,7 +619,7 @@ export default function AgencyHomepage() {
               <span style={{
                 fontSize: '14px',
                 fontWeight: '400',
-                color: '#777',
+                color: 'rgba(0, 0, 0, 0.6)',
                 letterSpacing: '-0.1px',
                 lineHeight: '1.4',
               }}>
@@ -525,7 +646,7 @@ export default function AgencyHomepage() {
                     fontSize: '14px',
                     fontWeight: '400',
                     letterSpacing: '-0.1px',
-                    color: '#777',
+                    color: 'rgba(0, 0, 0, 0.6)',
                     textDecoration: 'none',
                     marginBottom: '5px',
                     cursor: 'pointer',
@@ -543,7 +664,7 @@ export default function AgencyHomepage() {
                     fontSize: '14px',
                     fontWeight: '400',
                     letterSpacing: '-0.1px',
-                    color: '#777',
+                    color: 'rgba(0, 0, 0, 0.6)',
                     textDecoration: 'none',
                     cursor: 'pointer',
                     lineHeight: '1.4',
@@ -578,7 +699,7 @@ export default function AgencyHomepage() {
                 fontSize: '14px',
                 fontWeight: '400',
                 letterSpacing: '-0.1px',
-                color: '#777',
+                color: 'rgba(0, 0, 0, 0.6)',
                 textDecoration: 'none',
                 marginBottom: '5px',
               }}>
@@ -589,7 +710,7 @@ export default function AgencyHomepage() {
                 fontSize: '14px',
                 fontWeight: '400',
                 letterSpacing: '-0.1px',
-                color: '#777',
+                color: 'rgba(0, 0, 0, 0.6)',
                 textDecoration: 'none',
               }}>
                 careers@thisplace.com
@@ -597,15 +718,17 @@ export default function AgencyHomepage() {
             </div>
           )}
 
-          <nav style={{
-            position: 'fixed',
-            bottom: '20px',
-            left: '20px',
-            right: '20px',
-            display: 'flex',
-            gap: '5px',
-            zIndex: 1000,
-          }}>
+          <nav 
+            ref={mobileNavRef}
+            style={{
+              position: 'fixed',
+              bottom: `${navBottomPosition}px`,
+              left: '20px',
+              right: '20px',
+              display: 'flex',
+              gap: '5px',
+              zIndex: 1000,
+            }}>
             <button
               onClick={() => handleTabClick('work')}
               style={{
@@ -623,7 +746,7 @@ export default function AgencyHomepage() {
               <span style={{
                 fontSize: '14px',
                 fontWeight: '400',
-                color: activeTab === 'work' ? 'black' : '#777',
+                color: activeTab === 'work' ? 'black' : 'rgba(0, 0, 0, 0.6)',
                 letterSpacing: '-0.1px',
               }}>
                 Work
@@ -647,7 +770,7 @@ export default function AgencyHomepage() {
               <span style={{
                 fontSize: '14px',
                 fontWeight: '400',
-                color: activeTab === 'about' ? 'black' : '#777',
+                color: activeTab === 'about' ? 'black' : 'rgba(0, 0, 0, 0.6)',
                 letterSpacing: '-0.1px',
               }}>
                 About
@@ -671,7 +794,7 @@ export default function AgencyHomepage() {
               <span style={{
                 fontSize: '14px',
                 fontWeight: '400',
-                color: '#777',
+                color: 'rgba(0, 0, 0, 0.6)',
                 letterSpacing: '-0.1px',
               }}>
                 Contact
@@ -684,6 +807,7 @@ export default function AgencyHomepage() {
       {/* Main Content with Transition */}
       <main style={{ 
         padding: isMobile ? '0 10px 0 10px' : '50px 10px 0 10px',
+        paddingBottom: isMobile ? '80px' : undefined, // Spacing above nav (112px - 32px = 80px per Figma)
         opacity: isTransitioning ? 0 : 1,
         transform: isTransitioning ? 'translateY(20px)' : 'translateY(0)',
         transition: 'opacity 0.3s ease, transform 0.3s ease',
@@ -693,7 +817,7 @@ export default function AgencyHomepage() {
       </main>
 
       {/* Footer */}
-      <Footer isMobile={isMobile} />
+      <Footer isMobile={isMobile} footerRef={footerRef} />
     </div>
   );
 }
@@ -744,7 +868,7 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
       <section 
         ref={heroRef}
         style={{
-          height: '600px',
+          height: isMobile ? '300px' : '600px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
@@ -760,6 +884,7 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
           fontWeight: '400',
           letterSpacing: '-0.1px',
           margin: 0,
+          paddingTop: isMobile ? '10px' : 0,
         }}>
           A strategy and design company<br />
           built to move brands forward.
@@ -795,8 +920,10 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
         >
           {/* Full Width - First Hero Video */}
           <Video
-            src={googleHeroVideo}
-            aspectRatio="1260 / 710"
+            src={isMobile ? googleHeroVideoMobile : googleHeroVideo}
+            webmSrc={isMobile ? googleHeroVideoMobileWebm : googleHeroVideoWebm}
+            poster={isMobile ? googleHeroMobilePoster : googleHeroPoster}
+            aspectRatio={isMobile ? "625 / 710" : "1260 / 710"}
             onMouseEnter={() => handleProjectNameEnter('Google Gemini')}
             onMouseLeave={handleProjectNameLeave}
             style={{
@@ -810,6 +937,8 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
           {/* Split Left */}
           <Video
             src={googleLeftVideo}
+            webmSrc={googleLeftVideoWebm}
+            poster={googleLeftPoster}
             aspectRatio="625 / 710"
             onMouseEnter={() => handleProjectNameEnter('Google Gemini')}
             onMouseLeave={handleProjectNameLeave}
@@ -823,6 +952,8 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
           {/* Split Right */}
           <Video
             src={googleRightVideo}
+            webmSrc={googleRightVideoWebm}
+            poster={googleRightPoster}
             aspectRatio="625 / 710"
             onMouseEnter={() => handleProjectNameEnter('Google Gemini')}
             onMouseLeave={handleProjectNameLeave}
@@ -847,11 +978,12 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
             transition: 'opacity 0.8s ease 0.4s, transform 0.8s ease 0.4s',
           }}
         >
-          {/* Full Width */}
+          {/* Full Width - Hero Video */}
           <Video
-            src={pumaHeroVideo}
-            webmSrc={pumaHeroWebm}
-            aspectRatio="1260 / 710"
+            src={isMobile ? pumaHeroVideoMobile : pumaHeroVideo}
+            webmSrc={isMobile ? pumaHeroVideoMobileWebm : pumaHeroVideoWebm}
+            poster={isMobile ? pumaHeroMobilePoster : pumaHeroPoster}
+            aspectRatio={isMobile ? "625 / 516" : "1260 / 710"}
             onMouseEnter={() => handleProjectNameEnter('Puma')}
             onMouseLeave={handleProjectNameLeave}
             style={{
@@ -863,7 +995,8 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
           {/* Split Left */}
           <Video
             src={pumaLeftVideo}
-            webmSrc={pumaLeftWebm}
+            webmSrc={pumaLeftVideoWebm}
+            poster={pumaLeftPoster}
             aspectRatio="625 / 516"
             onMouseEnter={() => handleProjectNameEnter('Puma')}
             onMouseLeave={handleProjectNameLeave}
@@ -875,7 +1008,8 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
           {/* Split Right */}
           <Video
             src={pumaRightVideo}
-            webmSrc={pumaRightWebm}
+            webmSrc={pumaRightVideoWebm}
+            poster={pumaRightPoster}
             aspectRatio="625 / 516"
             onMouseEnter={() => handleProjectNameEnter('Puma')}
             onMouseLeave={handleProjectNameLeave}
@@ -975,6 +1109,7 @@ function AboutContent({ isMobile }) {
           lineHeight: '1.4',
           margin: 0,
           maxWidth: '320px',
+          paddingTop: isMobile ? '10px' : 0,
         }}>
           Small team. Smart moves. Big impact. We work alongside your team, make the thinking tangible, and build foundations that others can scale.
         </p>
@@ -982,7 +1117,7 @@ function AboutContent({ isMobile }) {
         {/* Hero Video/Image */}
         <Video
           src={aboutHeroVideo}
-          aspectRatio={isMobile ? '9 / 16' : '945 / 533'}
+          aspectRatio={isMobile ? '625 / 710' : '945 / 533'}
           loadImmediately={true}
           style={{
             width: '100%',
@@ -997,6 +1132,7 @@ function AboutContent({ isMobile }) {
         style={{
           gridColumn: isMobile ? '1' : '2 / 5',
           marginTop: '100px',
+          paddingTop: '40px',
           display: 'flex',
           flexDirection: 'column',
           gap: '16px',
@@ -1019,7 +1155,8 @@ function AboutContent({ isMobile }) {
         {/* Client Logos - Horizontal Row */}
         <div style={{
           display: 'flex',
-          gap: '80px',
+          columnGap: '80px',
+          rowGap: '0px',
           flexWrap: 'wrap',
           alignItems: 'flex-start',
         }}>
@@ -1199,6 +1336,7 @@ function AboutContent({ isMobile }) {
         style={{
           gridColumn: isMobile ? '1' : '2 / 5',
           marginTop: '100px',
+          paddingTop: '40px',
           display: 'flex',
           flexDirection: 'column',
           opacity: teamVisible ? 1 : 0,
@@ -1358,14 +1496,17 @@ function ServiceItem({ title, body, isVisible, delay }) {
   );
 }
 
-function Footer({ isMobile }) {
+function Footer({ isMobile, footerRef }) {
   return (
-    <footer style={{
-      padding: '200px 10px 0 10px',
-      paddingBottom: isMobile ? '120px' : '0',
-      display: 'flex',
-      flexDirection: 'column',
-    }}>
+    <footer 
+      ref={footerRef}
+      style={{
+        padding: '200px 10px 0 10px',
+        paddingBottom: isMobile ? '0' : '0',
+        display: 'flex',
+        flexDirection: 'column',
+        position: 'relative',
+      }}>
       {/* Faded Logo - Desktop only */}
       {!isMobile && (
         <div style={{
@@ -1389,6 +1530,23 @@ function Footer({ isMobile }) {
           </div>
         </div>
       )}
+
+      {/* Mobile Footer Logo - Last item on page, using cropped SVG */}
+      {isMobile && (
+        <div style={{
+          position: 'absolute',
+          bottom: 0,
+          left: '10px',
+          right: '10px',
+          width: 'calc(100% - 20px)',
+          opacity: 0.1,
+          lineHeight: 0,
+          pointerEvents: 'none',
+        }}>
+          <LogoCroppedSVG />
+        </div>
+      )}
+
     </footer>
   );
 }
