@@ -875,7 +875,7 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
           marginBottom: '10px',
           opacity: heroVisible ? 1 : 0,
           transform: heroVisible ? 'translateY(0)' : 'translateY(30px)',
-          transition: 'opacity 0.8s ease, transform 0.8s ease',
+          transition: 'opacity 0.6s ease, transform 0.6s ease',
         }}
       >
         <p style={{
@@ -929,8 +929,8 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
             style={{
               gridColumn: isMobile ? '1' : '1 / -1',
               opacity: firstHeroImageVisible ? 1 : 0,
-              transform: firstHeroImageVisible ? 'translateY(0)' : 'translateY(40px)',
-              transition: 'opacity 0.8s ease, transform 0.8s ease',
+              transform: firstHeroImageVisible ? 'translateY(0)' : 'translateY(30px)',
+              transition: 'opacity 0.6s ease, transform 0.6s ease',
             }}
           />
 
@@ -944,8 +944,8 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
             onMouseLeave={handleProjectNameLeave}
             style={{
               opacity: googleVisible ? 1 : 0,
-              transform: googleVisible ? 'translateY(0)' : 'translateY(40px)',
-              transition: 'opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s',
+              transform: googleVisible ? 'translateY(0)' : 'translateY(30px)',
+              transition: 'opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s',
             }}
           />
 
@@ -959,8 +959,8 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
             onMouseLeave={handleProjectNameLeave}
             style={{
               opacity: googleVisible ? 1 : 0,
-              transform: googleVisible ? 'translateY(0)' : 'translateY(40px)',
-              transition: 'opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s',
+              transform: googleVisible ? 'translateY(0)' : 'translateY(30px)',
+              transition: 'opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s',
             }}
           />
         </section>
@@ -974,8 +974,8 @@ function WorkContent({ isMobile, onProjectHover, setHoveredProject, projectsRef 
             gap: '10px',
             marginTop: '10px',
             opacity: pumaVisible ? 1 : 0,
-            transform: pumaVisible ? 'translateY(0)' : 'translateY(40px)',
-            transition: 'opacity 0.8s ease 0.4s, transform 0.8s ease 0.4s',
+            transform: pumaVisible ? 'translateY(0)' : 'translateY(30px)',
+            transition: 'opacity 0.6s ease 0.4s, transform 0.6s ease 0.4s',
           }}
         >
           {/* Full Width - Hero Video */}
@@ -1098,7 +1098,7 @@ function AboutContent({ isMobile }) {
           gap: '40px',
           opacity: heroVisible ? 1 : 0,
           transform: heroVisible ? 'translateY(0)' : 'translateY(30px)',
-          transition: 'opacity 0.8s ease, transform 0.8s ease',
+          transition: 'opacity 0.6s ease, transform 0.6s ease',
         }}
       >
         <p style={{
@@ -1137,8 +1137,8 @@ function AboutContent({ isMobile }) {
           flexDirection: 'column',
           gap: '16px',
           opacity: partnersVisible ? 1 : 0,
-          transform: partnersVisible ? 'translateY(0)' : 'translateY(40px)',
-          transition: 'opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s',
+          transform: partnersVisible ? 'translateY(0)' : 'translateY(30px)',
+          transition: 'opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s',
         }}
       >
         <p style={{
@@ -1172,8 +1172,8 @@ function AboutContent({ isMobile }) {
                 alignItems: 'center',
                 justifyContent: 'flex-start',
                 opacity: partnersVisible ? 1 : 0,
-                transform: partnersVisible ? 'translateY(0)' : 'translateY(20px)',
-                transition: `opacity 0.6s ease ${0.3 + i * 0.05}s, transform 0.6s ease ${0.3 + i * 0.05}s`,
+                transform: partnersVisible ? 'translateY(0)' : 'translateY(30px)',
+                transition: 'opacity 0.6s ease, transform 0.6s ease',
                 overflow: 'hidden',
               }}
             >
@@ -1204,7 +1204,7 @@ function AboutContent({ isMobile }) {
           gap: '16px',
           opacity: servicesVisible ? 1 : 0,
           transform: servicesVisible ? 'translateY(0)' : 'translateY(30px)',
-          transition: 'opacity 0.8s ease, transform 0.8s ease',
+          transition: 'opacity 0.6s ease, transform 0.6s ease',
         }}
       >
         <p style={{
@@ -1250,31 +1250,26 @@ function AboutContent({ isMobile }) {
                 title="AI strategy"
                 body="Positioning, architecture and naming, go to market"
                 isVisible={servicesVisible}
-                delay={0.3}
               />
               <ServiceItem 
                 title="Brand strategy"
                 body="Positioning, architecture and naming, go to market"
                 isVisible={servicesVisible}
-                delay={0.35}
               />
               <ServiceItem 
                 title="Product strategy"
                 body="New proposition and product development"
                 isVisible={servicesVisible}
-                delay={0.4}
               />
               <ServiceItem 
                 title="Experience strategy"
                 body="Experience visioning and ideation, service design"
                 isVisible={servicesVisible}
-                delay={0.45}
               />
               <ServiceItem 
                 title="Org enablement"
                 body="Organizational design, strategic planning, optimizing process"
                 isVisible={servicesVisible}
-                delay={0.5}
               />
             </div>
           </div>
@@ -1304,25 +1299,21 @@ function AboutContent({ isMobile }) {
                 title="Creative concepting"
                 body="Showcasing the future of the brand"
                 isVisible={servicesVisible}
-                delay={0.3}
               />
               <ServiceItem 
                 title="Brand identity & design"
                 body="Design systems, GTM toolkits and assets"
                 isVisible={servicesVisible}
-                delay={0.35}
               />
               <ServiceItem 
                 title="Experience prototyping"
                 body="XYZ"
                 isVisible={servicesVisible}
-                delay={0.4}
               />
               <ServiceItem 
                 title="Customer experience design"
                 body="Digital, product and physical retail design"
                 isVisible={servicesVisible}
-                delay={0.45}
               />
             </div>
           </div>
@@ -1340,8 +1331,8 @@ function AboutContent({ isMobile }) {
           display: 'flex',
           flexDirection: 'column',
           opacity: teamVisible ? 1 : 0,
-          transform: teamVisible ? 'translateY(0)' : 'translateY(40px)',
-          transition: 'opacity 0.8s ease, transform 0.8s ease',
+          transform: teamVisible ? 'translateY(0)' : 'translateY(30px)',
+          transition: 'opacity 0.6s ease, transform 0.6s ease',
         }}
       >
         {/* Team Intro */}
@@ -1382,8 +1373,8 @@ function AboutContent({ isMobile }) {
                   borderRadius: '0px',
                   overflow: 'hidden',
                   opacity: teamVisible ? (hoveredMember?.id === member.id ? 0.8 : 1) : 0,
-                  transform: teamVisible ? 'scale(1)' : 'scale(0.8)',
-                  transition: `transform 0.4s ease ${0.2 + (i * 0.02)}s`,
+                  transform: teamVisible ? 'translateY(0)' : 'translateY(30px)',
+                  transition: 'opacity 0.6s ease, transform 0.6s ease',
                   border: 'none',
                   padding: 0,
                   cursor: 'default',
@@ -1433,15 +1424,15 @@ function AboutContent({ isMobile }) {
   );
 }
 
-function BulletItem({ text, isVisible, delay }) {
+function BulletItem({ text, isVisible }) {
   return (
     <div style={{
       display: 'flex',
       alignItems: 'center',
       gap: '4px',
       opacity: isVisible ? 1 : 0,
-      transform: isVisible ? 'translateX(0)' : 'translateX(-10px)',
-      transition: `opacity 0.6s ease ${delay}s, transform 0.6s ease ${delay}s`,
+      transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
+      transition: 'opacity 0.6s ease, transform 0.6s ease',
     }}>
       {/* Bullet Dot */}
       <div style={{
@@ -1465,12 +1456,12 @@ function BulletItem({ text, isVisible, delay }) {
   );
 }
 
-function ServiceItem({ title, body, isVisible, delay }) {
+function ServiceItem({ title, body, isVisible }) {
   return (
     <div style={{
       opacity: isVisible ? 1 : 0,
-      transform: isVisible ? 'translateX(0)' : 'translateX(-10px)',
-      transition: `opacity 0.6s ease ${delay}s, transform 0.6s ease ${delay}s`,
+      transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
+      transition: 'opacity 0.6s ease, transform 0.6s ease',
     }}>
       <p style={{
         fontSize: '14px',
