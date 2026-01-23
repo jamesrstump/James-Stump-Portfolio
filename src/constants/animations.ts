@@ -1,0 +1,42 @@
+/**
+ * Animation constants and utilities
+ * Standardized timing, easing, and transform values
+ */
+
+// Animation timings
+export const ANIMATION_TIMINGS = {
+  fast: '0.3s',
+  normal: '0.6s',
+} as const;
+
+// Animation easing
+export const ANIMATION_EASING = {
+  ease: 'ease',
+} as const;
+
+// Common animation delays
+export const ANIMATION_DELAYS = {
+  short: '0.2s',
+  medium: '0.3s',
+  long: '0.4s',
+} as const;
+
+// Transform values
+export const TRANSFORMS = {
+  slideUp: {
+    hidden: 'translateY(30px)',
+    visible: 'translateY(0)',
+  },
+  slideUpSmall: {
+    hidden: 'translateY(20px)',
+    visible: 'translateY(0)',
+  },
+} as const;
+
+// Common transition strings
+export const TRANSITIONS = {
+  fast: `all ${ANIMATION_TIMINGS.fast} ${ANIMATION_EASING.ease}`,
+  normal: `all ${ANIMATION_TIMINGS.normal} ${ANIMATION_EASING.ease}`,
+  fadeIn: `opacity ${ANIMATION_TIMINGS.normal} ${ANIMATION_EASING.ease}, transform ${ANIMATION_TIMINGS.normal} ${ANIMATION_EASING.ease}`,
+  fadeInFast: `opacity ${ANIMATION_TIMINGS.fast} ${ANIMATION_EASING.ease}, transform ${ANIMATION_TIMINGS.fast} ${ANIMATION_EASING.ease}`,
+} as const;
