@@ -172,6 +172,43 @@ export default function AgencyHomepage() {
     };
   }, [isMobile, activeTab]);
 
+  // Desktop only: cap scroll ~80px before bottom so logo sits in overscroll-reveal zone
+  useEffect(() => {
+    if (isMobile) return;
+
+    const SCROLL_CLAMP_OFFSET = 80;
+    let rafId: number | null = null;
+
+    const handleScroll = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const scrollTop = window.scrollY ?? document.documentElement.scrollTop;
+        const documentHeight = Math.max(
+          document.body.scrollHeight,
+          document.body.offsetHeight,
+          document.documentElement.scrollHeight,
+          document.documentElement.offsetHeight
+        );
+        const windowHeight = window.innerHeight;
+        const maxScroll = Math.max(0, documentHeight - windowHeight);
+        const maxAllowedScroll = Math.max(0, maxScroll - SCROLL_CLAMP_OFFSET);
+
+        if (scrollTop > maxAllowedScroll) {
+          window.scrollTo(0, maxAllowedScroll);
+        }
+        rafId = null;
+      });
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [isMobile]);
+
   // Click outside handler to close Contact dropdown (Desktop only)
   useEffect(() => {
     if (isMobile || !contactDropdownOpen) return;
@@ -1272,15 +1309,10 @@ function Footer({ isMobile, footerRef }) {
           marginBottom: '0',
           paddingBottom: '0',
           position: 'relative',
-          height: '120px',
-          overflow: 'hidden',
         }}>
           <div style={{
             width: '100%',
             aspectRatio: '1260 / 208',
-            position: 'absolute',
-            top: 0,
-            left: 0,
           }}>
             <LogoSVG />
           </div>
