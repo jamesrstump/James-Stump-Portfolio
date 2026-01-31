@@ -3,4 +3,15 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
+  server: {
+    port: 5173,
+    strictPort: true, // Fail if port is already in use
+    hmr: {
+      overlay: true, // Show errors in browser overlay
+    },
+    watch: {
+      usePolling: true, // Enable polling for better file watching reliability
+      interval: 300, // Check for changes every 300ms
+    },
+  },
 })

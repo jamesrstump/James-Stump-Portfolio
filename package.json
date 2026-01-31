@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node scripts/cleanup-dev-servers.js && vite",
+    "dev:clean": "node scripts/cleanup-dev-servers.js && vite",
     "build": "vite build",
     "preview": "vite preview"
   },

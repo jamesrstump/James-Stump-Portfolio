@@ -714,7 +714,7 @@ export default function AgencyHomepage() {
             aria-hidden={!contactDropdownOpen}
             style={{
               position: 'fixed',
-              bottom: `${navBottomPosition + 44 + parseInt(LAYOUT.nav.gap, 10)}px`,
+              bottom: `${navBottomPosition + LAYOUT.mobileNav.heightPx + LAYOUT.mobileNav.gapPx}px`,
               left: '20px',
               right: '20px',
               backgroundColor: 'rgba(239, 237, 233, 0.6)',
@@ -790,7 +790,7 @@ export default function AgencyHomepage() {
                 widthPx={null}
                 insetTopPx={0}
                 insetRightPx={0}
-                insetBottomPx={navBottomPosition + 44 + parseInt(LAYOUT.nav.gap, 10)}
+                insetBottomPx={navBottomPosition + LAYOUT.mobileNav.heightPx + LAYOUT.mobileNav.gapPx}
                 activeSectionId={activeProjectName}
                 activeSectionLabel={activeProjectName}
                 onClose={() => setProjectInfoOpen(false)}
@@ -808,7 +808,7 @@ export default function AgencyHomepage() {
               left: '20px',
               right: '20px',
               display: 'flex',
-              gap: '5px',
+              gap: `${LAYOUT.mobileNav.gapPx}px`,
               zIndex: 1000,
             }}>
             <button
