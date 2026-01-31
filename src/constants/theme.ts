@@ -75,6 +75,10 @@ export const LAYOUT = {
     bottom: '20px',
     bottomMax: '160px',
     padding: '12px 10px',
+    /** Height of the nav bar in px for overlay positioning (must clear actual rendered height: padding + line-height) */
+    heightPx: 44,
+    /** Gap between nav tabs and between overlays and nav bar (same value for visual consistency) */
+    gapPx: 5,
     zIndex: 1000,
     contactDropdownZIndex: 999,
   },
