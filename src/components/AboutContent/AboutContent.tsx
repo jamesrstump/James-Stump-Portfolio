@@ -53,7 +53,7 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
         id="introduction"
         ref={heroRef}
         style={{
-          gridColumn: isMobile ? '1' : '2 / 5',
+          gridColumn: '1 / -1',
           display: 'flex',
           flexDirection: 'column',
           gap: SPACING.xxl,
@@ -87,7 +87,7 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
         id="partners"
         ref={partnersRef}
         style={{
-          gridColumn: isMobile ? '1' : '2 / 5',
+          gridColumn: '1 / -1',
           marginTop: SPACING.hero,
           paddingTop: SPACING.xxl,
           display: 'flex',
@@ -148,7 +148,7 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
         id="services"
         ref={servicesRef}
         style={{
-          gridColumn: isMobile ? '1' : '2 / 5',
+          gridColumn: '1 / -1',
           marginTop: SPACING.hero,
           display: 'flex',
           flexDirection: 'column',
@@ -218,7 +218,7 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
         id="team"
         ref={teamRef}
         style={{
-          gridColumn: isMobile ? '1' : '2 / 5',
+          gridColumn: '1 / -1',
           marginTop: SPACING.hero,
           paddingTop: SPACING.xxl,
           display: 'flex',

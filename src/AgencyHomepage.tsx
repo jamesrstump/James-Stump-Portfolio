@@ -784,6 +784,10 @@ export default function AgencyHomepage() {
       <main style={{ 
         padding: isMobile ? LAYOUT.content.paddingMobile : LAYOUT.content.padding,
         paddingBottom: isMobile ? LAYOUT.content.paddingBottomMobile : undefined,
+        // Align About page content with left edge of About tab (nav padding + Work 25% + gap)
+        ...(!isMobile && activeTab === 'about' && {
+          paddingLeft: 'calc(15px + (100% - 20px) * 0.25)',
+        }),
         ...getFadeInSmallStyles(!isTransitioning),
       }}>
         {activeTab === 'work' && (
