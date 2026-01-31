@@ -15,6 +15,7 @@ export function useScrollAnimation(resetTrigger: unknown = null): [React.RefObje
   }, [resetTrigger]);
 
   useEffect(() => {
+    let observedEl: HTMLElement | null = null;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -27,14 +28,25 @@ export function useScrollAnimation(resetTrigger: unknown = null): [React.RefObje
       }
     );
 
-    if (ref.current) {
-      observer.observe(ref.current);
+    const setupObserver = () => {
+      if (ref.current) {
+        observedEl = ref.current;
+        observer.observe(ref.current);
+        return true;
+      }
+      return false;
+    };
+
+    if (!setupObserver()) {
+      const timeoutId = setTimeout(setupObserver, 100);
+      return () => {
+        clearTimeout(timeoutId);
+        if (observedEl) observer.unobserve(observedEl);
+      };
     }
 
     return () => {
-      if (ref.current) {
-        observer.unobserve(ref.current);
-      }
+      if (observedEl) observer.unobserve(observedEl);
     };
   }, [resetTrigger]);
 

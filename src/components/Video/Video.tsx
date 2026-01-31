@@ -93,40 +93,6 @@ export const Video: React.FC<VideoProps> = ({
     }
   }, [src, shouldLoad]);
 
-  // #region agent log
-  // Log container mount/update state and resize events for hypothesis testing
-  useEffect(() => {
-    if (!containerRef.current) return;
-    const logContainerState = (eventType: string) => {
-      const containerRect = containerRef.current?.getBoundingClientRect();
-      const containerStyles = containerRef.current ? window.getComputedStyle(containerRef.current) : null;
-      const videoRect = videoRef.current?.getBoundingClientRect();
-      const videoStyles = videoRef.current ? window.getComputedStyle(videoRef.current) : null;
-      if (containerRect && containerStyles) {
-        const videoOffsetTop = videoRect && containerRect ? videoRect.top - containerRect.top : null;
-        const videoOffsetLeft = videoRect && containerRect ? videoRect.left - containerRect.left : null;
-        const containerWidthFractional = containerRect.width % 1;
-        const containerHeightFractional = containerRect.height % 1;
-        const videoWidthFractional = videoRect ? videoRect.width % 1 : null;
-        const videoHeightFractional = videoRect ? videoRect.height % 1 : null;
-        fetch('http://127.0.0.1:7242/ingest/be8946b0-485c-4360-8e03-bf7ad43606f6',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'Video.tsx:useEffect',message:`Container state - ${eventType}`,data:{eventType,viewport:{width:window.innerWidth,height:window.innerHeight},container:{width:containerRect.width,widthFractional:containerWidthFractional,height:containerRect.height,heightFractional:containerHeightFractional,borderRadius:containerStyles.borderRadius,backgroundColor:containerStyles.backgroundColor,overflow:containerStyles.overflow,transform:containerStyles.transform,backfaceVisibility:containerStyles.backfaceVisibility},video:{exists:!!videoRef.current,width:videoRect?.width,widthFractional:videoWidthFractional,height:videoRect?.height,heightFractional:videoHeightFractional,offsetTop:videoOffsetTop,offsetLeft:videoOffsetLeft,transform:videoStyles?.transform},shouldLoad,src:src?.substring(src.lastIndexOf('/')+1)},timestamp:Date.now(),sessionId:'debug-session',runId:'run2',hypothesisId:'E'})}).catch(()=>{});
-      }
-    };
-    logContainerState('mount');
-    const timeoutId = setTimeout(() => logContainerState('delayed'), 500);
-    const timeoutId2 = setTimeout(() => logContainerState('delayed2'), 1500);
-    const handleResize = () => {
-      logContainerState('resize');
-    };
-    window.addEventListener('resize', handleResize);
-    return () => { 
-      clearTimeout(timeoutId); 
-      clearTimeout(timeoutId2);
-      window.removeEventListener('resize', handleResize);
-    };
-  }, [shouldLoad, src]);
-  // #endregion
-
   // Handle video load error
   const handleError = (e: React.SyntheticEvent<HTMLVideoElement, Event>) => {
     console.error('Video load error:', e, 'Source:', src);
@@ -143,16 +109,6 @@ export const Video: React.FC<VideoProps> = ({
         console.error('Video play error:', err);
       });
     }
-    // #region agent log
-    // Log video loaded state for hypothesis testing
-    if (containerRef.current && videoRef.current) {
-      const containerRect = containerRef.current.getBoundingClientRect();
-      const videoRect = videoRef.current.getBoundingClientRect();
-      const containerStyles = window.getComputedStyle(containerRef.current);
-      const videoStyles = window.getComputedStyle(videoRef.current);
-      fetch('http://127.0.0.1:7242/ingest/be8946b0-485c-4360-8e03-bf7ad43606f6',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'Video.tsx:handleLoadedData',message:'Video loaded - dimensions and styles',data:{container:{width:containerRect.width,height:containerRect.height,borderRadius:containerStyles.borderRadius,backgroundColor:containerStyles.backgroundColor,overflow:containerStyles.overflow},video:{width:videoRect.width,height:videoRect.height,top:videoRect.top-containerRect.top,left:videoRect.left-containerRect.left,transform:videoStyles.transform,objectFit:videoStyles.objectFit}},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'A'})}).catch(()=>{});
-    }
-    // #endregion
   };
 
   return (
@@ -242,18 +198,6 @@ export const Video: React.FC<VideoProps> = ({
                   console.error('Video autoplay failed:', err);
                 });
               }
-              // #region agent log
-              // Log video canPlay state for hypothesis testing
-              setTimeout(() => {
-                if (containerRef.current && videoRef.current) {
-                  const containerRect = containerRef.current.getBoundingClientRect();
-                  const videoRect = videoRef.current.getBoundingClientRect();
-                  const containerStyles = window.getComputedStyle(containerRef.current);
-                  const videoStyles = window.getComputedStyle(videoRef.current);
-                  fetch('http://127.0.0.1:7242/ingest/be8946b0-485c-4360-8e03-bf7ad43606f6',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'Video.tsx:onCanPlay',message:'Video canPlay - rendered dimensions',data:{container:{width:containerRect.width,height:containerRect.height,borderRadius:containerStyles.borderRadius,backgroundColor:containerStyles.backgroundColor},video:{width:videoRect.width,height:videoRect.height,offsetTop:videoRect.top-containerRect.top,offsetLeft:videoRect.left-containerRect.left,transform:videoStyles.transform}},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'B'})}).catch(()=>{});
-                }
-              }, 100);
-              // #endregion
             }}
             style={{
               position: 'absolute',

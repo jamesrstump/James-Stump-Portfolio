@@ -55,6 +55,8 @@ export const SPACING = {
   xxxl: '80px',
   hero: '100px',
   footer: '200px',
+  /** Mobile contact dropdown panel padding */
+  contactDropdown: '15px',
 } as const;
 
 // Border radius
@@ -74,13 +76,27 @@ export const LAYOUT = {
   mobileNav: {
     bottom: '20px',
     bottomMax: '160px',
+    bottomMinPx: 20,
+    /** Pixels from bottom at which nav movement starts (footer logo zone height) */
+    logoHeightPx: 200,
+    /** Nav position range: bottomMinPx to bottomMinPx + maxMovementPx */
+    maxMovementPx: 140,
     padding: '12px 10px',
-    /** Height of the nav bar in px for overlay positioning (must clear actual rendered height: padding + line-height) */
-    heightPx: 44,
+    /** Height of the nav bar in px for overlay positioning (must match actual rendered height: padding 12+12 + content ~14) */
+    heightPx: 38,
     /** Gap between nav tabs and between overlays and nav bar (same value for visual consistency) */
     gapPx: 5,
     zIndex: 1000,
     contactDropdownZIndex: 999,
+  },
+  /** Desktop: cap scroll this many px before bottom (logo sits in overscroll-reveal zone) */
+  scrollClampOffsetPx: 80,
+  /** Team member photo size in px */
+  teamPhotoSizePx: 48,
+  /** Project overlay (mobile): side padding each side, aspect ratio for content */
+  projectOverlay: {
+    sidePaddingPx: 20,
+    aspectRatio: 625 / 710,
   },
   content: {
     padding: '50px 10px 0 10px',
@@ -98,6 +114,10 @@ export const LAYOUT = {
     gapSmall: '5px',
     gapMedium: '16px',
     gapLarge: '24px',
+  },
+  footer: {
+    /** Mobile footer logo section padding (top, bottom) */
+    mobileLogoPadding: '48px 0 56px',
   },
 } as const;
 

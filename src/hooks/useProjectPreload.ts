@@ -1,30 +1,45 @@
 import { useState, useEffect, useRef } from 'react';
 
+/** Number of projects to show (and load) on initial Work page load: top project + 1 */
+const INITIAL_PRELOAD_COUNT = 2;
+
+function getInitialVisibleStates(length: number): boolean[] {
+  return new Array(length)
+    .fill(false)
+    .map((_, i) => i < INITIAL_PRELOAD_COUNT);
+}
+
 /**
  * Hook for preloading projects in sequence
- * When one project becomes visible, the next one is immediately made visible (no animation)
- * Creates an infinite feed effect where projects are already loaded before scrolling to them
- * 
+ * - On load: top project + 1 are visible and loading so the feed feels instant.
+ * - When a project scrolls into view, the next project is already visible/loading (infinite feel).
+ *
  * @param projectRefs - Array of refs for each project in order
- * @param resetTrigger - Optional trigger to reset visibility (e.g., when tab changes)
- * @returns Array of visibility states for each project
+ * @param resetTrigger - e.g. activeTab; when 'work' we reset to top+1 visible, otherwise all hidden
+ * @returns Array of visibility states for each project (used for display + loadImmediately)
  */
 export function useProjectPreload(
   projectRefs: React.RefObject<HTMLElement>[],
   resetTrigger: unknown = null
 ): boolean[] {
-  const [visibleStates, setVisibleStates] = useState<boolean[]>(
-    new Array(projectRefs.length).fill(false)
+  const [visibleStates, setVisibleStates] = useState<boolean[]>(() =>
+    getInitialVisibleStates(projectRefs.length)
   );
 
-  // Reset all visibility when resetTrigger changes
+  // On tab change: when Work is active, show top project + 1; otherwise hide all
   useEffect(() => {
-    setVisibleStates(new Array(projectRefs.length).fill(false));
+    setVisibleStates(prev => {
+      const length = projectRefs.length;
+      if (resetTrigger === 'work') {
+        return getInitialVisibleStates(length);
+      }
+      return new Array(length).fill(false);
+    });
   }, [resetTrigger, projectRefs.length]);
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
-    const timeouts: NodeJS.Timeout[] = [];
+    const timeouts: ReturnType<typeof setTimeout>[] = [];
 
     // Set up observers for each project ref
     projectRefs.forEach((ref, index) => {

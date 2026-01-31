@@ -43,21 +43,3 @@ export function getFadeInSmallStyles(isVisible: boolean): AnimationStyles {
     transition: TRANSITIONS.fadeInFast,
   };
 }
-
-/**
- * Get fade-in animation styles with custom delay
- * @param isVisible - Whether the element should be visible
- * @param delay - Delay value (e.g., ANIMATION_DELAYS.short)
- * @returns Style object with opacity, transform, and transition
- */
-export function getFadeInWithDelay(
-  isVisible: boolean,
-  delay: string
-): AnimationStyles {
-  return {
-    opacity: isVisible ? 1 : 0,
-    transform: isVisible ? TRANSFORMS.slideUp.visible : TRANSFORMS.slideUp.hidden,
-    transition: `opacity ${ANIMATION_TIMINGS.normal} ${delay} ease, transform ${ANIMATION_TIMINGS.normal} ${delay} ease`,
-  };
-}
-
