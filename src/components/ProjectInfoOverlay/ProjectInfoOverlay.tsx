@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BORDER_RADIUS, COLORS, LAYOUT, SPACING, TYPOGRAPHY } from '../../constants/theme';
 import { TRANSITIONS } from '../../constants/animations';
 
@@ -23,6 +23,11 @@ export const ProjectInfoOverlay = React.forwardRef<HTMLDivElement, Props>(functi
   { open, widthPx, insetTopPx, insetRightPx, insetBottomPx, zIndex = 150, activeSectionId, activeSectionLabel, onClose, isMobile = false },
   ref
 ) {
+  // Track scroll position on pointer down so we only close on tap/click, not when user was scrolling
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const scrollTopOnPointerDown = useRef<number>(0);
+  const SCROLL_DELTA_THRESHOLD_PX = 3;
+
   // 10px fade at top/bottom so scrolling text softens at edges (both mobile and desktop)
   const scrollFadeMask =
     'linear-gradient(to bottom, transparent 0, black 10px, black calc(100% - 10px), transparent 100%)';
@@ -113,6 +118,10 @@ export const ProjectInfoOverlay = React.forwardRef<HTMLDivElement, Props>(functi
       }}
     >
       <div
+        ref={scrollContainerRef}
+        role="button"
+        tabIndex={0}
+        aria-label="Tap or click to close"
         style={{
           display: 'flex',
           flexDirection: 'column',
@@ -132,6 +141,20 @@ export const ProjectInfoOverlay = React.forwardRef<HTMLDivElement, Props>(functi
           }),
         }}
         className={isMobile ? 'project-info-overlay-mobile-scroll' : undefined}
+        onPointerDown={() => {
+          if (scrollContainerRef.current) scrollTopOnPointerDown.current = scrollContainerRef.current.scrollTop;
+        }}
+        onClick={() => {
+          if (!scrollContainerRef.current) return;
+          const delta = Math.abs(scrollContainerRef.current.scrollTop - scrollTopOnPointerDown.current);
+          if (delta <= SCROLL_DELTA_THRESHOLD_PX) onClose();
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onClose();
+          }
+        }}
         onWheel={(e) => {
           // Allow the page to keep scrolling "through" the overlay when the overlay hits bounds.
           const target = e.currentTarget;
