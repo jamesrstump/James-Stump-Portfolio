@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BORDER_RADIUS, COLORS, SPACING, TYPOGRAPHY } from '../../constants/theme';
+import { BORDER_RADIUS, COLORS, LAYOUT, SPACING, TYPOGRAPHY } from '../../constants/theme';
 import { TRANSITIONS } from '../../constants/animations';
 
 export type ProjectInfoOverlaySectionId = string;
@@ -23,7 +23,9 @@ export const ProjectInfoOverlay = React.forwardRef<HTMLDivElement, Props>(functi
   { open, widthPx, insetTopPx, insetRightPx, insetBottomPx, zIndex = 150, activeSectionId, activeSectionLabel, onClose, isMobile = false },
   ref
 ) {
-  const [isCloseHovered, setIsCloseHovered] = useState(false);
+  // 10px fade at top/bottom so scrolling text softens at edges (both mobile and desktop)
+  const scrollFadeMask =
+    'linear-gradient(to bottom, transparent 0, black 10px, black calc(100% - 10px), transparent 100%)';
 
   // Mobile: half of 625:710 aspect-ratio height, 20px side padding; content scrolls when it overflows
   const [mobileDimensions, setMobileDimensions] = useState<{ width: string; height: string } | null>(null);
@@ -36,8 +38,9 @@ export const ProjectInfoOverlay = React.forwardRef<HTMLDivElement, Props>(functi
 
     const calculateDimensions = () => {
       const screenWidth = window.innerWidth;
-      const availableWidth = screenWidth - 40; // 20px padding on each side
-      const aspectRatio = 625 / 710;
+      const sidePadding = LAYOUT.projectOverlay.sidePaddingPx * 2;
+      const availableWidth = screenWidth - sidePadding;
+      const aspectRatio = LAYOUT.projectOverlay.aspectRatio;
       const fullHeight = availableWidth / aspectRatio;
       const height = fullHeight / 2; // half of current height
       setMobileDimensions({
@@ -62,9 +65,6 @@ export const ProjectInfoOverlay = React.forwardRef<HTMLDivElement, Props>(functi
     return `${MIN_OVERLAY_WIDTH_PX}px`;
   }, [widthPx, isMobile, mobileDimensions]);
 
-  useEffect(() => {
-    // Intentionally empty: keep component reactive for future instrumentation if needed.
-  }, [open, widthPx, panelWidth, insetTopPx, insetRightPx, insetBottomPx, zIndex, activeSectionId, activeSectionLabel]);
 
   // Placeholder copy (same for every section for now)
   const body =
@@ -97,7 +97,10 @@ export const ProjectInfoOverlay = React.forwardRef<HTMLDivElement, Props>(functi
         backgroundColor: COLORS.background.nav,
         backdropFilter: 'blur(20px)',
         borderRadius: BORDER_RADIUS.sm,
-        padding: SPACING.md,
+        paddingTop: 0,
+        paddingBottom: 0,
+        paddingLeft: SPACING.md,
+        paddingRight: SPACING.md,
         boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',
@@ -115,9 +118,20 @@ export const ProjectInfoOverlay = React.forwardRef<HTMLDivElement, Props>(functi
           flexDirection: 'column',
           gap: 0,
           flex: 1,
+          minHeight: 0,
           overflowY: 'auto',
           overscrollBehavior: 'contain',
+          // Subtle 10px fade at top/bottom so scrolling text doesn't feel harsh
+          maskImage: scrollFadeMask,
+          WebkitMaskImage: scrollFadeMask,
+          // Mobile: hide scrollbar so text appears to flow off and get cut off
+          ...(isMobile && {
+            scrollbarWidth: 'none',
+            msOverflowStyle: 'none',
+            paddingBottom: 0,
+          }),
         }}
+        className={isMobile ? 'project-info-overlay-mobile-scroll' : undefined}
         onWheel={(e) => {
           // Allow the page to keep scrolling "through" the overlay when the overlay hits bounds.
           const target = e.currentTarget;
@@ -139,6 +153,8 @@ export const ProjectInfoOverlay = React.forwardRef<HTMLDivElement, Props>(functi
                 lineHeight: TYPOGRAPHY.lineHeight.base,
                 opacity: 0.9,
                 paddingBottom: SPACING.sm,
+                marginTop: SPACING.md,
+                marginBottom: 0,
               }}
             >
               {activeSectionLabel}
@@ -154,41 +170,12 @@ export const ProjectInfoOverlay = React.forwardRef<HTMLDivElement, Props>(functi
             letterSpacing: TYPOGRAPHY.letterSpacing.base,
             lineHeight: TYPOGRAPHY.lineHeight.base,
             margin: 0,
+            marginBottom: SPACING.md,
             whiteSpace: 'pre-wrap',
           }}
         >
           {body}
         </p>
-      </div>
-
-      <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: SPACING.md }}>
-        <button
-          type="button"
-          onMouseEnter={() => setIsCloseHovered(true)}
-          onMouseLeave={() => setIsCloseHovered(false)}
-          onClick={onClose}
-          style={{
-            font: 'inherit',
-            backgroundColor: 'transparent',
-            border: 'none',
-            borderRadius: BORDER_RADIUS.sm,
-            padding: `${SPACING.sm} ${SPACING.md}`,
-            cursor: 'pointer',
-            transition: 'color 0.3s ease',
-          }}
-        >
-          <span
-            style={{
-              fontSize: TYPOGRAPHY.fontSize.base,
-              fontWeight: TYPOGRAPHY.fontWeight.normal,
-              color: isCloseHovered ? '#000000' : COLORS.text.secondary,
-              letterSpacing: TYPOGRAPHY.letterSpacing.base,
-              lineHeight: TYPOGRAPHY.lineHeight.base,
-            }}
-          >
-            Close
-          </span>
-        </button>
       </div>
     </aside>
   );
