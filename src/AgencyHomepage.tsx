@@ -1,19 +1,32 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { BREAKPOINTS, COLORS, TYPOGRAPHY, SPACING, BORDER_RADIUS, LAYOUT } from './constants/theme';
-import { PROJECT_ASSETS, ABOUT_ASSETS, PARTNER_LOGOS, TEAM_PLACEHOLDER } from './constants/assets';
+import { PROJECT_ASSETS, ABOUT_ASSETS, PARTNER_LOGOS, TEAM_PHOTOS } from './constants/assets';
+import { createTeamMemberFromFilename, shuffleArray, TeamMember } from './constants/team';
 import { useScrollAnimation } from './hooks/useScrollAnimation';
 import { useProjectPreload } from './hooks/useProjectPreload';
 import { getFadeInStyles, getFadeInWithDelay, getFadeInSmallStyles } from './utils/animations';
 import { TRANSITIONS, ANIMATION_DELAYS } from './constants/animations';
 import { Video } from './components/Video/Video';
 import { LogoSVG } from './components/Logo/LogoSVG';
-import { LogoCroppedSVG } from './components/Logo/LogoCroppedSVG';
 import { Text } from './components/UI/Text';
 import { ServiceItem } from './components/UI/ServiceItem';
 import { BulletItem } from './components/UI/BulletItem';
+import { ProjectInfoOverlay } from './components/ProjectInfoOverlay/ProjectInfoOverlay';
+
+function getTabFromHash(): 'work' | 'about' | 'contact' {
+  const hash = window.location.hash.replace(/^#/, '').toLowerCase();
+  if (hash === 'about' || hash === 'contact') return hash;
+  return 'work';
+}
+
+const PROJECT_SECTION_NAMES: Record<'gemini' | 'chromebook' | 'polk', string> = {
+  gemini: 'Google Gemini',
+  chromebook: 'Chromebook.com',
+  polk: 'Polk Audio',
+};
 
 export default function AgencyHomepage() {
-  const [activeTab, setActiveTab] = useState<'work' | 'about' | 'contact'>('work');
+  const [activeTab, setActiveTab] = useState<'work' | 'about' | 'contact'>(getTabFromHash);
   const [contactDropdownOpen, setContactDropdownOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [activeProjectName, setActiveProjectName] = useState<string | null>(null);
@@ -26,9 +39,24 @@ export default function AgencyHomepage() {
   const projectsRef = useRef<HTMLElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
   const contactRef = useRef<HTMLDivElement | null>(null);
+  const contactButtonRef = useRef<HTMLButtonElement | null>(null);
   const mobileNavRef = useRef<HTMLElement | null>(null);
   const footerRef = useRef<HTMLElement | null>(null);
   const isClosingContactRef = useRef(false);
+
+  const projectInfoOverlayRef = useRef<HTMLDivElement | null>(null);
+  const [projectInfoOpen, setProjectInfoOpen] = useState(false);
+  const [contactTabWidthPx, setContactTabWidthPx] = useState<number | null>(null);
+  const [projectOverlayTopPx, setProjectOverlayTopPx] = useState<number>(10);
+
+  // Sync URL hash with active tab so refresh keeps you on the current page
+  useEffect(() => {
+    const onHashChange = () => {
+      setActiveTab(getTabFromHash());
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   useEffect(() => {
     // Disable browser scroll restoration to prevent unwanted scroll on refresh
@@ -54,6 +82,108 @@ export default function AgencyHomepage() {
       window.removeEventListener('resize', checkMobile);
     };
   }, []);
+
+  // Close project info overlay whenever we leave Work tab (applies to both desktop and mobile).
+  useEffect(() => {
+    if (activeTab !== 'work') {
+      setProjectInfoOpen(false);
+    }
+  }, [activeTab]);
+
+  // Auto-close overlay when nav returns to full width (requirement #1).
+  useEffect(() => {
+    if (isMobile || activeTab !== 'work') return;
+    if (!isNavCompact && projectInfoOpen) {
+      setProjectInfoOpen(false);
+    }
+  }, [isMobile, activeTab, isNavCompact, projectInfoOpen]);
+
+  // Mobile: close project overlay when nav starts moving up (end of page).
+  useEffect(() => {
+    if (!isMobile || activeTab !== 'work') return;
+    if (navBottomPosition > 20 && projectInfoOpen) {
+      setProjectInfoOpen(false);
+    }
+  }, [isMobile, activeTab, navBottomPosition, projectInfoOpen]);
+
+  // Desktop: measure the Contact tab rendered width for the overlay width.
+  useEffect(() => {
+    if (isMobile) {
+      setContactTabWidthPx(null);
+      return;
+    }
+    const el = contactButtonRef.current;
+    if (!el) return;
+
+    const update = () => {
+      const rect = el.getBoundingClientRect();
+      setContactTabWidthPx(rect.width);
+    };
+    update();
+
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(() => update());
+      ro.observe(el);
+    }
+
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('resize', update);
+      if (ro) ro.disconnect();
+    };
+  }, [isMobile, isNavCompact, activeTab, contactDropdownOpen]);
+
+  // Desktop: position overlay 5px below the Contact tab (updates instantly, no transitions).
+  useEffect(() => {
+    if (isMobile) {
+      setProjectOverlayTopPx(10);
+      return;
+    }
+    const contactBtn = contactButtonRef.current;
+    if (!contactBtn) return;
+
+    const updatePosition = () => {
+      const btn = contactButtonRef.current;
+      if (!btn) return;
+      const rect = btn.getBoundingClientRect();
+      const newTop = Math.round(rect.bottom + 5);
+      setProjectOverlayTopPx(newTop);
+    };
+
+    // Initial position
+    updatePosition();
+
+    // Observe Contact button for position changes
+    let contactRo: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      contactRo = new ResizeObserver(updatePosition);
+      contactRo.observe(contactBtn);
+    }
+    
+    window.addEventListener('resize', updatePosition);
+    
+    return () => {
+      window.removeEventListener('resize', updatePosition);
+      if (contactRo) contactRo.disconnect();
+    };
+  }, [isMobile, isNavCompact, activeTab]);
+
+  const handleProjectMediaClick = (sectionId: 'gemini' | 'chromebook' | 'polk') => {
+    // Desktop: only allow clicks when nav is compact. Mobile: always allow clicks.
+    if (activeTab !== 'work') return;
+    if (!isMobile && !isNavCompact) return;
+
+    // If it's already open, clicking anywhere outside the panel (including project media) closes it.
+    // If it's closed, open the overlay (content will be driven by activeProjectName from nav bar).
+    if (projectInfoOpen) {
+      setProjectInfoOpen(false);
+      return;
+    }
+    setContactDropdownOpen(false);
+    setActiveProjectName(PROJECT_SECTION_NAMES[sectionId]);
+    setProjectInfoOpen(true);
+  };
 
   // Work page scroll tracking and fix: ensure scroll is at top when Work is active
   // Skip during tab transition – handleTabClick scrolls after fade-out when content is hidden
@@ -135,12 +265,11 @@ export default function AgencyHomepage() {
         );
         
         // Calculate how close we are to the bottom of the document
-        // The logo is 120px tall (LogoCroppedSVG viewBox height = 140, but typically renders smaller)
+        // Approximate height of footer logo zone (full logo + 48px padding above and below)
         const maxScroll = documentHeight - windowHeight;
         const distanceFromBottom = maxScroll - scrollTop;
         
-        // Logo height - approximate height of the cropped logo
-        const logoHeight = 120;
+        const logoHeight = 200;
         const maxMovement = 140; // 20px to 160px
         
         let newPosition = 20; // Default position at bottom
@@ -266,6 +395,7 @@ export default function AgencyHomepage() {
 
   const handleTabClick = (tab: 'work' | 'about' | 'contact') => {
     if (tab === 'contact') {
+      setProjectInfoOpen(false);
       setContactDropdownOpen(!contactDropdownOpen);
     } else {
       if (tab !== activeTab) {
@@ -276,6 +406,12 @@ export default function AgencyHomepage() {
         setTimeout(() => {
           window.scrollTo({ top: 0, behavior: 'auto' });
           setActiveTab(tab);
+
+          // Update URL hash so refresh keeps you on the current page
+          const newHash = tab === 'work' ? '#work' : `#${tab}`;
+          if (window.location.hash !== newHash) {
+            window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${newHash}`);
+          }
 
           // Phase 3: Fade in new content
           setTimeout(() => {
@@ -326,6 +462,7 @@ export default function AgencyHomepage() {
             onClick={() => handleTabClick('work')}
             style={{
               font: 'inherit',
+              boxSizing: 'border-box',
               width: activeTab === 'work' ? '50%' : '25%',
               backgroundColor: hoveredNavTab === 'work' ? COLORS.background.navHover : COLORS.background.nav,
               backdropFilter: 'blur(20px)',
@@ -338,16 +475,39 @@ export default function AgencyHomepage() {
               height: LAYOUT.nav.height,
               display: 'flex',
               alignItems: 'center',
-              alignSelf: 'flex-start',
             }}
           >
             <span style={{
+              position: 'relative',
+              display: 'block',
+              width: '100%',
+              height: '1.4em',
+              lineHeight: '1.4em',
               fontSize: TYPOGRAPHY.fontSize.base,
               fontWeight: TYPOGRAPHY.fontWeight.normal,
               color: activeTab === 'work' ? COLORS.text.primary : COLORS.text.secondary,
               letterSpacing: TYPOGRAPHY.letterSpacing.base,
             }}>
-              {!isMobile && isNavCompact && activeProjectName ? `Work: ${activeProjectName}` : 'Work'}
+              <span style={{
+                position: 'absolute',
+                left: 0,
+                top: '50%',
+                transform: 'translateY(-50%)',
+                opacity: !isMobile && isNavCompact && activeProjectName && !projectInfoOpen ? 0 : 1,
+                transition: 'opacity 0.3s ease',
+              }}>
+                Work
+              </span>
+              <span style={{
+                position: 'absolute',
+                left: 0,
+                top: '50%',
+                transform: 'translateY(-50%)',
+                opacity: !isMobile && isNavCompact && activeProjectName && !projectInfoOpen ? 1 : 0,
+                transition: 'opacity 0.3s ease',
+              }}>
+                {activeProjectName ? `Work: ${activeProjectName}` : 'Work'}
+              </span>
             </span>
           </button>
 
@@ -364,6 +524,7 @@ export default function AgencyHomepage() {
             onClick={() => handleTabClick('about')}
             style={{
               font: 'inherit',
+              boxSizing: 'border-box',
               width: activeTab === 'about' ? '50%' : '25%',
               backgroundColor: hoveredNavTab === 'about' ? 'rgba(204, 202, 198, 0.4)' : 'rgba(239, 237, 233, 0.6)',
               backdropFilter: 'blur(20px)',
@@ -376,12 +537,12 @@ export default function AgencyHomepage() {
               height: '30px',
               display: 'flex',
               alignItems: 'center',
-              alignSelf: 'flex-start',
             }}
           >
             <span style={{
               fontSize: '14px',
               fontWeight: '400',
+              lineHeight: 1,
               color: activeTab === 'about' ? 'black' : 'rgba(0, 0, 0, 0.6)',
               letterSpacing: '-0.1px',
             }}>
@@ -389,7 +550,7 @@ export default function AgencyHomepage() {
             </span>
           </button>
 
-          {/* Contact Tab - ALWAYS 25% */}
+          {/* Contact Tab - ALWAYS 25%; expands inline to reveal email links */}
           <div 
             ref={contactRef}
             onMouseEnter={() => setIsHoveringClickable(true)}
@@ -398,10 +559,10 @@ export default function AgencyHomepage() {
               width: '25%',
               display: 'flex',
               flexDirection: 'column',
-              alignSelf: 'flex-start',
             }}
           >
             <button
+              ref={contactButtonRef}
               onMouseEnter={() => {
                 setIsHoveringClickable(true);
                 setHoveredNavTab('contact');
@@ -413,6 +574,7 @@ export default function AgencyHomepage() {
               onClick={() => handleTabClick('contact')}
               style={{
                 font: 'inherit',
+                boxSizing: 'border-box',
                 width: '100%',
                 backgroundColor: hoveredNavTab === 'contact' ? 'rgba(204, 202, 198, 0.4)' : 'rgba(239, 237, 233, 0.6)',
                 backdropFilter: 'blur(20px)',
@@ -424,24 +586,30 @@ export default function AgencyHomepage() {
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'flex-start',
-                justifyContent: 'flex-start',
+                justifyContent: contactDropdownOpen ? 'flex-start' : 'center',
                 transition: 'all 0.3s ease',
                 overflow: 'hidden',
                 minHeight: '30px',
-                alignSelf: 'flex-start',
               }}
             >
-              <span style={{
-                fontSize: '14px',
-                fontWeight: '400',
-                color: 'rgba(0, 0, 0, 0.6)',
-                letterSpacing: '-0.1px',
-                lineHeight: '1.4',
+              {/* Fixed-height row so "Contact" stays in place when box expands */}
+              <div style={{
+                flexShrink: 0,
+                minHeight: '20px',
+                display: 'flex',
+                alignItems: 'center',
               }}>
-                Contact
-              </span>
-              
-              {/* Contact Email Links - Expand inline */}
+                <span style={{
+                  fontSize: '14px',
+                  fontWeight: '400',
+                  lineHeight: 1,
+                  color: 'rgba(0, 0, 0, 0.6)',
+                  letterSpacing: '-0.1px',
+                }}>
+                  Contact
+                </span>
+              </div>
+              {/* Expand inline to reveal email links below the label */}
               <div style={{
                 maxHeight: contactDropdownOpen ? '60px' : '0',
                 opacity: contactDropdownOpen ? 1 : 0,
@@ -507,14 +675,46 @@ export default function AgencyHomepage() {
         </nav>
       )}
 
+      {/* Desktop-only: Project info overlay (Work tab, only when nav is compact) - UPDATED */}
+      {!isMobile && activeTab === 'work' && isNavCompact && (
+        <>
+          {/* Click-catcher behind the panel (keeps scroll working, closes on outside click) */}
+          {projectInfoOpen && (
+            <div
+              aria-hidden
+              onClick={() => setProjectInfoOpen(false)}
+              style={{
+                position: 'fixed',
+                inset: 0,
+                backgroundColor: 'transparent',
+                zIndex: 149,
+              }}
+            />
+          )}
+
+          <ProjectInfoOverlay
+            ref={projectInfoOverlayRef}
+            open={projectInfoOpen}
+            widthPx={contactTabWidthPx}
+            insetTopPx={projectOverlayTopPx}
+            insetRightPx={20}
+            insetBottomPx={10}
+            activeSectionId={activeProjectName}
+            activeSectionLabel={activeProjectName}
+            onClose={() => setProjectInfoOpen(false)}
+          />
+        </>
+      )}
+
       {/* Mobile Bottom Navigation */}
       {isMobile && (
         <>
-          {/* Contact Dropdown for Mobile - Above Nav */}
-          {contactDropdownOpen && (
-            <div style={{
+          {/* Contact Dropdown for Mobile - Above Nav, same transition as project overlay */}
+          <div
+            aria-hidden={!contactDropdownOpen}
+            style={{
               position: 'fixed',
-              bottom: '80px',
+              bottom: `${navBottomPosition + 44 + parseInt(LAYOUT.nav.gap, 10)}px`,
               left: '20px',
               right: '20px',
               backgroundColor: 'rgba(239, 237, 233, 0.6)',
@@ -522,29 +722,82 @@ export default function AgencyHomepage() {
               borderRadius: '5px',
               padding: '15px',
               zIndex: 999,
-            }}>
-              <a href="mailto:hello@thisplace.com" style={{
+              transform: contactDropdownOpen ? 'translateY(0)' : 'translateY(calc(100% + 20px))',
+              opacity: contactDropdownOpen ? 1 : 0,
+              pointerEvents: contactDropdownOpen ? 'auto' : 'none',
+              transition: TRANSITIONS.fadeInFast,
+            }}
+          >
+            <a
+              href="mailto:hello@thisplace.com"
+              onMouseEnter={() => setHoveredEmail('hello')}
+              onMouseLeave={() => setHoveredEmail(null)}
+              style={{
                 display: 'block',
                 fontSize: '14px',
                 fontWeight: '400',
                 letterSpacing: '-0.1px',
-                color: 'rgba(0, 0, 0, 0.6)',
+                color: hoveredEmail === 'hello' ? '#000000' : 'rgba(0, 0, 0, 0.6)',
                 textDecoration: 'none',
-                marginBottom: '5px',
-              }}>
-                hello@thisplace.com
-              </a>
-              <a href="mailto:careers@thisplace.com" style={{
+                marginBottom: '10px',
+                cursor: 'pointer',
+                lineHeight: '1.4',
+                transition: 'color 0.3s ease',
+              }}
+            >
+              hello@thisplace.com
+            </a>
+            <a
+              href="mailto:careers@thisplace.com"
+              onMouseEnter={() => setHoveredEmail('careers')}
+              onMouseLeave={() => setHoveredEmail(null)}
+              style={{
                 display: 'block',
                 fontSize: '14px',
                 fontWeight: '400',
                 letterSpacing: '-0.1px',
-                color: 'rgba(0, 0, 0, 0.6)',
+                color: hoveredEmail === 'careers' ? '#000000' : 'rgba(0, 0, 0, 0.6)',
                 textDecoration: 'none',
-              }}>
-                careers@thisplace.com
-              </a>
-            </div>
+                cursor: 'pointer',
+                lineHeight: '1.4',
+                transition: 'color 0.3s ease',
+              }}
+            >
+              careers@thisplace.com
+            </a>
+          </div>
+
+          {/* Mobile: Project info overlay (Work tab only) */}
+          {activeTab === 'work' && (
+            <>
+              {/* Click-catcher behind the panel (closes on outside click) */}
+              {projectInfoOpen && (
+                <div
+                  aria-hidden
+                  onClick={() => setProjectInfoOpen(false)}
+                  style={{
+                    position: 'fixed',
+                    inset: 0,
+                    backgroundColor: 'transparent',
+                    zIndex: 999,
+                  }}
+                />
+              )}
+
+              <ProjectInfoOverlay
+                ref={projectInfoOverlayRef}
+                open={projectInfoOpen}
+                widthPx={null}
+                insetTopPx={0}
+                insetRightPx={0}
+                insetBottomPx={navBottomPosition + 44 + parseInt(LAYOUT.nav.gap, 10)}
+                activeSectionId={activeProjectName}
+                activeSectionLabel={activeProjectName}
+                onClose={() => setProjectInfoOpen(false)}
+                isMobile={true}
+                zIndex={1001}
+              />
+            </>
           )}
 
           <nav 
@@ -639,7 +892,17 @@ export default function AgencyHomepage() {
         paddingBottom: isMobile ? LAYOUT.content.paddingBottomMobile : undefined,
         ...getFadeInSmallStyles(!isTransitioning),
       }}>
-        {activeTab === 'work' && <WorkContent isMobile={isMobile} projectsRef={projectsRef} activeTab={activeTab} setActiveProjectName={setActiveProjectName} isNavCompact={isNavCompact} navRef={navRef} />}
+        {activeTab === 'work' && (
+          <WorkContent
+            isMobile={isMobile}
+            projectsRef={projectsRef}
+            activeTab={activeTab}
+            setActiveProjectName={setActiveProjectName}
+            isNavCompact={isNavCompact}
+            navRef={navRef}
+            onProjectMediaClick={handleProjectMediaClick}
+          />
+        )}
         {activeTab === 'about' && <AboutContent isMobile={isMobile} activeTab={activeTab} />}
       </main>
 
@@ -649,23 +912,40 @@ export default function AgencyHomepage() {
   );
 }
 
-function WorkContent({ isMobile, projectsRef, activeTab, setActiveProjectName, isNavCompact, navRef }) {
+function WorkContent({
+  isMobile,
+  projectsRef,
+  activeTab,
+  setActiveProjectName,
+  isNavCompact,
+  navRef,
+  onProjectMediaClick,
+}: {
+  isMobile: boolean;
+  projectsRef: React.MutableRefObject<HTMLElement | null>;
+  activeTab: 'work' | 'about' | 'contact';
+  setActiveProjectName: React.Dispatch<React.SetStateAction<string | null>>;
+  isNavCompact: boolean;
+  navRef: React.MutableRefObject<HTMLElement | null>;
+  onProjectMediaClick: (sectionId: 'gemini' | 'chromebook' | 'polk') => void;
+}) {
   const [heroRef, heroVisible] = useScrollAnimation(activeTab);
   const [firstHeroImageVisible, setFirstHeroImageVisible] = useState(false);
   
   // Refs for project sections (scalable approach)
   const googleProjectRef = useRef<HTMLElement | null>(null);
+  const chromebookProjectRef = useRef<HTMLElement | null>(null);
   const polkProjectRef = useRef<HTMLElement | null>(null);
 
   // Stable array reference so useProjectPreload's effect doesn't re-run every render
   const projectRefs = useMemo(
-    () => [googleProjectRef, polkProjectRef],
+    () => [googleProjectRef, chromebookProjectRef, polkProjectRef],
     []
   );
 
   // Use preload hook to automatically show next project when current becomes visible
   const projectVisibleStates = useProjectPreload(projectRefs, activeTab);
-  const [googleVisible, polkVisible] = projectVisibleStates;
+  const [googleVisible, chromebookVisible, polkVisible] = projectVisibleStates;
 
   // Animate first hero image immediately on mount or when tab changes
   useEffect(() => {
@@ -679,7 +959,8 @@ function WorkContent({ isMobile, projectsRef, activeTab, setActiveProjectName, i
 
   // Scroll-based project detection based on nav bar's bottom edge position (Desktop only, when nav is compact)
   useEffect(() => {
-    if (isMobile || activeTab !== 'work' || !isNavCompact) {
+    if (isMobile || activeTab !== 'work') return;
+    if (!isNavCompact) {
       setActiveProjectName(null);
       return;
     }
@@ -687,6 +968,7 @@ function WorkContent({ isMobile, projectsRef, activeTab, setActiveProjectName, i
     // Define projects in order (scalable - just add more entries here)
     const projects = [
       { ref: googleProjectRef, name: 'Google Gemini' },
+      { ref: chromebookProjectRef, name: 'Chromebook.com' },
       { ref: polkProjectRef, name: 'Polk Audio' },
     ];
 
@@ -753,6 +1035,81 @@ function WorkContent({ isMobile, projectsRef, activeTab, setActiveProjectName, i
     };
   }, [isMobile, activeTab, isNavCompact, navRef, setActiveProjectName]);
 
+  // Mobile: scroll-based project detection using viewport center (project name updates as you scroll)
+  useEffect(() => {
+    if (!isMobile || activeTab !== 'work') {
+      setActiveProjectName(null);
+      return;
+    }
+
+    const projects = [
+      { ref: googleProjectRef, name: 'Google Gemini' },
+      { ref: chromebookProjectRef, name: 'Chromebook.com' },
+      { ref: polkProjectRef, name: 'Polk Audio' },
+    ];
+
+    let lastActiveProject: string | null = null;
+    let rafId: number | null = null;
+
+    const checkProjectInView = () => {
+      const viewportCenterY = window.innerHeight / 2;
+
+      let activeProject: string | null = null;
+      projects.forEach((project) => {
+        if (project.ref.current) {
+          const projectRect = project.ref.current.getBoundingClientRect();
+          if (viewportCenterY >= projectRect.top && viewportCenterY <= projectRect.bottom) {
+            activeProject = project.name;
+          }
+        }
+      });
+
+      if (activeProject) {
+        lastActiveProject = activeProject;
+        setActiveProjectName(activeProject);
+      } else if (lastActiveProject) {
+        setActiveProjectName(lastActiveProject);
+      } else {
+        setActiveProjectName(null);
+      }
+    };
+
+    const handleScroll = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(checkProjectInView);
+    };
+
+    checkProjectInView();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+      setActiveProjectName(null);
+    };
+  }, [isMobile, activeTab, setActiveProjectName]);
+
+  const getProjectClickableContainerProps = (sectionId: 'gemini' | 'chromebook' | 'polk') => {
+    // Desktop: only enable clicks when nav is compact.
+    // Mobile: always enable clicks.
+    if (!isMobile && !isNavCompact) return undefined;
+    return {
+      role: 'button' as const,
+      tabIndex: 0,
+      onClick: () => onProjectMediaClick(sectionId),
+      onKeyDown: (e: React.KeyboardEvent<HTMLDivElement>) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onProjectMediaClick(sectionId);
+        }
+      },
+      'aria-label': 'Open project info',
+      'data-tp-project-media': sectionId,
+    };
+  };
+
   return (
     <>
       {/* Hero Section */}
@@ -796,6 +1153,7 @@ function WorkContent({ isMobile, projectsRef, activeTab, setActiveProjectName, i
               projectsRef.current = el;
             }
           }}
+          data-project-section="gemini"
           style={{
             display: 'grid',
             gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)',
@@ -809,8 +1167,10 @@ function WorkContent({ isMobile, projectsRef, activeTab, setActiveProjectName, i
             webmSrc={isMobile ? PROJECT_ASSETS.gemini.hero.webm.mobile : PROJECT_ASSETS.gemini.hero.webm.desktop}
             poster={isMobile ? PROJECT_ASSETS.gemini.hero.poster.mobile : PROJECT_ASSETS.gemini.hero.poster.desktop}
             aspectRatio={isMobile ? "625 / 710" : "1260 / 710"}
+            containerProps={getProjectClickableContainerProps('gemini')}
             style={{
               gridColumn: isMobile ? '1' : '1 / -1',
+              cursor: isMobile || !isNavCompact ? undefined : 'pointer',
               ...getFadeInStyles(firstHeroImageVisible),
             }}
           />
@@ -821,7 +1181,11 @@ function WorkContent({ isMobile, projectsRef, activeTab, setActiveProjectName, i
             webmSrc={PROJECT_ASSETS.gemini.left.webm}
             poster={PROJECT_ASSETS.gemini.left.poster}
             aspectRatio="625 / 710"
-            style={getFadeInWithDelay(googleVisible, ANIMATION_DELAYS.short)}
+            containerProps={getProjectClickableContainerProps('gemini')}
+            style={{
+              cursor: isMobile || !isNavCompact ? undefined : 'pointer',
+              ...getFadeInWithDelay(googleVisible, ANIMATION_DELAYS.short),
+            }}
           />
 
           {/* Split Right */}
@@ -830,7 +1194,155 @@ function WorkContent({ isMobile, projectsRef, activeTab, setActiveProjectName, i
             webmSrc={PROJECT_ASSETS.gemini.right.webm}
             poster={PROJECT_ASSETS.gemini.right.poster}
             aspectRatio="625 / 710"
-            style={getFadeInWithDelay(googleVisible, ANIMATION_DELAYS.short)}
+            containerProps={getProjectClickableContainerProps('gemini')}
+            style={{
+              cursor: isMobile || !isNavCompact ? undefined : 'pointer',
+              ...getFadeInWithDelay(googleVisible, ANIMATION_DELAYS.short),
+            }}
+          />
+        </section>
+
+        {/* Chromebook.com Section */}
+        <section 
+          ref={(el: HTMLElement | null) => {
+            chromebookProjectRef.current = el;
+          }}
+          data-project-section="chromebook"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)',
+            gap: LAYOUT.grid.gap,
+            marginTop: LAYOUT.grid.gap,
+          }}
+        >
+          {/* Full Width - Hero Video */}
+          <Video
+            key={isMobile ? 'chromebook-hero-mobile' : 'chromebook-hero-desktop'}
+            src={isMobile ? PROJECT_ASSETS.chromebook.hero.mobile : PROJECT_ASSETS.chromebook.hero.desktop}
+            webmSrc={isMobile ? PROJECT_ASSETS.chromebook.hero.webm.mobile : PROJECT_ASSETS.chromebook.hero.webm.desktop}
+            poster={isMobile ? PROJECT_ASSETS.chromebook.hero.poster.mobile : PROJECT_ASSETS.chromebook.hero.poster.desktop}
+            aspectRatio={isMobile ? "625 / 710" : "1260 / 710"}
+            containerProps={getProjectClickableContainerProps('chromebook')}
+            style={{
+              gridColumn: isMobile ? '1' : '1 / -1',
+              cursor: isMobile || !isNavCompact ? undefined : 'pointer',
+              ...(chromebookVisible ? { 
+                opacity: 1, 
+                transform: 'translateY(0)',
+                transition: 'none' // Instant appearance for preloaded content
+              } : { 
+                opacity: 0, 
+                transform: 'translateY(30px)',
+                transition: TRANSITIONS.fadeIn
+              }),
+            }}
+          />
+
+          {/* Split Left */}
+          <Video
+            src={PROJECT_ASSETS.chromebook.left.video}
+            webmSrc={PROJECT_ASSETS.chromebook.left.webm}
+            poster={PROJECT_ASSETS.chromebook.left.poster}
+            aspectRatio="625 / 710"
+            containerProps={getProjectClickableContainerProps('chromebook')}
+            style={{
+              cursor: isMobile || !isNavCompact ? undefined : 'pointer',
+              ...(chromebookVisible ? { 
+                opacity: 1, 
+                transform: 'translateY(0)',
+                transition: 'none' // Instant appearance for preloaded content
+              } : { 
+                opacity: 0, 
+                transform: 'translateY(30px)',
+                transition: TRANSITIONS.fadeIn
+              }),
+            }}
+          />
+
+          {/* Split Right */}
+          <Video
+            src={PROJECT_ASSETS.chromebook.right.video}
+            webmSrc={PROJECT_ASSETS.chromebook.right.webm}
+            poster={PROJECT_ASSETS.chromebook.right.poster}
+            aspectRatio="625 / 710"
+            containerProps={getProjectClickableContainerProps('chromebook')}
+            style={{
+              cursor: isMobile || !isNavCompact ? undefined : 'pointer',
+              ...(chromebookVisible ? { 
+                opacity: 1, 
+                transform: 'translateY(0)',
+                transition: 'none' // Instant appearance for preloaded content
+              } : { 
+                opacity: 0, 
+                transform: 'translateY(30px)',
+                transition: TRANSITIONS.fadeIn
+              }),
+            }}
+          />
+
+          {/* Full Width - Gaming Hero Video */}
+          <Video
+            key={isMobile ? 'chromebook-gaming-hero-mobile' : 'chromebook-gaming-hero-desktop'}
+            src={isMobile ? PROJECT_ASSETS.chromebook.gamingHero.mobile : PROJECT_ASSETS.chromebook.gamingHero.desktop}
+            webmSrc={isMobile ? PROJECT_ASSETS.chromebook.gamingHero.webm.mobile : PROJECT_ASSETS.chromebook.gamingHero.webm.desktop}
+            poster={isMobile ? PROJECT_ASSETS.chromebook.gamingHero.poster.mobile : PROJECT_ASSETS.chromebook.gamingHero.poster.desktop}
+            aspectRatio={isMobile ? "625 / 710" : "1260 / 710"}
+            containerProps={getProjectClickableContainerProps('chromebook')}
+            style={{
+              gridColumn: isMobile ? '1' : '1 / -1',
+              cursor: isMobile || !isNavCompact ? undefined : 'pointer',
+              ...(chromebookVisible ? { 
+                opacity: 1, 
+                transform: 'translateY(0)',
+                transition: 'none' // Instant appearance for preloaded content
+              } : { 
+                opacity: 0, 
+                transform: 'translateY(30px)',
+                transition: TRANSITIONS.fadeIn
+              }),
+            }}
+          />
+
+          {/* Split Left - Gaming */}
+          <Video
+            src={PROJECT_ASSETS.chromebook.gamingLeft.video}
+            webmSrc={PROJECT_ASSETS.chromebook.gamingLeft.webm}
+            poster={PROJECT_ASSETS.chromebook.gamingLeft.poster}
+            aspectRatio="625 / 710"
+            containerProps={getProjectClickableContainerProps('chromebook')}
+            style={{
+              cursor: isMobile || !isNavCompact ? undefined : 'pointer',
+              ...(chromebookVisible ? { 
+                opacity: 1, 
+                transform: 'translateY(0)',
+                transition: 'none' // Instant appearance for preloaded content
+              } : { 
+                opacity: 0, 
+                transform: 'translateY(30px)',
+                transition: TRANSITIONS.fadeIn
+              }),
+            }}
+          />
+
+          {/* Split Right - Gaming */}
+          <Video
+            src={PROJECT_ASSETS.chromebook.gamingRight.video}
+            webmSrc={PROJECT_ASSETS.chromebook.gamingRight.webm}
+            poster={PROJECT_ASSETS.chromebook.gamingRight.poster}
+            aspectRatio="625 / 710"
+            containerProps={getProjectClickableContainerProps('chromebook')}
+            style={{
+              cursor: isMobile || !isNavCompact ? undefined : 'pointer',
+              ...(chromebookVisible ? { 
+                opacity: 1, 
+                transform: 'translateY(0)',
+                transition: 'none' // Instant appearance for preloaded content
+              } : { 
+                opacity: 0, 
+                transform: 'translateY(30px)',
+                transition: TRANSITIONS.fadeIn
+              }),
+            }}
           />
         </section>
 
@@ -839,6 +1351,7 @@ function WorkContent({ isMobile, projectsRef, activeTab, setActiveProjectName, i
           ref={(el: HTMLElement | null) => {
             polkProjectRef.current = el;
           }}
+          data-project-section="polk"
           style={{
             display: 'grid',
             gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)',
@@ -857,8 +1370,10 @@ function WorkContent({ isMobile, projectsRef, activeTab, setActiveProjectName, i
             webmSrc={isMobile ? PROJECT_ASSETS.polk.hero.webm.mobile : PROJECT_ASSETS.polk.hero.webm.desktop}
             poster={isMobile ? PROJECT_ASSETS.polk.hero.poster.mobile : PROJECT_ASSETS.polk.hero.poster.desktop}
             aspectRatio={isMobile ? "625 / 710" : "1260 / 710"}
+            containerProps={getProjectClickableContainerProps('polk')}
             style={{
               gridColumn: isMobile ? '1' : '1 / -1',
+              cursor: isMobile || !isNavCompact ? undefined : 'pointer',
             }}
           />
 
@@ -868,14 +1383,18 @@ function WorkContent({ isMobile, projectsRef, activeTab, setActiveProjectName, i
             webmSrc={PROJECT_ASSETS.polk.left.webm}
             poster={PROJECT_ASSETS.polk.left.poster}
             aspectRatio="625 / 710"
-            style={polkVisible ? { 
-              opacity: 1, 
-              transform: 'translateY(0)',
-              transition: 'none' // Instant appearance for preloaded content
-            } : { 
-              opacity: 0, 
-              transform: 'translateY(30px)',
-              transition: TRANSITIONS.fadeIn
+            containerProps={getProjectClickableContainerProps('polk')}
+            style={{
+              cursor: isMobile || !isNavCompact ? undefined : 'pointer',
+              ...(polkVisible ? { 
+                opacity: 1, 
+                transform: 'translateY(0)',
+                transition: 'none' // Instant appearance for preloaded content
+              } : { 
+                opacity: 0, 
+                transform: 'translateY(30px)',
+                transition: TRANSITIONS.fadeIn
+              }),
             }}
           />
 
@@ -885,14 +1404,18 @@ function WorkContent({ isMobile, projectsRef, activeTab, setActiveProjectName, i
             webmSrc={PROJECT_ASSETS.polk.right.webm}
             poster={PROJECT_ASSETS.polk.right.poster}
             aspectRatio="625 / 710"
-            style={polkVisible ? { 
-              opacity: 1, 
-              transform: 'translateY(0)',
-              transition: 'none' // Instant appearance for preloaded content
-            } : { 
-              opacity: 0, 
-              transform: 'translateY(30px)',
-              transition: TRANSITIONS.fadeIn
+            containerProps={getProjectClickableContainerProps('polk')}
+            style={{
+              cursor: isMobile || !isNavCompact ? undefined : 'pointer',
+              ...(polkVisible ? { 
+                opacity: 1, 
+                transform: 'translateY(0)',
+                transition: 'none' // Instant appearance for preloaded content
+              } : { 
+                opacity: 0, 
+                transform: 'translateY(30px)',
+                transition: TRANSITIONS.fadeIn
+              }),
             }}
           />
         </section>
@@ -906,44 +1429,48 @@ function AboutContent({ isMobile, activeTab }) {
   const [partnersRef, partnersVisible] = useScrollAnimation(activeTab);
   const [servicesRef, servicesVisible] = useScrollAnimation(activeTab);
   const [teamRef, teamVisible] = useScrollAnimation(activeTab);
-  const [hoveredMember, setHoveredMember] = useState<{ id: number; name: string; department: string } | null>(null);
+  const [hoveredMember, setHoveredMember] = useState<TeamMember | null>(null);
 
   // Partner logos from assets config
   const partnerLogos = PARTNER_LOGOS;
 
-  // Team member data with real names from Figma and placeholder departments
-  const teamMembers = [
-    { id: 0, name: 'Ben Aldred', department: 'Strategy' },
-    { id: 1, name: 'Aman Paul', department: 'Design' },
-    { id: 2, name: 'Max Brenner', department: 'Creative' },
-    { id: 3, name: 'Marissa Meier', department: 'Production' },
-    { id: 4, name: 'Erin McAuliffe', department: 'Strategy' },
-    { id: 5, name: 'Alex Wood', department: 'Design' },
-    { id: 6, name: 'Sophie King', department: 'Creative' },
-    { id: 7, name: 'James Stump', department: 'Development' },
-    { id: 8, name: 'Nardos Berhane', department: 'Design' },
-    { id: 9, name: 'Sam Becker-Miyadai', department: 'Strategy' },
-    { id: 10, name: 'Cat Burrell', department: 'Production' },
-    { id: 11, name: 'Natalie McBride', department: 'Creative' },
-    { id: 12, name: 'Charles Wang', department: 'Design' },
-    { id: 13, name: 'Tori Jefferson', department: 'Strategy' },
-    { id: 14, name: 'Yenti Pavri', department: 'Development' },
-    { id: 15, name: 'Nick Kwok', department: 'Design' },
-    { id: 16, name: 'Kyrstin Rodriguez', department: 'Production' },
-    { id: 17, name: 'Eric Burger', department: 'Creative' },
-    { id: 18, name: 'Harry Bibracher-Newell', department: 'Strategy' },
-    { id: 19, name: 'Jannat Poddar', department: 'Design' },
-    { id: 20, name: 'Elliott Holman', department: 'Development' },
-    { id: 21, name: 'Callum Gill', department: 'Creative' },
-    { id: 22, name: 'Sean O\'Brien', department: 'Production' },
-    { id: 23, name: 'Jake Souter', department: 'Design' },
-    { id: 24, name: 'Sadie Evans', department: 'Strategy' },
-    { id: 25, name: 'Cass Morgan', department: 'Creative' },
-    { id: 26, name: 'Mackenzie Conrad', department: 'Design' },
-    { id: 27, name: 'Lynette Webb', department: 'Production' },
-  ];
+  // Create team members from photos - dynamically parse filenames and create team member objects
+  const teamMembers = useMemo(() => {
+    // Create team members from all photos
+    const members: TeamMember[] = Object.entries(TEAM_PHOTOS).map(([filenameKey, imageSrc]) => {
+      // Reconstruct filename from key (add .png extension)
+      const filename = `${filenameKey}.png`;
+      return createTeamMemberFromFilename(filename, imageSrc);
+    });
 
-  const handleMemberHover = (member) => {
+    // Define the 4 priority members that should always appear first (in this order)
+    const priorityMemberIds = [
+      'Dusan Hamlin : CEO',
+      'Ben Aldred : Design',
+      'Aman Paul : Strategy',
+      'Tori Jefferson : Managing Director',
+    ];
+
+    // Extract priority members in order
+    const priorityMembers: TeamMember[] = [];
+    priorityMemberIds.forEach(id => {
+      const member = members.find(m => m.id === id);
+      if (member) {
+        priorityMembers.push(member);
+      }
+    });
+
+    // Get remaining members (excluding priority members)
+    const remainingMembers = members.filter(m => !priorityMemberIds.includes(m.id));
+
+    // Shuffle the remaining members
+    const shuffledRemaining = shuffleArray(remainingMembers);
+
+    // Combine: priority members first, then shuffled remaining
+    return [...priorityMembers, ...shuffledRemaining];
+  }, []);
+
+  const handleMemberHover = (member: TeamMember) => {
     setHoveredMember(member);
   };
 
@@ -1222,7 +1749,7 @@ function AboutContent({ isMobile, activeTab }) {
             gap: '4px',
             maxWidth: '620px',
           }}>
-            {teamMembers.map((member, i) => (
+            {teamMembers.map((member) => (
               <button
                 key={member.id}
                 onMouseEnter={() => handleMemberHover(member)}
@@ -1243,10 +1770,10 @@ function AboutContent({ isMobile, activeTab }) {
                   padding: 0,
                   cursor: 'default',
                 }}
-                aria-label={`${member.name}, ${member.department}`}
+                aria-label={`${member.name}${member.department ? `, ${member.department}` : ''}`}
               >
                 <img 
-                  src={TEAM_PLACEHOLDER} 
+                  src={member.imageSrc} 
                   alt={member.name}
                   style={{
                     width: '100%',
@@ -1278,7 +1805,7 @@ function AboutContent({ isMobile, activeTab }) {
                 lineHeight: '1.4',
                 margin: 0,
               }}>
-                {hoveredMember.name} <span style={{ color: 'black' }}>/ {hoveredMember.department}</span>
+                {hoveredMember.name}{hoveredMember.department && <span style={{ color: 'black' }}> / {hoveredMember.department}</span>}
               </p>
             )}
           </div>
@@ -1294,7 +1821,7 @@ function Footer({ isMobile, footerRef }) {
     <footer 
       ref={footerRef}
       style={{
-        padding: `${SPACING.footer} ${SPACING.md} 0 ${SPACING.md}`,
+        padding: isMobile ? `0 ${SPACING.md} 0 ${SPACING.md}` : `${SPACING.footer} ${SPACING.md} 0 ${SPACING.md}`,
         paddingBottom: isMobile ? '0' : '0',
         display: 'flex',
         flexDirection: 'column',
@@ -1319,19 +1846,26 @@ function Footer({ isMobile, footerRef }) {
         </div>
       )}
 
-      {/* Mobile Footer Logo - Last item on page, using cropped SVG */}
+      {/* Mobile Footer Logo - Full logo, centered, with balanced spacing */}
       {isMobile && (
         <div style={{
-          position: 'absolute',
-          bottom: 0,
-          left: '10px',
-          right: '10px',
-          width: 'calc(100% - 20px)',
-          opacity: COLORS.logoOpacity,
-          lineHeight: 0,
-          pointerEvents: 'none',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '48px 0 56px',
+          width: '100%',
         }}>
-          <LogoCroppedSVG />
+          <div style={{
+            width: 'min(320px, 80vw)',
+            maxWidth: '100%',
+            aspectRatio: '1260 / 208',
+            opacity: COLORS.logoOpacity,
+            lineHeight: 0,
+            pointerEvents: 'none',
+          }}>
+            <LogoSVG />
+          </div>
         </div>
       )}
 
