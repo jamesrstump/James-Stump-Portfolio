@@ -784,10 +784,12 @@ export default function AgencyHomepage() {
       <main style={{ 
         padding: isMobile ? LAYOUT.content.paddingMobile : LAYOUT.content.padding,
         paddingBottom: isMobile ? LAYOUT.content.paddingBottomMobile : undefined,
-        // Align About page content with left edge of About tab (nav padding + Work 25% + gap)
-        ...(!isMobile && activeTab === 'about' && {
-          paddingLeft: 'calc(15px + (100% - 20px) * 0.25)',
-        }),
+        // Always set paddingLeft explicitly so it resets correctly when switching tabs.
+        // About page: align with left edge of About tab (nav padding + Work 25% + gap).
+        // Work/Contact: use standard 10px from LAYOUT.content.padding.
+        paddingLeft: !isMobile && activeTab === 'about'
+          ? 'calc(15px + (100% - 20px) * 0.25)'
+          : SPACING.md,
         ...getFadeInSmallStyles(!isTransitioning),
       }}>
         {activeTab === 'work' && (
