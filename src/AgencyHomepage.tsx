@@ -499,7 +499,7 @@ export default function AgencyHomepage() {
                 left: 0,
                 top: '50%',
                 transform: 'translateY(-50%)',
-                opacity: !isMobile && isNavCompact && activeProjectName && !projectInfoOpen ? 0 : 1,
+                opacity: !isMobile && isNavCompact && activeProjectName ? 0 : 1,
                 transition: 'opacity 0.3s ease',
               }}>
                 Work
@@ -509,7 +509,7 @@ export default function AgencyHomepage() {
                 left: 0,
                 top: '50%',
                 transform: 'translateY(-50%)',
-                opacity: !isMobile && isNavCompact && activeProjectName && !projectInfoOpen ? 1 : 0,
+                opacity: !isMobile && isNavCompact && activeProjectName ? 1 : 0,
                 transition: 'opacity 0.3s ease',
               }}>
                 {activeProjectName ? `Work: ${activeProjectName}` : 'Work'}
@@ -631,7 +631,7 @@ export default function AgencyHomepage() {
             open={projectInfoOpen}
             widthPx={contactTabWidthPx}
             insetTopPx={projectOverlayTopPx}
-            insetRightPx={20}
+            insetLeftPx={20}
             insetBottomPx={10}
             activeSectionId={activeProjectName}
             activeSectionLabel={activeProjectName}
