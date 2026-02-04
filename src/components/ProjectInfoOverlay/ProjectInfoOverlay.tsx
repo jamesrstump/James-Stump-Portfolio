@@ -5,12 +5,15 @@ import { TRANSITIONS } from '../../constants/animations';
 export type ProjectInfoOverlaySectionId = string;
 
 const MIN_OVERLAY_WIDTH_PX = 280;
+/** Desktop: fixed width when positioned on left (no longer tied to contact tab) */
+const DESKTOP_OVERLAY_WIDTH_PX = 360;
 
 type Props = {
   open: boolean;
   widthPx: number | null;
   insetTopPx: number;
-  insetRightPx: number;
+  insetRightPx?: number;
+  insetLeftPx?: number;
   insetBottomPx: number;
   zIndex?: number;
   activeSectionId: ProjectInfoOverlaySectionId | null;
@@ -20,9 +23,10 @@ type Props = {
 };
 
 export const ProjectInfoOverlay = React.forwardRef<HTMLDivElement, Props>(function ProjectInfoOverlay(
-  { open, widthPx, insetTopPx, insetRightPx, insetBottomPx, zIndex = 150, activeSectionId, activeSectionLabel, onClose, isMobile = false },
+  { open, widthPx, insetTopPx, insetRightPx, insetLeftPx, insetBottomPx, zIndex = 150, activeSectionId, activeSectionLabel, onClose, isMobile = false },
   ref
 ) {
+  const isDesktopLeft = !isMobile && insetLeftPx != null;
   // Track scroll position on pointer down so we only close on tap/click, not when user was scrolling
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const scrollTopOnPointerDown = useRef<number>(0);
@@ -63,10 +67,13 @@ export const ProjectInfoOverlay = React.forwardRef<HTMLDivElement, Props>(functi
     if (isMobile && mobileDimensions) {
       return mobileDimensions.width;
     }
+    // Desktop: fixed width (e.g. left-side overlay no longer matches contact tab)
+    if (!isMobile) {
+      return `${DESKTOP_OVERLAY_WIDTH_PX}px`;
+    }
     if (widthPx && Number.isFinite(widthPx) && widthPx > 0) {
       return `${Math.round(Math.max(MIN_OVERLAY_WIDTH_PX, widthPx))}px`;
     }
-    // Fallback if the Contact tab isn't measurable yet (first paint).
     return `${MIN_OVERLAY_WIDTH_PX}px`;
   }, [widthPx, isMobile, mobileDimensions]);
 
@@ -75,10 +82,12 @@ export const ProjectInfoOverlay = React.forwardRef<HTMLDivElement, Props>(functi
   const body =
     "We are committed to providing an inclusive and welcoming environment for all members of our community. Instrument does not and shall not discriminate on the basis of race, color, religion, gender, gender expression, age, national origin, disability, marital status, sexual orientation, or military status. Our pay bands ensure compensational equity and serve as an essential benchmark for measuring the velocity of performance against monetary growth.\n\nAs an equal opportunity employer, This Place LLC values the diversity of our work force and the knowledge of our personnel. Labor Condition Applications (LCAs) for specialty occupation petitions are displayed electronically in accordance with notice requirements pursuant to U.S. Department of Labor regulations, and public access files are available pursuant to regulation.";
 
-  // Mobile: slide up from bottom, Desktop: slide in from right
+  // Mobile: slide up from bottom; Desktop left: slide in from left; Desktop right: slide in from right
   const transform = isMobile
     ? (open ? 'translateY(0)' : 'translateY(calc(100% + 20px))')
-    : (open ? 'translateX(0)' : 'translateX(calc(100% + 24px))');
+    : isDesktopLeft
+      ? (open ? 'translateX(0)' : 'translateX(calc(-100% - 24px))')
+      : (open ? 'translateX(0)' : 'translateX(calc(100% + 24px))');
 
   return (
     <aside
@@ -93,11 +102,17 @@ export const ProjectInfoOverlay = React.forwardRef<HTMLDivElement, Props>(functi
               right: '20px',
               height: mobileDimensions?.height || 'auto',
             }
-          : {
-              top: `${insetTopPx}px`,
-              right: `${insetRightPx}px`,
-              bottom: `${insetBottomPx}px`,
-            }),
+          : isDesktopLeft
+            ? {
+                top: `${insetTopPx}px`,
+                left: `${insetLeftPx}px`,
+                bottom: `${insetBottomPx}px`,
+              }
+            : {
+                top: `${insetTopPx}px`,
+                right: `${insetRightPx ?? 0}px`,
+                bottom: `${insetBottomPx}px`,
+              }),
         width: panelWidth,
         backgroundColor: COLORS.background.nav,
         backdropFilter: 'blur(20px)',
@@ -166,7 +181,7 @@ export const ProjectInfoOverlay = React.forwardRef<HTMLDivElement, Props>(functi
         }}
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: SPACING.xs }}>
-          {activeSectionLabel && (
+          {isMobile && activeSectionLabel && (
             <div
               style={{
                 fontSize: TYPOGRAPHY.fontSize.base,
@@ -189,10 +204,11 @@ export const ProjectInfoOverlay = React.forwardRef<HTMLDivElement, Props>(functi
           style={{
             fontSize: TYPOGRAPHY.fontSize.base,
             fontWeight: TYPOGRAPHY.fontWeight.normal,
-            color: COLORS.text.secondary,
+            color: 'rgba(0, 0, 0, 0.8)',
             letterSpacing: TYPOGRAPHY.letterSpacing.base,
             lineHeight: TYPOGRAPHY.lineHeight.base,
             margin: 0,
+            marginTop: SPACING.md,
             marginBottom: SPACING.md,
             whiteSpace: 'pre-wrap',
           }}
