@@ -91,8 +91,13 @@ export const LAYOUT = {
   },
   /** Desktop: cap scroll this many px before bottom (logo sits in overscroll-reveal zone) */
   scrollClampOffsetPx: 80,
-  /** Team member photo size in px */
+  /** Team member photo size in px (legacy, was used for circles) */
   teamPhotoSizePx: 48,
+  /** Team member rectangular frame (About page leadership) */
+  teamPhotoRect: {
+    widthPx: 80,
+    heightPx: 100,
+  },
   /** Project overlay (mobile): side padding each side, aspect ratio for content */
   projectOverlay: {
     sidePaddingPx: 20,
