@@ -4,6 +4,7 @@ import { useScrollAnimation } from './hooks/useScrollAnimation';
 import { getFadeInSmallStyles } from './utils/animations';
 import { TRANSITIONS, ANIMATION_TIMINGS, ANIMATION_EASING } from './constants/animations';
 import { ProjectInfoOverlay } from './components/ProjectInfoOverlay/ProjectInfoOverlay';
+import { CustomCursor } from './components/CustomCursor/CustomCursor';
 import { Footer } from './components/Footer/Footer';
 import { NavTab } from './components/Navigation/NavTab';
 import { WorkContent } from './components/WorkContent/WorkContent';
@@ -436,6 +437,7 @@ export default function AgencyHomepage() {
       fontStyle: 'normal',
       paddingBottom: isMobile ? '0' : '0',
     }}>
+      <CustomCursor activeTab={activeTab} projectInfoOpen={projectInfoOpen} />
       {/* Desktop Navigation */}
       {!isMobile && (
         <nav 
@@ -453,7 +455,7 @@ export default function AgencyHomepage() {
             transition: TRANSITIONS.fast,
             overflow: 'hidden',
           }}>
-          {/* Work Tab - 25% when inactive, 50% when active */}
+          {/* Home Tab - 25% when inactive, 50% when active */}
           <button
             onMouseEnter={() => {
               setIsHoveringClickable(true);
@@ -502,7 +504,7 @@ export default function AgencyHomepage() {
                 opacity: !isMobile && isNavCompact && activeProjectName ? 0 : 1,
                 transition: 'opacity 0.3s ease',
               }}>
-                Work
+                Home
               </span>
               <span style={{
                 position: 'absolute',
@@ -512,7 +514,7 @@ export default function AgencyHomepage() {
                 opacity: !isMobile && isNavCompact && activeProjectName ? 1 : 0,
                 transition: 'opacity 0.3s ease',
               }}>
-                {activeProjectName ? `Work: ${activeProjectName}` : 'Work'}
+                {activeProjectName || 'Home'}
               </span>
             </span>
           </button>
@@ -609,7 +611,7 @@ export default function AgencyHomepage() {
         </nav>
       )}
 
-      {/* Desktop-only: Project info overlay (Work tab, only when nav is compact) - UPDATED */}
+      {/* Desktop-only: Project info overlay (Home tab, only when nav is compact) - UPDATED */}
       {!isMobile && activeTab === 'work' && isNavCompact && (
         <>
           {/* Click-catcher behind the panel (keeps scroll working, closes on outside click) */}
@@ -701,7 +703,7 @@ export default function AgencyHomepage() {
             </a>
           </div>
 
-          {/* Mobile: Project info overlay (Work tab only) */}
+          {/* Mobile: Project info overlay (Home tab only) */}
           {activeTab === 'work' && (
             <>
               {/* Click-catcher behind the panel (closes on outside click) */}
@@ -746,7 +748,7 @@ export default function AgencyHomepage() {
               zIndex: 1000,
             }}>
             <NavTab
-              label="Work"
+              label={activeProjectName || 'Home'}
               isActive={activeTab === 'work'}
               isHovered={false}
               onClick={() => handleTabClick('work')}
@@ -785,8 +787,8 @@ export default function AgencyHomepage() {
         padding: isMobile ? LAYOUT.content.paddingMobile : LAYOUT.content.padding,
         paddingBottom: isMobile ? LAYOUT.content.paddingBottomMobile : undefined,
         // Always set paddingLeft explicitly so it resets correctly when switching tabs.
-        // About page: align with left edge of About tab (nav padding + Work 25% + gap).
-        // Work/Contact: use standard 10px from LAYOUT.content.padding.
+        // About page: align with left edge of About tab (nav padding + Home 25% + gap).
+        // Home/Contact: use standard 10px from LAYOUT.content.padding.
         paddingLeft: !isMobile && activeTab === 'about'
           ? 'calc(15px + (100% - 20px) * 0.25)'
           : SPACING.md,

@@ -36,6 +36,12 @@
       .project-info-overlay-mobile-scroll::-webkit-scrollbar {
         display: none;
       }
+
+      /* Custom cursor: hide native cursor when our cursor is active (pointer devices only) */
+      body.tp-custom-cursor-active,
+      body.tp-custom-cursor-active * {
+        cursor: none !important;
+      }
     </style>
   </head>
   <body>
