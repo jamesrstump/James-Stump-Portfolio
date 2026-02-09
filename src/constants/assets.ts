@@ -11,46 +11,14 @@ import nikeLogo from '../assets/images/partners/partner-nike.png';
 import cocaColaLogo from '../assets/images/partners/partner-cokacola.png';
 import woolworthsLogo from '../assets/images/partners/partner-woolworthsgroup.png';
 
-// Team photos - Import all team member photos organized by department
-// Design
-import teamAlexWood from '../assets/images/team/design/Alex Wood : Design.png';
-import teamBenAldred from '../assets/images/team/design/Ben Aldred : Design.png';
-import teamCatBurrell from '../assets/images/team/design/Cat Burrell : Design.png';
-import teamCharlesWang from '../assets/images/team/design/Charles Wang : Design.png';
-import teamChrisEnnis from '../assets/images/team/design/Chris Ennis : Design.png';
-import teamJamesStump from '../assets/images/team/design/James Stump : Design.png';
-import teamKaiMao from '../assets/images/team/design/Kai Mao : Design.png';
-import teamKyrstinRodriguez from '../assets/images/team/design/Kyrstin Rodriguez : Design.png';
-import teamMarissaMeier from '../assets/images/team/design/Marissa Meier : Design.png';
-import teamSadieEvans from '../assets/images/team/design/Sadie Evans : Design.png';
-import teamSeanOBrien from '../assets/images/team/design/Sean O\'Brien : Design.png';
-
-// Strategy
-import teamAmanPaul from '../assets/images/team/strategy/Aman Paul : Strategy.png';
-import teamErinMcAuliffe from '../assets/images/team/strategy/Erin McAuliffe : Strategy.png';
-import teamJaneS from '../assets/images/team/strategy/Jane S : Strategy.png';
-import teamMaxBrenner from '../assets/images/team/strategy/Max Brenner : Strategy.png';
-import teamMiaDiMaio from '../assets/images/team/strategy/Mia DiMaio : Strategy.png';
-import teamNickKwok from '../assets/images/team/strategy/Nick Kwok : Strategy.png';
-import teamSamBeckerMiyadai from '../assets/images/team/strategy/Sam Becker-Miyadai : Strategy.png';
-
-// Operations
-import teamCassMorgan from '../assets/images/team/operations/Cass Morgan : Operations.png';
-import teamRichardPrenderville from '../assets/images/team/operations/Richard Prenderville : Operations.png';
-
-// Finance
-import teamHarryBibracherNewell from '../assets/images/team/finance/Harry Bibracher-Newell : Finance.png';
-import teamJannatPoddar from '../assets/images/team/finance/Jannat Poddar : Finance.png';
-
-// Accounts
-import teamMackenzieConrad from '../assets/images/team/accounts/Mackenzie Conrad : Accounts.png';
-import teamNardosBerhane from '../assets/images/team/accounts/Nardos Berhane : Accounts.png';
-
-// CEO
-import teamDusanHamlin from '../assets/images/team/ceo/Dusan Hamlin : CEO.png';
-
-// Managing Director
-import teamToriJefferson from '../assets/images/team/managing-director/Tori Jefferson : Managing Director.png';
+// Team photos - 7 leadership team members (flat folder)
+import teamAmanPaul from '../assets/images/team/Aman Paul - Strategy.png';
+import teamBenAldred from '../assets/images/team/Ben Aldred : Design.png';
+import teamDusanHamlin from '../assets/images/team/Dusan Hamlin : CEO.png';
+import teamHarryBibracherNewell from '../assets/images/team/Harry Bibracher-Newell : Finance.png';
+import teamJaneS from '../assets/images/team/Jane S : Managing Director UK.png';
+import teamLynetteWebb from '../assets/images/team/Lynette Webb : AI.png';
+import teamToriJefferson from '../assets/images/team/Tori Jefferson : Managing Director US.png';
 
 // About page videos
 import aboutHeroVideo from '../assets/videos/about/tp-about-hero.mp4?url';
@@ -136,35 +104,27 @@ export const PARTNER_LOGOS = [
   { logo: woolworthsLogo, name: 'Woolworths Group' },
 ] as const;
 
-// Team photos mapping - maps filename (without extension) to imported image
+// Team photos mapping - 7 leadership team (filename without extension → image)
 export const TEAM_PHOTOS = {
-  'Alex Wood : Design': teamAlexWood,
-  'Aman Paul : Strategy': teamAmanPaul,
+  'Aman Paul - Strategy': teamAmanPaul,
   'Ben Aldred : Design': teamBenAldred,
-  'Cass Morgan : Operations': teamCassMorgan,
-  'Cat Burrell : Design': teamCatBurrell,
-  'Charles Wang : Design': teamCharlesWang,
-  'Chris Ennis : Design': teamChrisEnnis,
   'Dusan Hamlin : CEO': teamDusanHamlin,
-  'Erin McAuliffe : Strategy': teamErinMcAuliffe,
   'Harry Bibracher-Newell : Finance': teamHarryBibracherNewell,
-  'James Stump : Design': teamJamesStump,
-  'Jane S : Strategy': teamJaneS,
-  'Jannat Poddar : Finance': teamJannatPoddar,
-  'Kai Mao : Design': teamKaiMao,
-  'Kyrstin Rodriguez : Design': teamKyrstinRodriguez,
-  'Mackenzie Conrad : Accounts': teamMackenzieConrad,
-  'Marissa Meier : Design': teamMarissaMeier,
-  'Max Brenner : Strategy': teamMaxBrenner,
-  'Mia DiMaio : Strategy': teamMiaDiMaio,
-  'Nardos Berhane : Accounts': teamNardosBerhane,
-  'Nick Kwok : Strategy': teamNickKwok,
-  'Richard Prenderville : Operations': teamRichardPrenderville,
-  'Sadie Evans : Design': teamSadieEvans,
-  'Sam Becker-Miyadai : Strategy': teamSamBeckerMiyadai,
-  'Sean O\'Brien : Design': teamSeanOBrien,
-  'Tori Jefferson : Managing Director': teamToriJefferson,
+  'Jane S : Managing Director UK': teamJaneS,
+  'Lynette Webb : AI': teamLynetteWebb,
+  'Tori Jefferson : Managing Director US': teamToriJefferson,
 } as const;
+
+/** Display order for leadership team on About page */
+export const TEAM_DISPLAY_ORDER: (keyof typeof TEAM_PHOTOS)[] = [
+  'Aman Paul - Strategy',
+  'Ben Aldred : Design',
+  'Dusan Hamlin : CEO',
+  'Harry Bibracher-Newell : Finance',
+  'Jane S : Managing Director UK',
+  'Lynette Webb : AI',
+  'Tori Jefferson : Managing Director US',
+];
 
 // About page assets
 export const ABOUT_ASSETS = {

@@ -15,34 +15,39 @@ export interface TeamMember {
  * Parses a filename to extract name and department
  * Supports formats:
  * - "FirstName LastName : Department.png" -> { name: "FirstName LastName", department: "Department" }
+ * - "FirstName LastName - Department.png" -> { name: "FirstName LastName", department: "Department" }
  * - "FirstName LastName.png" -> { name: "FirstName LastName", department: null }
- * 
+ *
  * @param filename - The full filename (e.g., "James Stump : Design.png")
  * @returns Object with name and department
  */
 export function parseTeamMemberFilename(filename: string): { name: string; department: string | null } {
   // Remove file extension
   const nameWithoutExt = filename.replace(/\.(png|jpg|jpeg)$/i, '').trim();
-  
-  // Check if filename contains " : " separator for department
-  const departmentSeparator = ' : ';
-  const separatorIndex = nameWithoutExt.indexOf(departmentSeparator);
-  
-  if (separatorIndex !== -1) {
-    // Has department
-    const name = nameWithoutExt.substring(0, separatorIndex).trim();
-    const department = nameWithoutExt.substring(separatorIndex + departmentSeparator.length).trim();
+
+  // Prefer " : " then " - " as department separator
+  const colonSep = ' : ';
+  const dashSep = ' - ';
+  const colonIndex = nameWithoutExt.indexOf(colonSep);
+  const dashIndex = nameWithoutExt.indexOf(dashSep);
+
+  const useColon = colonIndex !== -1;
+  const useDash = dashIndex !== -1 && (colonIndex === -1 || dashIndex < colonIndex);
+  const sep = useColon ? colonSep : useDash ? dashSep : '';
+  const sepIndex = useColon ? colonIndex : useDash ? dashIndex : -1;
+
+  if (sepIndex !== -1) {
+    const name = nameWithoutExt.substring(0, sepIndex).trim();
+    const department = nameWithoutExt.substring(sepIndex + sep.length).trim();
     return {
-      name: name || nameWithoutExt, // Fallback to full string if name is empty
+      name: name || nameWithoutExt,
       department: department || null,
     };
-  } else {
-    // No department in filename
-    return {
-      name: nameWithoutExt,
-      department: null,
-    };
   }
+  return {
+    name: nameWithoutExt,
+    department: null,
+  };
 }
 
 /**

@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { BORDER_RADIUS, COLORS, LAYOUT, SPACING, TYPOGRAPHY } from '../../constants/theme';
-import { ABOUT_ASSETS, PARTNER_LOGOS, TEAM_PHOTOS } from '../../constants/assets';
-import { createTeamMemberFromFilename, shuffleArray, TeamMember } from '../../constants/team';
+import { ABOUT_ASSETS, PARTNER_LOGOS, TEAM_PHOTOS, TEAM_DISPLAY_ORDER } from '../../constants/assets';
+import { createTeamMemberFromFilename, TeamMember } from '../../constants/team';
 import { getFadeInStyles } from '../../utils/animations';
 import { TRANSITIONS, TRANSFORMS, ANIMATION_DELAYS } from '../../constants/animations';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
@@ -21,23 +21,10 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
   const [hoveredMember, setHoveredMember] = useState<TeamMember | null>(null);
 
   const teamMembers = useMemo(() => {
-    const members: TeamMember[] = Object.entries(TEAM_PHOTOS).map(([filenameKey, imageSrc]) => {
-      const filename = `${filenameKey}.png`;
-      return createTeamMemberFromFilename(filename, imageSrc);
+    return TEAM_DISPLAY_ORDER.map((key) => {
+      const imageSrc = TEAM_PHOTOS[key];
+      return createTeamMemberFromFilename(`${key}.png`, imageSrc);
     });
-    const priorityMemberIds = [
-      'Dusan Hamlin : CEO',
-      'Ben Aldred : Design',
-      'Aman Paul : Strategy',
-      'Tori Jefferson : Managing Director',
-    ];
-    const priorityMembers: TeamMember[] = [];
-    priorityMemberIds.forEach((id) => {
-      const member = members.find((m) => m.id === id);
-      if (member) priorityMembers.push(member);
-    });
-    const remainingMembers = members.filter((m) => !priorityMemberIds.includes(m.id));
-    return [...priorityMembers, ...shuffleArray(remainingMembers)];
   }, []);
 
   return (
@@ -72,7 +59,7 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
             paddingTop: isMobile ? SPACING.md : 0,
           }}
         >
-          Small team. Smart moves. Big impact. We work alongside your team, make the thinking tangible, and build foundations that others can scale.
+          We work where the future is still being figured out: new products new positions new possibilities.
         </p>
         <Video
           key={isMobile ? 'about-hero-mobile' : 'about-hero-desktop'}
@@ -81,6 +68,76 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
           loadImmediately={true}
           style={{ width: '100%' }}
         />
+      </section>
+
+      <section
+        id="services"
+        ref={servicesRef}
+        style={{
+          gridColumn: '1 / -1',
+          marginTop: SPACING.hero,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: LAYOUT.grid.gapMedium,
+          ...getFadeInStyles(servicesVisible),
+        }}
+      >
+        <p
+          style={{
+            fontSize: TYPOGRAPHY.fontSize.base,
+            color: COLORS.text.muted,
+            fontWeight: TYPOGRAPHY.fontWeight.normal,
+            letterSpacing: TYPOGRAPHY.letterSpacing.base,
+            lineHeight: '1.4',
+            margin: 0,
+            maxWidth: '469px',
+          }}
+        >
+          We work directly with marketing leaders to shape the next move. We concept ideas, develop strategies, and make the vision tangible through stories, design, and experiences.
+        </p>
+        <div style={{ display: 'flex', gap: '24px', marginTop: '24px' }}>
+          <div style={{ flex: 1, maxWidth: '360px' }}>
+            <p
+              style={{
+                fontSize: TYPOGRAPHY.fontSize.base,
+                color: COLORS.text.muted,
+                fontWeight: TYPOGRAPHY.fontWeight.normal,
+                letterSpacing: TYPOGRAPHY.letterSpacing.base,
+                lineHeight: '1.4',
+                margin: '0 0 24px 0',
+              }}
+            >
+              A partner to plan your future
+            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <ServiceItem title="AI strategy" body="Positioning, architecture and naming, go to market" isVisible={servicesVisible} />
+              <ServiceItem title="Brand strategy" body="Positioning, architecture and naming, go to market" isVisible={servicesVisible} />
+              <ServiceItem title="Product strategy" body="New proposition and product development" isVisible={servicesVisible} />
+              <ServiceItem title="Experience strategy" body="Experience visioning and ideation, service design" isVisible={servicesVisible} />
+              <ServiceItem title="Org enablement" body="Organizational design, strategic planning, optimizing process" isVisible={servicesVisible} />
+            </div>
+          </div>
+          <div style={{ flex: 1, maxWidth: '360px' }}>
+            <p
+              style={{
+                fontSize: TYPOGRAPHY.fontSize.base,
+                color: COLORS.text.muted,
+                fontWeight: TYPOGRAPHY.fontWeight.normal,
+                letterSpacing: TYPOGRAPHY.letterSpacing.base,
+                lineHeight: '1.4',
+                margin: '0 0 24px 0',
+              }}
+            >
+              A partner to bring your brand to life
+            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <ServiceItem title="Creative concepting" body="Showcasing the future of the brand" isVisible={servicesVisible} />
+              <ServiceItem title="Brand identity & design" body="Design systems, GTM toolkits and assets" isVisible={servicesVisible} />
+              <ServiceItem title="Experience prototyping" body="Rapid building and testing of experience concepts" isVisible={servicesVisible} />
+              <ServiceItem title="Customer experience design" body="Digital, product and physical retail design" isVisible={servicesVisible} />
+            </div>
+          </div>
+        </div>
       </section>
 
       <section
@@ -145,76 +202,6 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
       </section>
 
       <section
-        id="services"
-        ref={servicesRef}
-        style={{
-          gridColumn: '1 / -1',
-          marginTop: SPACING.hero,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: LAYOUT.grid.gapMedium,
-          ...getFadeInStyles(servicesVisible),
-        }}
-      >
-        <p
-          style={{
-            fontSize: TYPOGRAPHY.fontSize.base,
-            color: COLORS.text.muted,
-            fontWeight: TYPOGRAPHY.fontWeight.normal,
-            letterSpacing: TYPOGRAPHY.letterSpacing.base,
-            lineHeight: '1.4',
-            margin: 0,
-            maxWidth: '469px',
-          }}
-        >
-          We work where the future is still being figured out: new products, new positions, new possibilities. We bring clarity to the ambition, craft to the execution, and momentum to everything that follows.
-        </p>
-        <div style={{ display: 'flex', gap: '24px', marginTop: '24px' }}>
-          <div style={{ flex: 1, maxWidth: '360px' }}>
-            <p
-              style={{
-                fontSize: TYPOGRAPHY.fontSize.base,
-                color: COLORS.text.muted,
-                fontWeight: TYPOGRAPHY.fontWeight.normal,
-                letterSpacing: TYPOGRAPHY.letterSpacing.base,
-                lineHeight: '1.4',
-                margin: '0 0 24px 0',
-              }}
-            >
-              A partner to plan your future
-            </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <ServiceItem title="AI strategy" body="Positioning, architecture and naming, go to market" isVisible={servicesVisible} />
-              <ServiceItem title="Brand strategy" body="Positioning, architecture and naming, go to market" isVisible={servicesVisible} />
-              <ServiceItem title="Product strategy" body="New proposition and product development" isVisible={servicesVisible} />
-              <ServiceItem title="Experience strategy" body="Experience visioning and ideation, service design" isVisible={servicesVisible} />
-              <ServiceItem title="Org enablement" body="Organizational design, strategic planning, optimizing process" isVisible={servicesVisible} />
-            </div>
-          </div>
-          <div style={{ flex: 1, maxWidth: '360px' }}>
-            <p
-              style={{
-                fontSize: TYPOGRAPHY.fontSize.base,
-                color: COLORS.text.muted,
-                fontWeight: TYPOGRAPHY.fontWeight.normal,
-                letterSpacing: TYPOGRAPHY.letterSpacing.base,
-                lineHeight: '1.4',
-                margin: '0 0 24px 0',
-              }}
-            >
-              A partner to bring your brand to life
-            </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <ServiceItem title="Creative concepting" body="Showcasing the future of the brand" isVisible={servicesVisible} />
-              <ServiceItem title="Brand identity & design" body="Design systems, GTM toolkits and assets" isVisible={servicesVisible} />
-              <ServiceItem title="Experience prototyping" body="XYZ" isVisible={servicesVisible} />
-              <ServiceItem title="Customer experience design" body="Digital, product and physical retail design" isVisible={servicesVisible} />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
         id="team"
         ref={teamRef}
         style={{
@@ -237,9 +224,9 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
               margin: '0 0 16px 0',
             }}
           >
-            Small team. Smart f#@&!$.
+            Our leadership team
           </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', maxWidth: '620px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', maxWidth: '620px' }}>
             {teamMembers.map((member) => (
               <button
                 key={member.id}
@@ -249,10 +236,10 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
                 onBlur={() => setHoveredMember(null)}
                 style={{
                   font: 'inherit',
-                  width: `${LAYOUT.teamPhotoSizePx}px`,
-                  height: `${LAYOUT.teamPhotoSizePx}px`,
+                  width: `${LAYOUT.teamPhotoRect.widthPx}px`,
+                  height: `${LAYOUT.teamPhotoRect.heightPx}px`,
                   backgroundColor: 'transparent',
-                  borderRadius: '0px',
+                  borderRadius: BORDER_RADIUS.sm,
                   overflow: 'hidden',
                   opacity: teamVisible ? (hoveredMember?.id === member.id ? 0.8 : 1) : 0,
                   transform: teamVisible ? TRANSFORMS.slideUp.visible : TRANSFORMS.slideUp.hidden,
