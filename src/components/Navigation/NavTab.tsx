@@ -18,6 +18,8 @@ export interface NavTabProps {
   justifyContent?: 'flex-start' | 'center';
   /** When true, label always uses secondary color (e.g. Contact tab) */
   labelAlwaysSecondary?: boolean;
+  /** When true, label uses primary color (e.g. "What we did" when overlay open) */
+  labelUsePrimary?: boolean;
 }
 
 export const NavTab: React.FC<NavTabProps> = ({
@@ -35,6 +37,7 @@ export const NavTab: React.FC<NavTabProps> = ({
   minHeight,
   justifyContent = 'center',
   labelAlwaysSecondary = false,
+  labelUsePrimary = false,
 }) => {
   const baseStyle: React.CSSProperties = {
     font: 'inherit',
@@ -59,7 +62,11 @@ export const NavTab: React.FC<NavTabProps> = ({
     ...(children && { overflow: 'hidden' as const }),
   };
 
-  const labelColor = labelAlwaysSecondary ? COLORS.text.secondary : (isActive ? COLORS.text.primary : COLORS.text.secondary);
+  const labelColor = labelUsePrimary
+    ? COLORS.text.primary
+    : labelAlwaysSecondary
+      ? COLORS.text.secondary
+      : (isActive ? COLORS.text.primary : COLORS.text.secondary);
   const labelStyle: React.CSSProperties = {
     fontSize: TYPOGRAPHY.fontSize.base,
     fontWeight: TYPOGRAPHY.fontWeight.normal,

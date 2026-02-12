@@ -6,17 +6,20 @@ import { TRANSITIONS, TRANSFORMS, ANIMATION_DELAYS } from '../../constants/anima
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import { useProjectPreload } from '../../hooks/useProjectPreload';
 import { Video } from '../Video/Video';
+import { ProjectImage } from '../ProjectImage/ProjectImage';
 import { LogoSVG } from '../Logo/LogoSVG';
 import { Text } from '../UI/Text';
+
+const SHOW_PIXEL_SECTION = false; // Toggle when re-enabling the Pixel work section
 
 export interface WorkContentProps {
   isMobile: boolean;
   projectsRef: React.MutableRefObject<HTMLElement | null>;
-  activeTab: 'work' | 'about' | 'contact';
+  activeTab: 'work' | 'about' | 'ai' | 'contact';
   setActiveProjectName: React.Dispatch<React.SetStateAction<string | null>>;
   isNavCompact: boolean;
   navRef: React.RefObject<HTMLElement | null>;
-  onProjectMediaClick: (sectionId: 'gemini' | 'chromebook' | 'polk') => void;
+  onProjectMediaClick: (sectionId: 'gemini' | 'pixel' | 'games' | 'chromebook' | 'polk') => void;
 }
 
 export function WorkContent({
@@ -32,16 +35,45 @@ export function WorkContent({
   const [firstHeroImageVisible, setFirstHeroImageVisible] = useState(false);
 
   const googleProjectRef = useRef<HTMLElement | null>(null);
+  const pixelProjectRef = useRef<HTMLElement | null>(null);
+  const gamesProjectRef = useRef<HTMLElement | null>(null);
   const chromebookProjectRef = useRef<HTMLElement | null>(null);
   const polkProjectRef = useRef<HTMLElement | null>(null);
 
-  const projectRefs = useMemo(
-    () => [googleProjectRef, chromebookProjectRef, polkProjectRef],
-    []
+  const projectEntries = useMemo(() => {
+    const entries: Array<{ id: 'gemini' | 'games' | 'pixel' | 'chromebook' | 'polk'; ref: typeof googleProjectRef }> = [
+      { id: 'gemini', ref: googleProjectRef },
+      { id: 'games', ref: gamesProjectRef },
+    ];
+    if (SHOW_PIXEL_SECTION) {
+      entries.push({ id: 'pixel', ref: pixelProjectRef });
+    }
+    entries.push(
+      { id: 'chromebook', ref: chromebookProjectRef },
+      { id: 'polk', ref: polkProjectRef },
+    );
+    return entries;
+  }, [googleProjectRef, gamesProjectRef, pixelProjectRef, chromebookProjectRef, polkProjectRef]);
+
+  const projectVisibleStates = useProjectPreload(
+    projectEntries.map((entry) => entry.ref),
+    activeTab
   );
 
-  const projectVisibleStates = useProjectPreload(projectRefs, activeTab);
-  const [googleVisible, chromebookVisible, polkVisible] = projectVisibleStates;
+  const projectVisibilityMap = useMemo(
+    () =>
+      projectEntries.reduce<Record<string, boolean>>((acc, entry, index) => {
+        acc[entry.id] = projectVisibleStates[index] ?? false;
+        return acc;
+      }, {}),
+    [projectEntries, projectVisibleStates]
+  );
+
+  const googleVisible = projectVisibilityMap.gemini ?? false;
+  const gamesVisible = projectVisibilityMap.games ?? false;
+  const pixelVisible = SHOW_PIXEL_SECTION ? projectVisibilityMap.pixel ?? false : false;
+  const chromebookVisible = projectVisibilityMap.chromebook ?? false;
+  const polkVisible = projectVisibilityMap.polk ?? false;
 
   useEffect(() => {
     setFirstHeroImageVisible(false);
@@ -57,9 +89,13 @@ export function WorkContent({
     }
     const projects = [
       { ref: googleProjectRef, name: 'Google Gemini' },
+      { ref: gamesProjectRef, name: 'The Games' },
       { ref: chromebookProjectRef, name: 'Chromebook.com' },
       { ref: polkProjectRef, name: 'Polk Audio' },
     ];
+    if (SHOW_PIXEL_SECTION) {
+      projects.splice(2, 0, { ref: pixelProjectRef, name: 'Pixel 10' });
+    }
     let lastActiveProject: string | null = null;
     let rafId: number | null = null;
     const checkProjectOverlap = () => {
@@ -106,9 +142,13 @@ export function WorkContent({
     }
     const projects = [
       { ref: googleProjectRef, name: 'Google Gemini' },
+      { ref: gamesProjectRef, name: 'The Games' },
       { ref: chromebookProjectRef, name: 'Chromebook.com' },
       { ref: polkProjectRef, name: 'Polk Audio' },
     ];
+    if (SHOW_PIXEL_SECTION) {
+      projects.splice(2, 0, { ref: pixelProjectRef, name: 'Pixel 10' });
+    }
     let lastActiveProject: string | null = null;
     let rafId: number | null = null;
     const checkProjectInView = () => {
@@ -144,9 +184,12 @@ export function WorkContent({
     };
   }, [isMobile, activeTab, setActiveProjectName]);
 
-  const getProjectClickableContainerProps = (sectionId: 'gemini' | 'chromebook' | 'polk') => {
-    if (!isMobile && !isNavCompact) return undefined;
+  const getProjectClickableContainerProps = (sectionId: 'gemini' | 'pixel' | 'games' | 'chromebook' | 'polk') => {
+    // Always include data-tp-project-media so cursor luminance can find work tiles (and use 0.3 fallback when sampling fails)
+    const base = { 'data-tp-project-media': sectionId };
+    if (!isMobile && !isNavCompact) return base;
     return {
+      ...base,
       role: 'button' as const,
       tabIndex: 0,
       onClick: () => onProjectMediaClick(sectionId),
@@ -157,7 +200,6 @@ export function WorkContent({
         }
       },
       'aria-label': 'Open project info',
-      'data-tp-project-media': sectionId,
     };
   };
 
@@ -246,6 +288,121 @@ export function WorkContent({
             }}
           />
         </section>
+
+        <section
+          ref={(el: HTMLElement | null) => { gamesProjectRef.current = el; }}
+          data-project-section="games"
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: LAYOUT.grid.gap,
+            marginTop: LAYOUT.grid.gap,
+          }}
+        >
+          <Video
+            key={isMobile ? 'games-hero-mobile' : 'games-hero-desktop'}
+            loadImmediately={gamesVisible}
+            src={isMobile ? PROJECT_ASSETS.games.hero.mobile : PROJECT_ASSETS.games.hero.desktop}
+            aspectRatio={isMobile ? '625 / 710' : '1260 / 710'}
+            containerProps={getProjectClickableContainerProps('games')}
+            style={{
+              width: '100%',
+              cursor: isMobile || !isNavCompact ? undefined : 'pointer',
+              ...preloadedVideoStyle(gamesVisible),
+            }}
+          />
+          {!isMobile && (
+            <Video
+              loadImmediately={gamesVisible}
+              src={PROJECT_ASSETS.games.large2}
+              aspectRatio="1260 / 710"
+              containerProps={getProjectClickableContainerProps('games')}
+              style={{
+                width: '100%',
+                cursor: !isNavCompact ? undefined : 'pointer',
+                ...preloadedVideoStyle(gamesVisible),
+              }}
+            />
+          )}
+          <Video
+            key={isMobile ? 'games-large3-mobile' : 'games-large3-desktop'}
+            loadImmediately={gamesVisible}
+            src={isMobile ? PROJECT_ASSETS.games.large3.mobile : PROJECT_ASSETS.games.large3.desktop}
+            aspectRatio={isMobile ? '625 / 710' : '1260 / 710'}
+            containerProps={getProjectClickableContainerProps('games')}
+            style={{
+              width: '100%',
+              cursor: isMobile || !isNavCompact ? undefined : 'pointer',
+              ...preloadedVideoStyle(gamesVisible),
+            }}
+          />
+          <Video
+            key={isMobile ? 'games-large4-mobile' : 'games-large4-desktop'}
+            loadImmediately={gamesVisible}
+            src={isMobile ? PROJECT_ASSETS.games.large4.mobile : PROJECT_ASSETS.games.large4.desktop}
+            aspectRatio={isMobile ? '625 / 710' : '1260 / 710'}
+            containerProps={getProjectClickableContainerProps('games')}
+            style={{
+              width: '100%',
+              cursor: isMobile || !isNavCompact ? undefined : 'pointer',
+              ...preloadedVideoStyle(gamesVisible),
+            }}
+          />
+        </section>
+
+        {SHOW_PIXEL_SECTION && (
+          <section
+            ref={(el: HTMLElement | null) => {
+              pixelProjectRef.current = el;
+            }}
+            data-project-section="pixel"
+            style={{
+              display: 'grid',
+              gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)',
+              gap: LAYOUT.grid.gap,
+              marginTop: LAYOUT.grid.gap,
+            }}
+          >
+            <ProjectImage
+              key={isMobile ? 'pixel-hero-mobile' : 'pixel-hero-desktop'}
+              src={isMobile ? PROJECT_ASSETS.pixel.hero.mobile : PROJECT_ASSETS.pixel.hero.desktop}
+              aspectRatio={isMobile ? '625 / 710' : '1260 / 710'}
+              loadImmediately={pixelVisible}
+              containerProps={getProjectClickableContainerProps('pixel')}
+              style={{
+                gridColumn: isMobile ? '1' : '1 / -1',
+                cursor: isMobile || !isNavCompact ? undefined : 'pointer',
+                ...preloadedVideoStyle(pixelVisible),
+              }}
+            />
+            <ProjectImage
+              src={PROJECT_ASSETS.pixel.left}
+              aspectRatio="625 / 710"
+              loadImmediately={pixelVisible}
+              containerProps={getProjectClickableContainerProps('pixel')}
+              style={{ cursor: isMobile || !isNavCompact ? undefined : 'pointer', ...preloadedVideoStyle(pixelVisible) }}
+            />
+            <ProjectImage
+              src={PROJECT_ASSETS.pixel.right}
+              aspectRatio="625 / 710"
+              loadImmediately={pixelVisible}
+              containerProps={getProjectClickableContainerProps('pixel')}
+              style={{ cursor: isMobile || !isNavCompact ? undefined : 'pointer', ...preloadedVideoStyle(pixelVisible) }}
+            />
+            <ProjectImage
+              key={isMobile ? 'pixel-large-mobile' : 'pixel-large-desktop'}
+              src={isMobile ? PROJECT_ASSETS.pixel.large.mobile : PROJECT_ASSETS.pixel.large.desktop}
+              aspectRatio={isMobile ? '625 / 710' : '1260 / 710'}
+              loadImmediately={pixelVisible}
+              containerProps={getProjectClickableContainerProps('pixel')}
+              style={{
+                gridColumn: isMobile ? '1' : '1 / -1',
+                cursor: isMobile || !isNavCompact ? undefined : 'pointer',
+                ...preloadedVideoStyle(pixelVisible),
+              }}
+            />
+          </section>
+        )}
 
         <section
           ref={(el: HTMLElement | null) => { chromebookProjectRef.current = el; }}

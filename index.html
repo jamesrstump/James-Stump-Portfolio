@@ -37,9 +37,14 @@
         display: none;
       }
 
-      /* Custom cursor: hide native cursor when our cursor is active (pointer devices only) */
-      body.tp-custom-cursor-active,
-      body.tp-custom-cursor-active * {
+      /* Hide default cursor at all times; custom cursor is shown via JS when applicable.
+         Repeated and injected at runtime in main.tsx so it wins cascade order (cursor stays hidden
+         when moving down the page over videos, dynamic content, etc.). */
+      html, body,
+      html *, body *,
+      html *::before, html *::after,
+      body *::before, body *::after,
+      video, canvas {
         cursor: none !important;
       }
     </style>
