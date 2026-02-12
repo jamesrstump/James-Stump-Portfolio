@@ -24,6 +24,11 @@ export const COLORS = {
   },
   // Logo opacity
   logoOpacity: 0.1,
+  /** Adaptive cursor: light (nav-style) over dark content, dark over light content */
+  cursor: {
+    light: { bg: 'rgba(239, 237, 233, 0.6)', text: '#000000' },
+    dark: { bg: 'rgba(43, 37, 37, 0.4)', text: '#ffffff' },
+  },
 } as const;
 
 // Typography
@@ -55,6 +60,8 @@ export const SPACING = {
   xxxl: '80px',
   hero: '100px',
   footer: '200px',
+  /** Gap between page sections (e.g. About page) */
+  sectionGap: '120px',
   /** Mobile contact dropdown panel padding */
   contactDropdown: '15px',
 } as const;
@@ -69,6 +76,7 @@ export const LAYOUT = {
   nav: {
     height: '30px',
     padding: '10px',
+    paddingPx: 10,
     paddingCompact: '10px 20px',
     gap: '5px',
     zIndex: 100,
@@ -98,11 +106,22 @@ export const LAYOUT = {
     widthPx: 80,
     heightPx: 100,
   },
-  /** Project overlay (mobile): side padding each side, aspect ratio for content */
+  /** Project overlay: side padding (mobile), insets (desktop), aspect ratio */
   projectOverlay: {
     sidePaddingPx: 20,
+    insetRightPx: 20,
+    insetBottomPx: 10,
+    /** Slide offset for mobile overlay/dropdown translateY (e.g. calc(100% + 20px)) */
+    slideOffsetPx: 20,
+    /** Desktop overlay slide-off offset (e.g. translateX calc(-100% - 24px)) */
+    slideOffsetXPx: 24,
+    minWidthPx: 240,
+    /** Scroll fade mask size in px (top/bottom gradient) */
+    scrollFadePx: 10,
     aspectRatio: 625 / 710,
   },
+  /** Desktop Contact dropdown max height when expanded */
+  contactDropdownMaxHeightPx: 60,
   content: {
     padding: '50px 10px 0 10px',
     paddingMobile: '0 10px 0 10px',

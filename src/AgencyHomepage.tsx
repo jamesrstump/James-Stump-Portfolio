@@ -2,45 +2,50 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { BREAKPOINTS, COLORS, TYPOGRAPHY, SPACING, BORDER_RADIUS, LAYOUT } from './constants/theme';
 import { useScrollAnimation } from './hooks/useScrollAnimation';
 import { getFadeInSmallStyles } from './utils/animations';
-import { TRANSITIONS, ANIMATION_TIMINGS, ANIMATION_EASING } from './constants/animations';
+import { TRANSITIONS, ANIMATION_TIMINGS, ANIMATION_EASING, TAB_TRANSITION_MS } from './constants/animations';
 import { ProjectInfoOverlay } from './components/ProjectInfoOverlay/ProjectInfoOverlay';
 import { CustomCursor } from './components/CustomCursor/CustomCursor';
 import { Footer } from './components/Footer/Footer';
 import { NavTab } from './components/Navigation/NavTab';
 import { WorkContent } from './components/WorkContent/WorkContent';
 import { AboutContent } from './components/AboutContent/AboutContent';
+import { AIContent } from './components/AIContent/AIContent';
 
-function getTabFromPath(): 'work' | 'about' | 'contact' {
+export type TabId = 'work' | 'about' | 'ai' | 'contact';
+
+function getTabFromPath(): TabId {
   const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '') || '/';
   const pathname = window.location.pathname;
   const pathWithoutBase = pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
   const segment = pathWithoutBase.replace(/^\/|\/$/g, '').split('/')[0]?.toLowerCase() || '';
-  if (segment === 'about' || segment === 'contact') return segment;
+  if (segment === 'about' || segment === 'contact' || segment === 'ai') return segment;
   return 'work';
 }
 
-function getPathForTab(tab: 'work' | 'about' | 'contact'): string {
+function getPathForTab(tab: TabId): string {
   const rawBase = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
   const base = rawBase || '/';
   if (tab === 'work') return base;
   return base === '/' ? `/${tab}` : `${base}/${tab}`;
 }
 
-const PROJECT_SECTION_NAMES: Record<'gemini' | 'chromebook' | 'polk', string> = {
+const PROJECT_SECTION_NAMES: Record<'gemini' | 'pixel' | 'games' | 'chromebook' | 'polk', string> = {
   gemini: 'Google Gemini',
+  pixel: 'Pixel 10',
+  games: 'The Games',
   chromebook: 'Chromebook.com',
   polk: 'Polk Audio',
 };
 
 export default function AgencyHomepage() {
-  const [activeTab, setActiveTab] = useState<'work' | 'about' | 'contact'>(getTabFromPath);
+  const [activeTab, setActiveTab] = useState<TabId>(getTabFromPath);
   const [contactDropdownOpen, setContactDropdownOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [activeProjectName, setActiveProjectName] = useState<string | null>(null);
   const [isHoveringClickable, setIsHoveringClickable] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isNavCompact, setIsNavCompact] = useState(false);
-  const [hoveredNavTab, setHoveredNavTab] = useState<'work' | 'about' | 'contact' | null>(null);
+  const [hoveredNavTab, setHoveredNavTab] = useState<TabId | null>(null);
   const [navBottomPosition, setNavBottomPosition] = useState(20);
   const [hoveredEmail, setHoveredEmail] = useState<'hello' | 'careers' | null>(null);
   const projectsRef = useRef<HTMLElement | null>(null);
@@ -141,7 +146,7 @@ export default function AgencyHomepage() {
     };
   }, [isMobile, isNavCompact, activeTab, contactDropdownOpen]);
 
-  // Desktop: position overlay 5px below the Contact tab (updates instantly, no transitions).
+  // Desktop: position overlay 5px below the Contact tab (matches nav tab gap), 10px from viewport bottom.
   useEffect(() => {
     if (isMobile) {
       setProjectOverlayTopPx(10);
@@ -176,7 +181,7 @@ export default function AgencyHomepage() {
     };
   }, [isMobile, isNavCompact, activeTab]);
 
-  const handleProjectMediaClick = (sectionId: 'gemini' | 'chromebook' | 'polk') => {
+  const handleProjectMediaClick = (sectionId: 'gemini' | 'pixel' | 'games' | 'chromebook' | 'polk') => {
     // Desktop: only allow clicks when nav is compact. Mobile: always allow clicks.
     if (activeTab !== 'work') return;
     if (!isMobile && !isNavCompact) return;
@@ -301,11 +306,10 @@ export default function AgencyHomepage() {
     };
   }, [isMobile, activeTab]);
 
-  // Desktop only: cap scroll ~80px before bottom so logo sits in overscroll-reveal zone
+  // Desktop only: cap scroll before bottom so logo sits in overscroll-reveal zone
   useEffect(() => {
     if (isMobile) return;
 
-    const SCROLL_CLAMP_OFFSET = 80;
     let rafId: number | null = null;
 
     const handleScroll = () => {
@@ -385,7 +389,7 @@ export default function AgencyHomepage() {
           // Reset flag after animation completes
           setTimeout(() => {
             isClosingContactRef.current = false;
-          }, 300);
+          }, TAB_TRANSITION_MS.contactCloseDelay);
         });
       }
     };
@@ -400,28 +404,21 @@ export default function AgencyHomepage() {
     };
   }, [isMobile, contactDropdownOpen]);
 
-  const handleTabClick = (tab: 'work' | 'about' | 'contact') => {
+  const handleTabClick = (tab: TabId) => {
     if (tab === 'contact') {
       setProjectInfoOpen(false);
       setContactDropdownOpen(!contactDropdownOpen);
     } else {
       if (tab !== activeTab) {
-        // Phase 1: Fade out current content (match main transition: 300ms)
         setIsTransitioning(true);
-
-        // Phase 2: After fade-out completes, scroll to top and switch tabs
         setTimeout(() => {
           window.scrollTo({ top: 0, behavior: 'auto' });
           setActiveTab(tab);
-
-          // Update URL path so refresh keeps you on the current page
           window.history.replaceState(null, '', getPathForTab(tab));
-
-          // Phase 3: Fade in new content
           setTimeout(() => {
             setIsTransitioning(false);
-          }, 50);
-        }, 300);
+          }, TAB_TRANSITION_MS.between);
+        }, TAB_TRANSITION_MS.fadeOut);
       }
       setContactDropdownOpen(false);
     }
@@ -502,7 +499,7 @@ export default function AgencyHomepage() {
                 top: '50%',
                 transform: 'translateY(-50%)',
                 opacity: !isMobile && isNavCompact && activeProjectName ? 0 : 1,
-                transition: 'opacity 0.3s ease',
+                transition: TRANSITIONS.fast,
               }}>
                 Home
               </span>
@@ -512,26 +509,26 @@ export default function AgencyHomepage() {
                 top: '50%',
                 transform: 'translateY(-50%)',
                 opacity: !isMobile && isNavCompact && activeProjectName ? 1 : 0,
-                transition: 'opacity 0.3s ease',
+                transition: TRANSITIONS.fast,
               }}>
                 {activeProjectName || 'Home'}
               </span>
             </span>
           </button>
 
-          {/* About Tab - 25% when inactive, 50% when active */}
+          {/* About Tab - 25% when inactive, 50% when active (same when on AI page, as AI is subsection of About) */}
           <NavTab
             label="About"
-            isActive={activeTab === 'about'}
+            isActive={activeTab === 'about' || activeTab === 'ai'}
             isHovered={hoveredNavTab === 'about'}
             onClick={() => handleTabClick('about')}
             onMouseEnter={() => { setIsHoveringClickable(true); setHoveredNavTab('about'); }}
             onMouseLeave={() => { setIsHoveringClickable(false); setHoveredNavTab(null); }}
             variant="desktop"
-            width={activeTab === 'about' ? '50%' : '25%'}
+            width={activeTab === 'about' || activeTab === 'ai' ? '50%' : '25%'}
           />
 
-          {/* Contact Tab - ALWAYS 25%; expands inline to reveal email links */}
+          {/* Contact Tab - ALWAYS 25%; only the label is hidden when project overlay is open */}
           <div 
             ref={contactRef}
             onClick={(e) => {
@@ -543,7 +540,7 @@ export default function AgencyHomepage() {
             style={{ width: '25%', display: 'flex', flexDirection: 'column', cursor: 'pointer' }}
           >
             <NavTab
-              label="Contact"
+              label={projectInfoOpen ? 'What we did' : 'Contact'}
               isActive={false}
               isHovered={hoveredNavTab === 'contact'}
               onClick={() => {}}
@@ -553,11 +550,12 @@ export default function AgencyHomepage() {
               width="100%"
               minHeight={LAYOUT.nav.height}
               justifyContent={contactDropdownOpen ? 'flex-start' : 'center'}
-              labelAlwaysSecondary
+              labelAlwaysSecondary={!projectInfoOpen}
+              labelUsePrimary={projectInfoOpen}
               buttonRef={contactButtonRef}
               children={
                 <div style={{
-                  maxHeight: contactDropdownOpen ? '60px' : '0',
+                  maxHeight: contactDropdownOpen ? `${LAYOUT.contactDropdownMaxHeightPx}px` : '0',
                   opacity: contactDropdownOpen ? 1 : 0,
                   overflow: 'hidden',
                   pointerEvents: contactDropdownOpen ? 'auto' : 'none',
@@ -633,8 +631,8 @@ export default function AgencyHomepage() {
             open={projectInfoOpen}
             widthPx={contactTabWidthPx}
             insetTopPx={projectOverlayTopPx}
-            insetLeftPx={20}
-            insetBottomPx={10}
+            insetRightPx={LAYOUT.projectOverlay.insetRightPx}
+            insetBottomPx={LAYOUT.projectOverlay.insetBottomPx}
             activeSectionId={activeProjectName}
             activeSectionLabel={activeProjectName}
             onClose={() => setProjectInfoOpen(false)}
@@ -658,7 +656,7 @@ export default function AgencyHomepage() {
               borderRadius: BORDER_RADIUS.sm,
               padding: SPACING.contactDropdown,
               zIndex: 999,
-              transform: contactDropdownOpen ? 'translateY(0)' : 'translateY(calc(100% + 20px))',
+              transform: contactDropdownOpen ? 'translateY(0)' : `translateY(calc(100% + ${LAYOUT.projectOverlay.slideOffsetPx}px))`,
               opacity: contactDropdownOpen ? 1 : 0,
               pointerEvents: contactDropdownOpen ? 'auto' : 'none',
               transition: TRANSITIONS.fadeInFast,
@@ -741,8 +739,8 @@ export default function AgencyHomepage() {
             style={{
               position: 'fixed',
               bottom: `${navBottomPosition}px`,
-              left: '20px',
-              right: '20px',
+              left: `${LAYOUT.projectOverlay.sidePaddingPx}px`,
+              right: `${LAYOUT.projectOverlay.sidePaddingPx}px`,
               display: 'flex',
               gap: `${LAYOUT.mobileNav.gapPx}px`,
               zIndex: 1000,
@@ -776,7 +774,6 @@ export default function AgencyHomepage() {
               onMouseLeave={() => {}}
               variant="mobile"
               flex={1}
-              labelAlwaysSecondary
             />
           </nav>
         </>
@@ -789,8 +786,8 @@ export default function AgencyHomepage() {
         // Always set paddingLeft explicitly so it resets correctly when switching tabs.
         // About page: align with left edge of About tab (nav padding + Home 25% + gap).
         // Home/Contact: use standard 10px from LAYOUT.content.padding.
-        paddingLeft: !isMobile && activeTab === 'about'
-          ? 'calc(15px + (100% - 20px) * 0.25)'
+        paddingLeft: !isMobile && (activeTab === 'about' || activeTab === 'ai')
+          ? `calc(${SPACING.contactDropdown} + (100% - ${LAYOUT.nav.paddingPx * 2}px) * 0.25)`
           : SPACING.md,
         ...getFadeInSmallStyles(!isTransitioning),
       }}>
@@ -805,7 +802,8 @@ export default function AgencyHomepage() {
             onProjectMediaClick={handleProjectMediaClick}
           />
         )}
-        {activeTab === 'about' && <AboutContent isMobile={isMobile} activeTab={activeTab} />}
+        {activeTab === 'about' && <AboutContent isMobile={isMobile} activeTab={activeTab} onNavigateToAI={() => handleTabClick('ai')} />}
+        {activeTab === 'ai' && <AIContent isMobile={isMobile} activeTab={activeTab} onNavigateToAbout={() => handleTabClick('about')} />}
       </main>
 
       {/* Footer */}

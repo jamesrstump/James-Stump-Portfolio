@@ -168,6 +168,8 @@ export const Video: React.FC<VideoProps> = ({
           <img
             src={poster}
             alt=""
+            draggable={false}
+            onContextMenu={(e) => e.preventDefault()}
             style={{
               position: 'absolute',
               top: 0,

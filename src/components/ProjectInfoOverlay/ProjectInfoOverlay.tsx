@@ -4,9 +4,20 @@ import { TRANSITIONS } from '../../constants/animations';
 
 export type ProjectInfoOverlaySectionId = string;
 
-const MIN_OVERLAY_WIDTH_PX = 280;
-/** Desktop: fixed width when positioned on left (no longer tied to contact tab) */
-const DESKTOP_OVERLAY_WIDTH_PX = 360;
+const DEFAULT_BODY =
+  "We are committed to providing an inclusive and welcoming environment for all members of our community. Instrument does not and shall not discriminate on the basis of race, color, religion, gender, gender expression, age, national origin, disability, marital status, sexual orientation, or military status. Our pay bands ensure compensational equity and serve as an essential benchmark for measuring the velocity of performance against monetary growth.\n\nAs an equal opportunity employer, This Place LLC values the diversity of our work force and the knowledge of our personnel. Labor Condition Applications (LCAs) for specialty occupation petitions are displayed electronically in accordance with notice requirements pursuant to U.S. Department of Labor regulations, and public access files are available pursuant to regulation.";
+
+const PROJECT_DESCRIPTIONS: Record<string, string> = {
+  'Google Gemini':
+    "Crafted brand strategy and creative to establish Gemini's global presence in competitive retail environments, making Google's AI both accessible and human.",
+  'Pixel 10': 'Pixel 10 placeholder description',
+  'The Games':
+    'Reimagined the digital ecosystem and brand architecture for flagship programs, in order to resonate with younger audiences while honoring the legacy of an iconic brand.',
+  'Chromebook.com':
+    'Drove the end to end strategy and creative for chromebook.com, creating a site that shifts user perceptions, drives purchase intent, and brings the brand story to life.',
+  'Polk Audio':
+    "Created a best-in-class customer experience for Polk Audio's website, enabling seamless e-commerce transactions while bringing the brand story and value proposition to life.",
+};
 
 type Props = {
   open: boolean;
@@ -34,7 +45,7 @@ export const ProjectInfoOverlay = React.forwardRef<HTMLDivElement, Props>(functi
 
   // 10px fade at top/bottom so scrolling text softens at edges (both mobile and desktop)
   const scrollFadeMask =
-    'linear-gradient(to bottom, transparent 0, black 10px, black calc(100% - 10px), transparent 100%)';
+    `linear-gradient(to bottom, transparent 0, black ${LAYOUT.projectOverlay.scrollFadePx}px, black calc(100% - ${LAYOUT.projectOverlay.scrollFadePx}px), transparent 100%)`;
 
   // Mobile: half of 625:710 aspect-ratio height, 20px side padding; content scrolls when it overflows
   const [mobileDimensions, setMobileDimensions] = useState<{ width: string; height: string } | null>(null);
@@ -67,27 +78,25 @@ export const ProjectInfoOverlay = React.forwardRef<HTMLDivElement, Props>(functi
     if (isMobile && mobileDimensions) {
       return mobileDimensions.width;
     }
-    // Desktop: fixed width (e.g. left-side overlay no longer matches contact tab)
+    // Desktop: match Contact tab width, with 240px minimum for readability at lower breakpoints
+    if (!isMobile && widthPx != null && Number.isFinite(widthPx) && widthPx > 0) {
+      return `${Math.round(Math.max(LAYOUT.projectOverlay.minWidthPx, widthPx))}px`;
+    }
     if (!isMobile) {
-      return `${DESKTOP_OVERLAY_WIDTH_PX}px`;
+      return `${LAYOUT.projectOverlay.minWidthPx}px`;
     }
-    if (widthPx && Number.isFinite(widthPx) && widthPx > 0) {
-      return `${Math.round(Math.max(MIN_OVERLAY_WIDTH_PX, widthPx))}px`;
-    }
-    return `${MIN_OVERLAY_WIDTH_PX}px`;
+    return `${LAYOUT.projectOverlay.minWidthPx}px`;
   }, [widthPx, isMobile, mobileDimensions]);
 
 
-  // Placeholder copy (same for every section for now)
-  const body =
-    "We are committed to providing an inclusive and welcoming environment for all members of our community. Instrument does not and shall not discriminate on the basis of race, color, religion, gender, gender expression, age, national origin, disability, marital status, sexual orientation, or military status. Our pay bands ensure compensational equity and serve as an essential benchmark for measuring the velocity of performance against monetary growth.\n\nAs an equal opportunity employer, This Place LLC values the diversity of our work force and the knowledge of our personnel. Labor Condition Applications (LCAs) for specialty occupation petitions are displayed electronically in accordance with notice requirements pursuant to U.S. Department of Labor regulations, and public access files are available pursuant to regulation.";
+  const body = (activeSectionLabel && PROJECT_DESCRIPTIONS[activeSectionLabel]) ?? DEFAULT_BODY;
 
   // Mobile: slide up from bottom; Desktop left: slide in from left; Desktop right: slide in from right
   const transform = isMobile
-    ? (open ? 'translateY(0)' : 'translateY(calc(100% + 20px))')
+    ? (open ? 'translateY(0)' : `translateY(calc(100% + ${LAYOUT.projectOverlay.slideOffsetPx}px))`)
     : isDesktopLeft
-      ? (open ? 'translateX(0)' : 'translateX(calc(-100% - 24px))')
-      : (open ? 'translateX(0)' : 'translateX(calc(100% + 24px))');
+      ? (open ? 'translateX(0)' : `translateX(calc(-100% - ${LAYOUT.projectOverlay.slideOffsetXPx}px))`)
+      : (open ? 'translateX(0)' : `translateX(calc(100% + ${LAYOUT.projectOverlay.slideOffsetXPx}px))`);
 
   return (
     <aside
@@ -98,8 +107,8 @@ export const ProjectInfoOverlay = React.forwardRef<HTMLDivElement, Props>(functi
         ...(isMobile
           ? {
               bottom: `${insetBottomPx}px`,
-              left: '20px',
-              right: '20px',
+              left: `${LAYOUT.projectOverlay.sidePaddingPx}px`,
+              right: `${LAYOUT.projectOverlay.sidePaddingPx}px`,
               height: mobileDimensions?.height || 'auto',
             }
           : isDesktopLeft
@@ -117,10 +126,7 @@ export const ProjectInfoOverlay = React.forwardRef<HTMLDivElement, Props>(functi
         backgroundColor: COLORS.background.nav,
         backdropFilter: 'blur(20px)',
         borderRadius: BORDER_RADIUS.sm,
-        paddingTop: 0,
-        paddingBottom: 0,
-        paddingLeft: SPACING.md,
-        paddingRight: SPACING.md,
+        padding: `0 ${SPACING.md}`,
         boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',
@@ -193,6 +199,7 @@ export const ProjectInfoOverlay = React.forwardRef<HTMLDivElement, Props>(functi
                 paddingBottom: SPACING.sm,
                 marginTop: SPACING.md,
                 marginBottom: 0,
+                height: '12px',
               }}
             >
               {activeSectionLabel}
@@ -208,8 +215,8 @@ export const ProjectInfoOverlay = React.forwardRef<HTMLDivElement, Props>(functi
             letterSpacing: TYPOGRAPHY.letterSpacing.base,
             lineHeight: TYPOGRAPHY.lineHeight.base,
             margin: 0,
-            marginTop: SPACING.md,
-            marginBottom: SPACING.md,
+            marginTop: SPACING.sm,
+            marginBottom: SPACING.sm,
             whiteSpace: 'pre-wrap',
           }}
         >

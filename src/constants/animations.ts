@@ -21,6 +21,13 @@ export const ANIMATION_DELAYS = {
   long: '0.4s',
 } as const;
 
+/** Tab switch: fade-out duration, delay before fade-in, contact dropdown close delay */
+export const TAB_TRANSITION_MS = {
+  fadeOut: 300,
+  between: 50,
+  contactCloseDelay: 300,
+} as const;
+
 // Transform values
 export const TRANSFORMS = {
   slideUp: {
