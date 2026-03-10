@@ -99,8 +99,6 @@ export const LAYOUT = {
   },
   /** Desktop: cap scroll this many px before bottom (logo sits in overscroll-reveal zone) */
   scrollClampOffsetPx: 80,
-  /** Team member photo size in px (legacy, was used for circles) */
-  teamPhotoSizePx: 48,
   /** Team member rectangular frame (About page leadership) */
   teamPhotoRect: {
     widthPx: 80,
@@ -143,11 +141,4 @@ export const LAYOUT = {
     /** Mobile footer logo section padding (top, bottom) */
     mobileLogoPadding: '48px 0 56px',
   },
-} as const;
-
-// Z-index layers
-export const Z_INDEX = {
-  nav: 100,
-  mobileNav: 1000,
-  contactDropdown: 999,
 } as const;

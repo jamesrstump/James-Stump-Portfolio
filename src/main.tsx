@@ -2,7 +2,7 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import AgencyHomepage from './AgencyHomepage'
 
-// Inject cursor:none as the last style so it always wins (avoids native cursor reappearing over videos / lower on page)
+// Duplicates cursor:none from index.html so this injected style wins cascade order (avoids native cursor reappearing over videos / lower on page).
 function injectCursorHideStyle() {
   const existing = document.getElementById('tp-hide-native-cursor')
   if (existing) existing.remove()

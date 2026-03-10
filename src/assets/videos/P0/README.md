@@ -1,185 +1,45 @@
-# Work Page Videos
+# Work Page Videos (P0)
 
-This directory contains video assets for the work page showcase. Assets are organized by project and file type.
+Video assets for the work page are organized by project code (P001–P005). All imports are centralized in `src/constants/assets.ts`.
 
-## Folder Structure
+## Folder structure
 
-Each project has its own subdirectory with three type-specific subfolders:
+Each project has a subdirectory with type-specific subfolders:
 
 ```
-work/
-├── gemini/
-│   ├── mp4/          # MP4 video files
-│   ├── webm/         # WebM video files (optional, for better compression)
-│   └── jpeg/         # Poster/fallback images
-└── Puma/
-    ├── mp4/          # MP4 video files
-    ├── webm/         # WebM video files (optional, for better compression)
-    └── jpg/          # Poster/fallback images
+P0/
+├── P001/          # Gemini
+│   ├── mp4/       # MP4 video files
+│   ├── webm/      # WebM (optional)
+│   └── jpeg/      # Poster/fallback images
+├── P002/          # Selected work (partial)
+├── P003/          # Google Pixel 10a
+├── P004/          # Chromebook
+├── P005/          # Polk (selected work)
+└── selected-work/ # Docs only; app imports from P002/ and P005/
 ```
 
-## Video Requirements
+## Naming convention
 
-### Google Gemini Project
+- **Hero:** `Pxxx-01.mp4` (desktop), `Pxxx-01M.mp4` (mobile)
+- **Left/right split:** `Pxxx-02.mp4`, `Pxxx-03.mp4`
+- **Additional roles:** 04/04M, 05/05M, 06/06M, 07/07M, 08/08M (gaming hero), 09, 10 (gaming left/right)
+- **Posters:** Same base name in `jpeg/` (e.g. `P001-01.jpg`, `P001-01M.jpg`)
 
-Videos should be placed in `gemini/` subdirectory, organized by type:
+## Projects and usage
 
-#### MP4 Videos (`gemini/mp4/`)
+| Code  | App key       | Notes |
+|-------|---------------|--------|
+| P001  | gemini        | Hero + left/right split; WebM + posters |
+| P002  | selectedWork  | Items 1, 2, 6 in selected-work carousel (01, 01M, 05, 07, 07M) |
+| P003  | pixel         | Single hero (desktop + mobile); WebM + posters |
+| P004  | chromebook    | Top hero, main hero, left/right, gaming hero + left/right |
+| P005  | selectedWork  | Items 3, 4, 5 in selected-work carousel |
 
-- **tp-gemini-hero.mp4**: Desktop hero video (full-width)
-  - Aspect ratio: 1260:710
-  - Recommended resolution: 1260×710 or 1920×1080
-  - Bitrate: 1.5-2.5 Mbps
-  - Frame rate: 24-30 fps
-  - File size target: < 5MB for 10-15 second clips
-  - **Used on desktop breakpoints only**
-  
-- **mobile-tp-gemini-hero.mp4**: Mobile hero video
-  - **Aspect ratio: 625:710** (matches left/right split images on mobile)
-  - Recommended resolution: 625×710 or 1250×1420 (2x retina)
-  - Bitrate: 1.5-2.5 Mbps
-  - Frame rate: 24-30 fps
-  - File size target: < 4MB for 10-15 second clips
-  - **Used on mobile breakpoints (≤768px)**
-  - **Important**: This aspect ratio ensures the hero has larger real estate and maintains visual impact on mobile devices
-  
-- **tp-gemini-left.mp4**: Left split video
-  - Aspect ratio: 625:710
-  - Recommended resolution: 625×710 or 1250×1420 (2x retina)
-  - Bitrate: 1.5-3 Mbps
-  - Frame rate: 24-30 fps
-  - File size target: < 3MB for 10-15 second clips
-  
-- **tp-gemini-right.mp4**: Right split video
-  - Aspect ratio: 625:710
-  - Recommended resolution: 625×710 or 1250×1420 (2x retina)
-  - Bitrate: 1.5-3 Mbps
-  - Frame rate: 24-30 fps
-  - File size target: < 3MB for 10-15 second clips
+## Video format
 
-#### WebM Videos (`gemini/webm/`) - Optional
+- **Primary:** MP4 (H.264), no audio (muted for autoplay)
+- **Optional:** WebM (VP9) for better compression
+- **Posters:** JPEG in `jpeg/` for each video
 
-For better compression, provide WebM (VP9) versions with matching names:
-- tp-gemini-hero.webm
-- mobile-tp-gemini-hero.webm
-- tp-gemini-left.webm
-- tp-gemini-right.webm
-
-#### Poster Images (`gemini/jpeg/`)
-
-Fallback images shown before video loads, with matching names:
-- tp-gemini-hero.jpg
-- mobile-tp-gemini-hero.jpg
-- tp-gemini-left.jpg
-- tp-gemini-right.jpg
-
-### Puma Project
-
-Videos should be placed in `Puma/` subdirectory, organized by type:
-
-#### MP4 Videos (`Puma/mp4/`)
-
-- **puma-hero.mp4**: Desktop hero video (full-width)
-  - Aspect ratio: 1260:710
-  - Recommended resolution: 1260×710 or 1920×1080
-  - Bitrate: 1.5-2.5 Mbps
-  - Frame rate: 24-30 fps
-  - File size target: < 5MB for 10-15 second clips
-  - **Used on desktop breakpoints only**
-  
-- **mobile-puma-hero.mp4**: Mobile hero video
-  - **Aspect ratio: 625:516** (matches left/right split images on mobile)
-  - Recommended resolution: 625×516 or 1250×1032 (2x retina)
-  - Bitrate: 1.5-2.5 Mbps
-  - Frame rate: 24-30 fps
-  - File size target: < 4MB for 10-15 second clips
-  - **Used on mobile breakpoints (≤768px)**
-  - **Important**: This aspect ratio ensures the hero has larger real estate and maintains visual impact on mobile devices
-  
-- **puma-left.mp4**: Left split video
-  - Aspect ratio: 625:516
-  - Recommended resolution: 625×516 or 1250×1032 (2x retina)
-  - Bitrate: 1.5-3 Mbps
-  - Frame rate: 24-30 fps
-  - File size target: < 3MB for 10-15 second clips
-  
-- **puma-right.mp4**: Right split video
-  - Aspect ratio: 625:516
-  - Recommended resolution: 625×516 or 1250×1032 (2x retina)
-  - Bitrate: 1.5-3 Mbps
-  - Frame rate: 24-30 fps
-  - File size target: < 3MB for 10-15 second clips
-
-#### WebM Videos (`Puma/webm/`) - Optional
-
-For better compression, provide WebM (VP9) versions with matching names:
-- puma-hero.webm
-- mobile-puma-hero.webm
-- puma-left.webm
-- puma-right.webm
-
-#### Poster Images (`Puma/jpg/`)
-
-Fallback images shown before video loads, with matching names:
-- puma-hero.jpg
-- mobile-puma-hero.jpg
-- puma-left.jpg
-- puma-right.jpg
-
-## Mobile Hero Assets
-
-**Important**: Each project should have a separate mobile hero asset for optimal mobile viewing:
-
-- Mobile hero assets use a different aspect ratio that matches the left/right split images:
-  - **Gemini**: 625:710
-  - **Puma**: 625:516
-- This ensures the hero has larger real estate and maintains visual impact on mobile devices
-- The mobile hero automatically replaces the desktop hero on breakpoints ≤768px
-
-### Guidelines for Mobile Hero Assets
-
-1. **Aspect Ratio**: Match the left/right split images for your project
-   - Gemini: **625:710**
-   - Puma: **625:516**
-2. **Naming Convention**: Prefix with `mobile-` (e.g., `mobile-puma-hero.mp4`)
-3. **Placement**: Store in the same type folder as the desktop hero asset (e.g., `Puma/mp4/mobile-puma-hero.mp4`)
-4. **Content**: Optimize content for vertical/mobile viewing while maintaining brand consistency
-5. **Quality**: Maintain the same quality standards as desktop assets
-
-## Asset Organization
-
-### File Type Folders
-
-Each project directory contains three subfolders:
-
-- **`mp4/`**: Primary MP4 video files (required)
-- **`webm/`**: Optional WebM versions for better compression
-- **`jpg/`**: Poster/fallback images (recommended for better loading experience)
-
-### Naming Convention
-
-All assets follow a consistent naming pattern:
-- Desktop hero: `[project]-hero.mp4` (e.g., `puma-hero.mp4`)
-- Mobile hero: `mobile-[project]-hero.mp4` (e.g., `mobile-puma-hero.mp4`)
-- Left split: `[project]-left.mp4` (e.g., `puma-left.mp4`)
-- Right split: `[project]-right.mp4` (e.g., `puma-right.mp4`)
-
-The same naming applies to WebM and JPG files in their respective folders.
-
-## Video Format Specifications
-
-- **Primary Format**: MP4 (H.264)
-- **Profile**: High Profile (H.264 High)
-- **Level**: 4.0 or 4.1
-- **Audio**: None (muted videos for autoplay)
-- **Keyframe Interval**: Every 2-3 seconds
-- **WebM Format** (optional): VP9 codec for better compression
-
-## How Assets Are Used
-
-1. **MP4 files** are the primary video source
-2. **WebM files** (if provided) are used as an alternative source for better compression
-3. **JPG files** are displayed as poster images before the video loads
-4. **Mobile hero assets** automatically replace desktop heroes on mobile breakpoints
-
-All assets are automatically imported and used by the Video component in `AgencyHomepage.tsx`.
+Aspect ratios (match other project heroes): desktop `1260/710`, mobile `625/710`.
