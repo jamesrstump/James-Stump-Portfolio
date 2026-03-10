@@ -1,26 +1,59 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { BORDER_RADIUS, COLORS, LAYOUT, SPACING, TYPOGRAPHY } from '../../constants/theme';
 import { ABOUT_ASSETS, PARTNER_LOGOS, TEAM_PHOTOS } from '../../constants/assets';
 import { TEAM_MEMBERS, TeamMember } from '../../constants/team';
 import { getFadeInStyles } from '../../utils/animations';
-import { TRANSITIONS, TRANSFORMS, ANIMATION_DELAYS } from '../../constants/animations';
+import { TRANSITIONS, TRANSFORMS, ANIMATION_DELAYS, TAB_TRANSITION_MS, SERVICES_ANIMATION_MS } from '../../constants/animations';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import { Video } from '../Video/Video';
 import { ServiceItem } from '../UI/ServiceItem';
 
 export interface AboutContentProps {
   isMobile: boolean;
-  activeTab: 'work' | 'about' | 'ai' | 'contact';
-  onNavigateToAI?: () => void;
+  activeTab: 'work' | 'about' | 'contact';
 }
 
-export function AboutContent({ isMobile, activeTab, onNavigateToAI }: AboutContentProps) {
+export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
   const [heroRef, heroVisible] = useScrollAnimation(activeTab);
   const [partnersRef, partnersVisible] = useScrollAnimation(activeTab);
   const [servicesRef, servicesVisible] = useScrollAnimation(activeTab);
   const [teamRef, teamVisible] = useScrollAnimation(activeTab);
   const [hoveredMember, setHoveredMember] = useState<TeamMember | null>(null);
-  const [moreAboutAIHovered, setMoreAboutAIHovered] = useState(false);
+  const [servicesTab, setServicesTab] = useState<'plan' | 'aiShift'>('plan');
+  const [isServicesTransitioning, setIsServicesTransitioning] = useState(false);
+  const [servicesHeight, setServicesHeight] = useState<number | null>(null);
+  const servicesOuterRef = useRef<HTMLDivElement | null>(null);
+  const servicesInnerRef = useRef<HTMLDivElement | null>(null);
+  const [showServicesContent, setShowServicesContent] = useState(true);
+
+  const handleServicesTabClick = (tab: 'plan' | 'aiShift') => {
+    if (tab === servicesTab) return;
+
+    const fadeDuration = SERVICES_ANIMATION_MS.fade;
+    const heightDuration = SERVICES_ANIMATION_MS.height;
+    const fadeInDelay = SERVICES_ANIMATION_MS.fadeInDelay;
+
+    setIsServicesTransitioning(true);
+    setShowServicesContent(false);
+
+    // 1) Fade out current content
+    setTimeout(() => {
+      // 2) Switch tab and let height adjust based on new content
+      setServicesTab(tab);
+    }, fadeDuration);
+
+    // 3) Fade in new content after height has mostly adjusted
+    setTimeout(() => {
+      setShowServicesContent(true);
+    }, fadeDuration + fadeInDelay);
+
+    // 4) End overall transition
+    setTimeout(() => {
+      setIsServicesTransitioning(false);
+    }, fadeDuration + heightDuration);
+  };
+
+  const isServicesTabContentVisible = servicesVisible && showServicesContent;
 
   const teamMembers = useMemo(
     () =>
@@ -30,6 +63,21 @@ export function AboutContent({ isMobile, activeTab, onNavigateToAI }: AboutConte
       })),
     []
   );
+
+  const partnersOpacity = partnersVisible ? 1 : 0;
+  const teamOpacity = teamVisible ? 1 : 0;
+  const belowSectionsTransform =
+    isMobile && isServicesTransitioning ? 'translateY(10px)' : 'translateY(0)';
+  const belowSectionsTransition = isMobile
+    ? 'opacity 0.3s ease, transform 0.3s ease'
+    : 'opacity 0.3s ease';
+
+  useEffect(() => {
+    if (servicesInnerRef.current) {
+      const nextHeight = servicesInnerRef.current.scrollHeight + 8;
+      setServicesHeight(nextHeight);
+    }
+  }, [servicesTab, isMobile]);
 
   return (
     <div
@@ -83,7 +131,6 @@ export function AboutContent({ isMobile, activeTab, onNavigateToAI }: AboutConte
           marginTop: SPACING.sectionGap,
           display: 'flex',
           flexDirection: 'column',
-          gap: LAYOUT.grid.gapMedium,
           ...getFadeInStyles(servicesVisible),
         }}
       >
@@ -100,83 +147,163 @@ export function AboutContent({ isMobile, activeTab, onNavigateToAI }: AboutConte
         >
           We work directly with marketing leaders to shape the next move. We concept ideas, develop strategies, and make the vision tangible through stories, design, and experiences.
         </p>
-        <div style={{ display: 'flex', gap: SPACING.xl, marginTop: SPACING.xl }}>
-          <div style={{ flex: 1, maxWidth: '360px' }}>
-            <p
-              style={{
-                fontSize: TYPOGRAPHY.fontSize.base,
-                color: COLORS.text.muted,
-                fontWeight: TYPOGRAPHY.fontWeight.normal,
-                letterSpacing: TYPOGRAPHY.letterSpacing.base,
-                lineHeight: '1.4',
-                margin: `0 0 ${SPACING.xl} 0`,
-              }}
-            >
-              A partner to plan your future
-            </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <ServiceItem title="AI strategy" body="Positioning, architecture and naming, go to market" isVisible={servicesVisible} />
-              <ServiceItem title="Brand strategy" body="Positioning, architecture and naming, go to market" isVisible={servicesVisible} />
-              <ServiceItem title="Product strategy" body="New proposition and product development" isVisible={servicesVisible} />
-              <ServiceItem title="Experience strategy" body="Experience visioning and ideation, service design" isVisible={servicesVisible} />
-              <ServiceItem title="Org enablement" body="Organizational design, strategic planning, optimizing process" isVisible={servicesVisible} />
-            </div>
-            {onNavigateToAI && (
-              <div style={{ marginTop: '40px' }}>
-                <button
-                  type="button"
-                  onClick={onNavigateToAI}
-                  onMouseEnter={() => setMoreAboutAIHovered(true)}
-                  onMouseLeave={() => setMoreAboutAIHovered(false)}
+        <div
+          style={{
+            display: 'flex',
+            gap: SPACING.lg,
+            marginTop: isMobile ? SPACING.xl : SPACING.xxl,
+          }}
+        >
+          {(['plan', 'aiShift'] as const).map((tab) => {
+            const label = tab === 'plan' ? 'Plan your future' : 'Navigate the AI Shift';
+            const isActive = servicesTab === tab;
+            return (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => handleServicesTabClick(tab)}
+                onMouseEnter={(event) => {
+                  if (!isActive) {
+                    (event.currentTarget.firstElementChild as HTMLElement | null)?.style.setProperty(
+                      'textDecoration',
+                      'underline'
+                    );
+                  }
+                }}
+                onMouseLeave={(event) => {
+                  (event.currentTarget.firstElementChild as HTMLElement | null)?.style.removeProperty('textDecoration');
+                }}
+                style={{
+                  font: 'inherit',
+                  padding: 0,
+                  margin: 0,
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                  color: COLORS.text.primary,
+                  letterSpacing: TYPOGRAPHY.letterSpacing.base,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'flex-start',
+                }}
+              >
+                <span
                   style={{
-                    font: 'inherit',
-                    boxSizing: 'border-box',
-                    backgroundColor: moreAboutAIHovered ? COLORS.background.navHover : COLORS.background.nav,
-                    backdropFilter: 'blur(20px)',
-                    border: 'none',
-                    borderRadius: BORDER_RADIUS.sm,
-                    padding: `${SPACING.sm} ${SPACING.md}`,
-                    cursor: 'pointer',
-                    transition: TRANSITIONS.fast,
-                    textAlign: 'left',
-                    height: LAYOUT.nav.height,
-                    display: 'flex',
-                    alignItems: 'center',
+                    fontSize: TYPOGRAPHY.fontSize.base,
+                    fontWeight: TYPOGRAPHY.fontWeight.normal,
                   }}
                 >
-                  <span
-                    style={{
-                      fontSize: TYPOGRAPHY.fontSize.base,
-                      fontWeight: TYPOGRAPHY.fontWeight.normal,
-                      color: moreAboutAIHovered ? COLORS.text.primary : COLORS.text.secondary,
-                      letterSpacing: TYPOGRAPHY.letterSpacing.base,
-                    }}
-                  >
-                    More about AI
-                  </span>
-                </button>
+                  {label}
+                </span>
+                <span
+                  style={{
+                    marginTop: SPACING.xs,
+                    height: '1px',
+                    width: '100%',
+                    backgroundColor: isActive ? COLORS.text.primary : 'transparent',
+                    transition: TRANSITIONS.fast,
+                  }}
+                />
+              </button>
+            );
+          })}
+        </div>
+        <div
+          ref={servicesOuterRef}
+          style={{
+            marginTop: isMobile ? SPACING.xl : SPACING.xl,
+            height: isMobile && servicesHeight != null ? `${servicesHeight}px` : 'auto',
+            overflow: isMobile ? 'hidden' : 'visible',
+            transition: isMobile ? 'height 0.3s ease' : 'none',
+          }}
+        >
+          <div
+            ref={servicesInnerRef}
+            style={{
+              display: 'flex',
+              flexDirection: isMobile || servicesTab === 'aiShift' ? 'column' : 'row',
+              gap: !isMobile ? '32px' : SPACING.xl,
+              opacity: isServicesTabContentVisible ? 1 : 0,
+              transition: 'opacity 0.3s ease 0.2s',
+            }}
+          >
+            {servicesTab === 'plan' ? (
+              <>
+                <div style={{ flex: 1, maxWidth: '360px', minWidth: isMobile ? undefined : '400px' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    <ServiceItem
+                      title="Brand strategy"
+                      body="Positioning, architecture and naming, go to market"
+                      isVisible={isServicesTabContentVisible}
+                    />
+                    <ServiceItem
+                      title="Product strategy"
+                      body="New proposition and product development"
+                      isVisible={isServicesTabContentVisible}
+                    />
+                    <ServiceItem
+                      title="Experience strategy"
+                      body="New proposition and product development"
+                      isVisible={isServicesTabContentVisible}
+                    />
+                    <ServiceItem
+                      title="Org enablement"
+                      body="Organizational design, strategic planning, optimizing process"
+                      isVisible={isServicesTabContentVisible}
+                    />
+                  </div>
+                </div>
+                <div style={{ flex: 1, maxWidth: '360px', minWidth: isMobile ? undefined : '400px' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    <ServiceItem
+                      title="Creative concepting"
+                      body="Showcasing the future of the brand"
+                      isVisible={isServicesTabContentVisible}
+                    />
+                    <ServiceItem
+                      title="Brand identity & design"
+                      body="Design systems, GTM toolkits and assets"
+                      isVisible={isServicesTabContentVisible}
+                    />
+                    <ServiceItem
+                      title="Experience prototyping"
+                      body="Rapid building and testing of experience concepts"
+                      isVisible={isServicesTabContentVisible}
+                    />
+                    <ServiceItem
+                      title="Customer experience design"
+                      body="Digital, product and physical retail design"
+                      isVisible={isServicesTabContentVisible}
+                    />
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div style={{ flex: 1, maxWidth: isMobile ? '100%' : '720px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  <ServiceItem
+                    title="Strategy and focus"
+                    body="Opportunity mapping, use-case prioritization, tactical roadmapping"
+                    isVisible={isServicesTabContentVisible}
+                  />
+                  <ServiceItem
+                    title="Enablement"
+                    body="Leadership fluency, practical team training, cultural readiness"
+                    isVisible={isServicesTabContentVisible}
+                  />
+                  <ServiceItem
+                    title="Experience design"
+                    body="New AI propositions, interaction logic and user flows"
+                    isVisible={isServicesTabContentVisible}
+                  />
+                  <ServiceItem
+                    title="Visioning"
+                    body='Painting the "north star" to give clarity on why the shift matters'
+                    isVisible={isServicesTabContentVisible}
+                  />
+                </div>
               </div>
             )}
-          </div>
-          <div style={{ flex: 1, maxWidth: '360px' }}>
-            <p
-              style={{
-                fontSize: TYPOGRAPHY.fontSize.base,
-                color: COLORS.text.muted,
-                fontWeight: TYPOGRAPHY.fontWeight.normal,
-                letterSpacing: TYPOGRAPHY.letterSpacing.base,
-                lineHeight: '1.4',
-                margin: `0 0 ${SPACING.xl} 0`,
-              }}
-            >
-              A partner to bring your brand to life
-            </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <ServiceItem title="Creative concepting" body="Showcasing the future of the brand" isVisible={servicesVisible} />
-              <ServiceItem title="Brand identity & design" body="Design systems, GTM toolkits and assets" isVisible={servicesVisible} />
-              <ServiceItem title="Experience prototyping" body="Rapid building and testing of experience concepts" isVisible={servicesVisible} />
-              <ServiceItem title="Customer experience design" body="Digital, product and physical retail design" isVisible={servicesVisible} />
-            </div>
           </div>
         </div>
       </section>
@@ -190,7 +317,9 @@ export function AboutContent({ isMobile, activeTab, onNavigateToAI }: AboutConte
           display: 'flex',
           flexDirection: 'column',
           gap: LAYOUT.grid.gapLarge,
-          ...getFadeInStyles(partnersVisible, ANIMATION_DELAYS.short),
+          opacity: partnersOpacity,
+          transform: belowSectionsTransform,
+          transition: belowSectionsTransition,
         }}
       >
         <p
@@ -250,7 +379,9 @@ export function AboutContent({ isMobile, activeTab, onNavigateToAI }: AboutConte
           display: 'flex',
           flexDirection: 'column',
           gap: '0px',
-          ...getFadeInStyles(teamVisible),
+          opacity: teamOpacity,
+          transform: belowSectionsTransform,
+          transition: belowSectionsTransition,
         }}
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>

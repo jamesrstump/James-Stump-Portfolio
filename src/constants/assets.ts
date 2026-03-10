@@ -46,24 +46,27 @@ import p001HeroMobilePoster from '../assets/videos/P0/P001/jpeg/P001-01M.jpg';
 import p001LeftPoster from '../assets/videos/P0/P001/jpeg/P001-02.jpg';
 import p001RightPoster from '../assets/videos/P0/P001/jpeg/P001-03.jpg';
 
-// P002 (Games) videos - MP4
+// Selected work (P002 + P005) – order: P002-01, P002-05, P005-01, P005-02, P005-03, P002-07
 import p002HeroVideo from '../assets/videos/P0/P002/mp4/P002-01.mp4?url';
 import p002HeroVideoMobile from '../assets/videos/P0/P002/mp4/P002-01M.mp4?url';
 import p002Large2Video from '../assets/videos/P0/P002/mp4/P002-05.mp4?url';
-import p002Large3Video from '../assets/videos/P0/P002/mp4/P002-06.mp4?url';
-import p002Large3VideoMobile from '../assets/videos/P0/P002/mp4/P002-06M.mp4?url';
-import p002Large4Video from '../assets/videos/P0/P002/mp4/P002-07.mp4?url';
-import p002Large4VideoMobile from '../assets/videos/P0/P002/mp4/P002-07M.mp4?url';
+import p002LastVideo from '../assets/videos/P0/P002/mp4/P002-07.mp4?url';
 
-// P003 (Pixel) images
-import p003HeroDesktop from '../assets/images/P0/P003/P003-01.png';
-import p003HeroMobile from '../assets/images/P0/P003/P003-01M.png';
-import p003Left from '../assets/images/P0/P003/P003-02.png';
-import p003Right from '../assets/images/P0/P003/P003-03.png';
-import p003LargeDesktop from '../assets/images/P0/P003/P003-04.png';
-import p003LargeMobile from '../assets/images/P0/P003/P003-04M.png';
+// P003 (Pixel) videos - MP4
+import p003HeroVideo from '../assets/videos/P0/P003/mp4/P003-01.mp4?url';
+import p003HeroVideoMobile from '../assets/videos/P0/P003/mp4/P003-01M.mp4?url';
+
+// P003 (Pixel) videos - WebM
+import p003HeroVideoWebm from '../assets/videos/P0/P003/webm/P003-01.webm?url';
+import p003HeroVideoMobileWebm from '../assets/videos/P0/P003/webm/P003-01M.webm?url';
+
+// P003 (Pixel) poster images
+import p003HeroPoster from '../assets/videos/P0/P003/jpeg/P003-01.jpg';
+import p003HeroMobilePoster from '../assets/videos/P0/P003/jpeg/P003-01M.jpg';
 
 // P004 (Chromebook) videos - MP4
+import p004TopVideo from '../assets/videos/P0/P004/mp4/P004-04.mp4?url';
+import p004TopVideoMobile from '../assets/videos/P0/P004/mp4/P004-04M.mp4?url';
 import p004HeroVideo from '../assets/videos/P0/P004/mp4/P004-01.mp4?url';
 import p004HeroVideoMobile from '../assets/videos/P0/P004/mp4/P004-01M.mp4?url';
 import p004LeftVideo from '../assets/videos/P0/P004/mp4/P004-02.mp4?url';
@@ -90,6 +93,10 @@ const p005HeroPoster: string | null = null;
 const p005HeroMobilePoster: string | null = null;
 const p005LeftPoster: string | null = null;
 const p005RightPoster: string | null = null;
+
+// P004 (Chromebook) top hero poster (fallback while P004-04 video loads)
+import p004TopPoster from '../assets/videos/P0/P004/jpeg/P004-05.jpg';
+import p004TopPosterMobile from '../assets/videos/P0/P004/jpeg/P004-05M.jpg';
 
 // P004 (Chromebook) WebM and poster – currently null
 const p004HeroVideoWebm: string | null = null;
@@ -174,56 +181,52 @@ export const PROJECT_ASSETS = {
   },
   pixel: {
     hero: {
-      desktop: p003HeroDesktop,
-      mobile: p003HeroMobile,
-    },
-    left: p003Left,
-    right: p003Right,
-    large: {
-      desktop: p003LargeDesktop,
-      mobile: p003LargeMobile,
-    },
-  },
-  games: {
-    hero: {
-      desktop: p002HeroVideo,
-      mobile: p002HeroVideoMobile,
-    },
-    large2: p002Large2Video,
-    large3: {
-      desktop: p002Large3Video,
-      mobile: p002Large3VideoMobile,
-    },
-    large4: {
-      desktop: p002Large4Video,
-      mobile: p002Large4VideoMobile,
-    },
-  },
-  polk: {
-    hero: {
-      desktop: p005HeroVideo,
-      mobile: p005HeroVideoMobile,
+      desktop: p003HeroVideo,
+      mobile: p003HeroVideoMobile,
       webm: {
-        desktop: p005HeroVideoWebm,
-        mobile: p005HeroVideoMobileWebm,
+        desktop: p003HeroVideoWebm,
+        mobile: p003HeroVideoMobileWebm,
       },
       poster: {
-        desktop: p005HeroPoster,
-        mobile: p005HeroMobilePoster,
+        desktop: p003HeroPoster,
+        mobile: p003HeroMobilePoster,
       },
     },
-    left: {
-      video: p005LeftVideo,
-      webm: p005LeftVideoWebm,
-      poster: p005LeftPoster,
-    },
-    right: {
-      video: p005RightVideo,
-      webm: p005RightVideoWebm,
-      poster: p005RightPoster,
-    },
+  },
+  selectedWork: {
+    items: [
+      { desktop: p002HeroVideo, mobile: p002HeroVideoMobile },
+      { desktop: p002Large2Video, mobile: p002Large2Video },
+      {
+        desktop: p005HeroVideo,
+        mobile: p005HeroVideoMobile,
+        webm: { desktop: p005HeroVideoWebm, mobile: p005HeroVideoMobileWebm },
+        poster: { desktop: p005HeroPoster, mobile: p005HeroMobilePoster },
+      },
+      {
+        desktop: p005LeftVideo,
+        mobile: p005LeftVideo,
+        webm: { desktop: p005LeftVideoWebm, mobile: p005LeftVideoWebm },
+        poster: { desktop: p005LeftPoster, mobile: p005LeftPoster },
+      },
+      {
+        desktop: p005RightVideo,
+        mobile: p005RightVideo,
+        webm: { desktop: p005RightVideoWebm, mobile: p005RightVideoWebm },
+        poster: { desktop: p005RightPoster, mobile: p005RightPoster },
+      },
+      { desktop: p002LastVideo, mobile: p002LastVideo },
+    ],
   },
   chromebook: {
+    topHero: {
+      desktop: p004TopVideo,
+      mobile: p004TopVideoMobile,
+      poster: {
+        desktop: p004TopPoster,
+        mobile: p004TopPosterMobile,
+      },
+    },
     hero: {
       desktop: p004HeroVideo,
       mobile: p004HeroVideoMobile,

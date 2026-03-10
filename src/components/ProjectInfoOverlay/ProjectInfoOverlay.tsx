@@ -10,13 +10,10 @@ const DEFAULT_BODY =
 const PROJECT_DESCRIPTIONS: Record<string, string> = {
   'Google Gemini':
     "Crafted brand strategy and creative to establish Gemini's global presence in competitive retail environments, making Google's AI both accessible and human.",
-  'Pixel 10': 'Pixel 10 placeholder description',
-  'The Games':
-    'Reimagined the digital ecosystem and brand architecture for flagship programs, in order to resonate with younger audiences while honoring the legacy of an iconic brand.',
-  'Chromebook.com':
+  'Google Pixel 10a': 'Google Pixel 10a placeholder description',
+  'Chromebook':
     'Drove the end to end strategy and creative for chromebook.com, creating a site that shifts user perceptions, drives purchase intent, and brings the brand story to life.',
-  'Polk Audio':
-    "Created a best-in-class customer experience for Polk Audio's website, enabling seamless e-commerce transactions while bringing the brand story and value proposition to life.",
+  'Selected work': 'Selected work placeholder description.',
 };
 
 type Props = {

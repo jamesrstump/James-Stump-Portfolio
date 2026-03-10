@@ -28,14 +28,21 @@ export const TAB_TRANSITION_MS = {
   contactCloseDelay: 300,
 } as const;
 
+/** About services section: coordinated fade and height timings (in ms) */
+export const SERVICES_ANIMATION_MS = {
+  fade: 300,
+  height: 300,
+  fadeInDelay: 200,
+} as const;
+
 // Transform values
 export const TRANSFORMS = {
   slideUp: {
-    hidden: 'translateY(30px)',
+    hidden: 'translateY(16px)',
     visible: 'translateY(0)',
   },
   slideUpSmall: {
-    hidden: 'translateY(20px)',
+    hidden: 'translateY(10px)',
     visible: 'translateY(0)',
   },
 } as const;
