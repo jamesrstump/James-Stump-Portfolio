@@ -10,7 +10,7 @@ function injectCursorHideStyle() {
   style.id = 'tp-hide-native-cursor'
   style.textContent = `
     html, body, html *, body *, html *::before, html *::after, body *::before, body *::after,
-    video, canvas, [style] { cursor: none !important; }
+    video, canvas { cursor: none !important; }
   `
   document.body?.appendChild(style)
 }

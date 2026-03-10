@@ -1,24 +1,23 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { BREAKPOINTS, COLORS, TYPOGRAPHY, SPACING, BORDER_RADIUS, LAYOUT } from './constants/theme';
-import { useScrollAnimation } from './hooks/useScrollAnimation';
 import { getFadeInSmallStyles } from './utils/animations';
 import { TRANSITIONS, ANIMATION_TIMINGS, ANIMATION_EASING, TAB_TRANSITION_MS } from './constants/animations';
 import { ProjectInfoOverlay } from './components/ProjectInfoOverlay/ProjectInfoOverlay';
 import { CustomCursor } from './components/CustomCursor/CustomCursor';
 import { Footer } from './components/Footer/Footer';
 import { NavTab } from './components/Navigation/NavTab';
+import { ContactEmailLinks } from './components/UI/ContactEmailLinks';
 import { WorkContent } from './components/WorkContent/WorkContent';
 import { AboutContent } from './components/AboutContent/AboutContent';
-import { AIContent } from './components/AIContent/AIContent';
 
-export type TabId = 'work' | 'about' | 'ai' | 'contact';
+export type TabId = 'work' | 'about' | 'contact';
 
 function getTabFromPath(): TabId {
   const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '') || '/';
   const pathname = window.location.pathname;
   const pathWithoutBase = pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
   const segment = pathWithoutBase.replace(/^\/|\/$/g, '').split('/')[0]?.toLowerCase() || '';
-  if (segment === 'about' || segment === 'contact' || segment === 'ai') return segment;
+  if (segment === 'about' || segment === 'contact') return segment as TabId;
   return 'work';
 }
 
@@ -29,12 +28,11 @@ function getPathForTab(tab: TabId): string {
   return base === '/' ? `/${tab}` : `${base}/${tab}`;
 }
 
-const PROJECT_SECTION_NAMES: Record<'gemini' | 'pixel' | 'games' | 'chromebook' | 'polk', string> = {
+const PROJECT_SECTION_NAMES: Record<'gemini' | 'pixel' | 'chromebook' | 'selectedWork', string> = {
   gemini: 'Google Gemini',
-  pixel: 'Pixel 10',
-  games: 'The Games',
-  chromebook: 'Chromebook.com',
-  polk: 'Polk Audio',
+  pixel: 'Google Pixel 10a',
+  chromebook: 'Chromebook',
+  selectedWork: 'Selected work',
 };
 
 export default function AgencyHomepage() {
@@ -181,7 +179,7 @@ export default function AgencyHomepage() {
     };
   }, [isMobile, isNavCompact, activeTab]);
 
-  const handleProjectMediaClick = (sectionId: 'gemini' | 'pixel' | 'games' | 'chromebook' | 'polk') => {
+  const handleProjectMediaClick = (sectionId: 'gemini' | 'pixel' | 'chromebook' | 'selectedWork') => {
     // Desktop: only allow clicks when nav is compact. Mobile: always allow clicks.
     if (activeTab !== 'work') return;
     if (!isMobile && !isNavCompact) return;
@@ -414,7 +412,7 @@ export default function AgencyHomepage() {
         setTimeout(() => {
           window.scrollTo({ top: 0, behavior: 'auto' });
           setActiveTab(tab);
-          window.history.replaceState(null, '', getPathForTab(tab));
+          window.history.pushState(null, '', getPathForTab(tab));
           setTimeout(() => {
             setIsTransitioning(false);
           }, TAB_TRANSITION_MS.between);
@@ -516,16 +514,16 @@ export default function AgencyHomepage() {
             </span>
           </button>
 
-          {/* About Tab - 25% when inactive, 50% when active (same when on AI page, as AI is subsection of About) */}
+          {/* About Tab - 25% when inactive, 50% when active */}
           <NavTab
             label="About"
-            isActive={activeTab === 'about' || activeTab === 'ai'}
+            isActive={activeTab === 'about'}
             isHovered={hoveredNavTab === 'about'}
             onClick={() => handleTabClick('about')}
             onMouseEnter={() => { setIsHoveringClickable(true); setHoveredNavTab('about'); }}
             onMouseLeave={() => { setIsHoveringClickable(false); setHoveredNavTab(null); }}
             variant="desktop"
-            width={activeTab === 'about' || activeTab === 'ai' ? '50%' : '25%'}
+            width={activeTab === 'about' ? '50%' : '25%'}
           />
 
           {/* Contact Tab - ALWAYS 25%; only the label is hidden when project overlay is open */}
@@ -565,43 +563,13 @@ export default function AgencyHomepage() {
                   paddingTop: contactDropdownOpen ? SPACING.sm : '0',
                   width: '100%',
                 }}>
-                  <a 
-                    onMouseEnter={() => { setIsHoveringClickable(true); setHoveredEmail('hello'); }}
-                    onMouseLeave={() => { setIsHoveringClickable(false); setHoveredEmail(null); }}
-                    href="mailto:hello@thisplace.com" 
-                    style={{
-                      display: 'block',
-                      fontSize: TYPOGRAPHY.fontSize.base,
-                      fontWeight: TYPOGRAPHY.fontWeight.normal,
-                      letterSpacing: TYPOGRAPHY.letterSpacing.base,
-                      color: hoveredEmail === 'hello' ? COLORS.text.primary : COLORS.text.secondary,
-                      textDecoration: 'none',
-                      marginBottom: SPACING.sm,
-                      cursor: 'pointer',
-                      lineHeight: '1.4',
-                      transition: `color ${ANIMATION_TIMINGS.fast} ${ANIMATION_EASING.ease}`,
-                    }}
-                  >
-                    hello@thisplace.com
-                  </a>
-                  <a 
-                    onMouseEnter={() => { setIsHoveringClickable(true); setHoveredEmail('careers'); }}
-                    onMouseLeave={() => { setIsHoveringClickable(false); setHoveredEmail(null); }}
-                    href="mailto:careers@thisplace.com" 
-                    style={{
-                      display: 'block',
-                      fontSize: TYPOGRAPHY.fontSize.base,
-                      fontWeight: TYPOGRAPHY.fontWeight.normal,
-                      letterSpacing: TYPOGRAPHY.letterSpacing.base,
-                      color: hoveredEmail === 'careers' ? COLORS.text.primary : COLORS.text.secondary,
-                      textDecoration: 'none',
-                      cursor: 'pointer',
-                      lineHeight: '1.4',
-                      transition: `color ${ANIMATION_TIMINGS.fast} ${ANIMATION_EASING.ease}`,
-                    }}
-                  >
-                    careers@thisplace.com
-                  </a>
+                  <ContactEmailLinks
+                    hoveredEmail={hoveredEmail}
+                    onHoverChange={setHoveredEmail}
+                    onMouseEnterLink={() => setIsHoveringClickable(true)}
+                    onMouseLeaveLink={() => setIsHoveringClickable(false)}
+                    firstLinkMarginBottom={SPACING.sm}
+                  />
                 </div>
               }
             />
@@ -662,43 +630,11 @@ export default function AgencyHomepage() {
               transition: TRANSITIONS.fadeInFast,
             }}
           >
-            <a
-              href="mailto:hello@thisplace.com"
-              onMouseEnter={() => setHoveredEmail('hello')}
-              onMouseLeave={() => setHoveredEmail(null)}
-              style={{
-                display: 'block',
-                fontSize: TYPOGRAPHY.fontSize.base,
-                fontWeight: TYPOGRAPHY.fontWeight.normal,
-                letterSpacing: TYPOGRAPHY.letterSpacing.base,
-                color: hoveredEmail === 'hello' ? COLORS.text.primary : COLORS.text.secondary,
-                textDecoration: 'none',
-                marginBottom: SPACING.md,
-                cursor: 'pointer',
-                lineHeight: '1.4',
-                    transition: `color ${ANIMATION_TIMINGS.fast} ${ANIMATION_EASING.ease}`,
-              }}
-            >
-              hello@thisplace.com
-            </a>
-            <a
-              href="mailto:careers@thisplace.com"
-              onMouseEnter={() => setHoveredEmail('careers')}
-              onMouseLeave={() => setHoveredEmail(null)}
-              style={{
-                display: 'block',
-                fontSize: TYPOGRAPHY.fontSize.base,
-                fontWeight: TYPOGRAPHY.fontWeight.normal,
-                letterSpacing: TYPOGRAPHY.letterSpacing.base,
-                color: hoveredEmail === 'careers' ? COLORS.text.primary : COLORS.text.secondary,
-                textDecoration: 'none',
-                cursor: 'pointer',
-                lineHeight: '1.4',
-                    transition: `color ${ANIMATION_TIMINGS.fast} ${ANIMATION_EASING.ease}`,
-              }}
-            >
-              careers@thisplace.com
-            </a>
+            <ContactEmailLinks
+              hoveredEmail={hoveredEmail}
+              onHoverChange={setHoveredEmail}
+              firstLinkMarginBottom={SPACING.md}
+            />
           </div>
 
           {/* Mobile: Project info overlay (Home tab only) */}
@@ -746,7 +682,7 @@ export default function AgencyHomepage() {
               zIndex: 1000,
             }}>
             <NavTab
-              label={activeProjectName || 'Home'}
+              label="Home"
               isActive={activeTab === 'work'}
               isHovered={false}
               onClick={() => handleTabClick('work')}
@@ -786,7 +722,7 @@ export default function AgencyHomepage() {
         // Always set paddingLeft explicitly so it resets correctly when switching tabs.
         // About page: align with left edge of About tab (nav padding + Home 25% + gap).
         // Home/Contact: use standard 10px from LAYOUT.content.padding.
-        paddingLeft: !isMobile && (activeTab === 'about' || activeTab === 'ai')
+        paddingLeft: !isMobile && activeTab === 'about'
           ? `calc(${SPACING.contactDropdown} + (100% - ${LAYOUT.nav.paddingPx * 2}px) * 0.25)`
           : SPACING.md,
         ...getFadeInSmallStyles(!isTransitioning),
@@ -802,8 +738,7 @@ export default function AgencyHomepage() {
             onProjectMediaClick={handleProjectMediaClick}
           />
         )}
-        {activeTab === 'about' && <AboutContent isMobile={isMobile} activeTab={activeTab} onNavigateToAI={() => handleTabClick('ai')} />}
-        {activeTab === 'ai' && <AIContent isMobile={isMobile} activeTab={activeTab} onNavigateToAbout={() => handleTabClick('about')} />}
+        {activeTab === 'about' && <AboutContent isMobile={isMobile} activeTab={activeTab} />}
       </main>
 
       {/* Footer */}

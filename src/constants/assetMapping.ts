@@ -1,6 +1,6 @@
 /**
- * Internal mapping of anonymized asset codes.
- * Used for development/debugging only – paths remain opaque in production.
+ * Reference-only: not imported by the app. Internal mapping of anonymized asset codes
+ * for development/debugging – paths remain opaque in production.
  *
  * Folder codes: L0 (partners), T0 (team), P0 (work), A0 (about)
  *
@@ -11,8 +11,8 @@
 
 export const PROJECT_CODE_TO_NAME: Record<string, string> = {
   P001: 'gemini',
-  P002: 'games',
+  P002: 'selectedWork',
   P003: 'pixel',
   P004: 'chromebook',
-  P005: 'polk',
+  P005: 'selectedWork',
 };
