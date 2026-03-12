@@ -67,21 +67,17 @@ import p004TopVideoMobile from '../assets/videos/P0/P004/mp4/P004-04M.mp4?url';
 import p004HeroVideo from '../assets/videos/P0/P004/mp4/P004-01.mp4?url';
 import p004HeroVideoMobile from '../assets/videos/P0/P004/mp4/P004-01M.mp4?url';
 import p004LeftVideo from '../assets/videos/P0/P004/mp4/P004-02.mp4?url';
-import p004RightVideo from '../assets/videos/P0/P004/mp4/P004-03.mp4?url';
+import p004RightVideo from '../assets/videos/P0/P004/mp4/P004-07.mp4?url';
 import p004MidVideo from '../assets/videos/P0/P004/mp4/P004-05.mp4?url';
 import p004MidVideoMobile from '../assets/videos/P0/P004/mp4/P004-05M.mp4?url';
-import p004BottomLeftVideo from '../assets/videos/P0/P004/mp4/P004-06.mp4?url';
-import p004BottomRightVideo from '../assets/videos/P0/P004/mp4/P004-07.mp4?url';
 
 // P004 (Chromebook) videos - WebM
 import p004HeroVideoWebm from '../assets/videos/P0/P004/webm/P004-01.webm?url';
 import p004HeroVideoMobileWebm from '../assets/videos/P0/P004/webm/P004-01M.webm?url';
 import p004LeftVideoWebm from '../assets/videos/P0/P004/webm/P004-02 copy.webm?url';
-import p004RightVideoWebm from '../assets/videos/P0/P004/webm/P004-03.webm?url';
+import p004RightVideoWebm from '../assets/videos/P0/P004/webm/P004-07.webm?url';
 import p004MidVideoWebm from '../assets/videos/P0/P004/webm/P004-05.webm?url';
 import p004MidVideoMobileWebm from '../assets/videos/P0/P004/webm/P004-05M.webm?url';
-import p004BottomLeftVideoWebm from '../assets/videos/P0/P004/webm/P004-06.webm?url';
-import p004BottomRightVideoWebm from '../assets/videos/P0/P004/webm/P004-07.webm?url';
 
 // P005 (Polk) videos - MP4
 import p005HeroVideo from '../assets/videos/P0/P005/mp4/P005-01.mp4?url';
@@ -105,15 +101,13 @@ const p005RightPoster: string | null = null;
 import p004TopPoster from '../assets/videos/P0/P004/jpeg/P004-05.jpg';
 import p004TopPosterMobile from '../assets/videos/P0/P004/jpeg/P004-05M.jpg';
 
-// P004 (Chromebook) left poster
+// P004 (Chromebook) left and right posters
 import p004LeftPoster from '../assets/videos/P0/P004/jpeg/P004-02.jpg';
+import p004RightPoster from '../assets/videos/P0/P004/jpeg/P004-07.jpg';
 
 // P004 (Chromebook) poster – null where no jpeg
 const p004HeroPoster: string | null = null;
 const p004HeroMobilePoster: string | null = null;
-const p004RightPoster: string | null = null;
-const p004BottomLeftPoster: string | null = null;
-const p004BottomRightPoster: string | null = null;
 
 // Partner logos configuration
 export const PARTNER_LOGOS = [
@@ -251,16 +245,6 @@ export const PROJECT_ASSETS = {
         desktop: p004TopPoster,
         mobile: p004TopPosterMobile,
       },
-    },
-    bottomLeft: {
-      video: p004BottomLeftVideo,
-      webm: p004BottomLeftVideoWebm,
-      poster: p004BottomLeftPoster,
-    },
-    bottomRight: {
-      video: p004BottomRightVideo,
-      webm: p004BottomRightVideoWebm,
-      poster: p004BottomRightPoster,
     },
   },
 } as const;

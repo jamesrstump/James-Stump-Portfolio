@@ -384,24 +384,6 @@ export function WorkContent({
               ...preloadedVideoStyle(chromebookVisible),
             }}
           />
-          <Video
-            loadImmediately={chromebookVisible}
-            src={PROJECT_ASSETS.chromebook.bottomLeft.video}
-            webmSrc={PROJECT_ASSETS.chromebook.bottomLeft.webm}
-            poster={PROJECT_ASSETS.chromebook.bottomLeft.poster}
-            aspectRatio="625 / 710"
-            containerProps={getProjectClickableContainerProps('chromebook')}
-            style={{ cursor: isMobile || !isNavCompact ? undefined : 'pointer', ...preloadedVideoStyle(chromebookVisible) }}
-          />
-          <Video
-            loadImmediately={chromebookVisible}
-            src={PROJECT_ASSETS.chromebook.bottomRight.video}
-            webmSrc={PROJECT_ASSETS.chromebook.bottomRight.webm}
-            poster={PROJECT_ASSETS.chromebook.bottomRight.poster}
-            aspectRatio="625 / 710"
-            containerProps={getProjectClickableContainerProps('chromebook')}
-            style={{ cursor: isMobile || !isNavCompact ? undefined : 'pointer', ...preloadedVideoStyle(chromebookVisible) }}
-          />
         </section>
 
         <section
