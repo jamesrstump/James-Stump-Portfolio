@@ -1,5 +1,6 @@
 import React from 'react';
 import { COLORS, LAYOUT, SPACING } from '../../constants/theme';
+import footerLogo from '../../assets/images/footer-logo.png?url';
 import { LogoSVG } from '../Logo/LogoSVG';
 
 export interface FooterProps {
@@ -19,25 +20,33 @@ export const Footer: React.FC<FooterProps> = ({ isMobile, footerRef }) => {
         position: 'relative',
       }}
     >
-      {/* Faded Logo - Desktop only */}
+      {/* Footer logo (pre-cut asset) - Desktop: full width, height adapts so nothing is cropped */}
       {!isMobile && (
         <div
           style={{
-            width: '100%',
-            opacity: COLORS.logoOpacity,
+            width: '100vw',
+            maxWidth: '100vw',
+            marginLeft: 'calc(-50vw + 50%)',
             lineHeight: 0,
             marginBottom: '0',
             paddingBottom: '0',
             position: 'relative',
           }}
         >
-          <div style={{ width: '100%', aspectRatio: '1260 / 208' }}>
-            <LogoSVG />
-          </div>
+          <img
+            src={footerLogo}
+            alt="This Place"
+            style={{
+              display: 'block',
+              width: '100%',
+              height: 'auto',
+              verticalAlign: 'bottom',
+            }}
+          />
         </div>
       )}
 
-      {/* Mobile Footer Logo - Full logo, centered, with balanced spacing */}
+      {/* Mobile Footer Logo - Full logo, centered */}
       {isMobile && (
         <div
           style={{

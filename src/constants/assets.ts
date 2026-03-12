@@ -20,13 +20,9 @@ import teamT05 from '../assets/images/T0/T05.png';
 import teamT06 from '../assets/images/T0/T06.png';
 import teamT07 from '../assets/images/T0/T07.png';
 
-// About page videos
+// About page hero video (A0 folder)
 import aboutHeroVideo from '../assets/videos/A0/A0-01.mp4?url';
 import aboutHeroVideoMobile from '../assets/videos/A0/A0-01M.mp4?url';
-
-// AI page hero images (A0 folder)
-import aiHeroImage from '../assets/images/A0/A01.webp';
-import aiHeroImageMobile from '../assets/images/A0/A01M.png';
 
 // P001 (Gemini) videos - MP4
 import p001HeroVideo from '../assets/videos/P0/P001/mp4/P001-01.mp4?url';
@@ -71,10 +67,20 @@ import p004HeroVideo from '../assets/videos/P0/P004/mp4/P004-01.mp4?url';
 import p004HeroVideoMobile from '../assets/videos/P0/P004/mp4/P004-01M.mp4?url';
 import p004LeftVideo from '../assets/videos/P0/P004/mp4/P004-02.mp4?url';
 import p004RightVideo from '../assets/videos/P0/P004/mp4/P004-03.mp4?url';
-import p004GamingHeroVideo from '../assets/videos/P0/P004/mp4/P004-08.mp4?url';
-import p004GamingHeroVideoMobile from '../assets/videos/P0/P004/mp4/P004-08M.mp4?url';
-import p004GamingLeftVideo from '../assets/videos/P0/P004/mp4/P004-09.mp4?url';
-import p004GamingRightVideo from '../assets/videos/P0/P004/mp4/P004-10.mp4?url';
+import p004MidVideo from '../assets/videos/P0/P004/mp4/P004-05.mp4?url';
+import p004MidVideoMobile from '../assets/videos/P0/P004/mp4/P004-05M.mp4?url';
+import p004BottomLeftVideo from '../assets/videos/P0/P004/mp4/P004-06.mp4?url';
+import p004BottomRightVideo from '../assets/videos/P0/P004/mp4/P004-07.mp4?url';
+
+// P004 (Chromebook) videos - WebM
+import p004HeroVideoWebm from '../assets/videos/P0/P004/webm/P004-01.webm?url';
+import p004HeroVideoMobileWebm from '../assets/videos/P0/P004/webm/P004-01M.webm?url';
+import p004LeftVideoWebm from '../assets/videos/P0/P004/webm/P004-02 copy.webm?url';
+import p004RightVideoWebm from '../assets/videos/P0/P004/webm/P004-03.webm?url';
+import p004MidVideoWebm from '../assets/videos/P0/P004/webm/P004-05.webm?url';
+import p004MidVideoMobileWebm from '../assets/videos/P0/P004/webm/P004-05M.webm?url';
+import p004BottomLeftVideoWebm from '../assets/videos/P0/P004/webm/P004-06.webm?url';
+import p004BottomRightVideoWebm from '../assets/videos/P0/P004/webm/P004-07.webm?url';
 
 // P005 (Polk) videos - MP4
 import p005HeroVideo from '../assets/videos/P0/P005/mp4/P005-01.mp4?url';
@@ -98,23 +104,15 @@ const p005RightPoster: string | null = null;
 import p004TopPoster from '../assets/videos/P0/P004/jpeg/P004-05.jpg';
 import p004TopPosterMobile from '../assets/videos/P0/P004/jpeg/P004-05M.jpg';
 
-// P004 (Chromebook) WebM and poster – currently null
-const p004HeroVideoWebm: string | null = null;
-const p004HeroVideoMobileWebm: string | null = null;
-const p004LeftVideoWebm: string | null = null;
-const p004RightVideoWebm: string | null = null;
-const p004GamingHeroVideoWebm: string | null = null;
-const p004GamingHeroVideoMobileWebm: string | null = null;
-const p004GamingLeftVideoWebm: string | null = null;
-const p004GamingRightVideoWebm: string | null = null;
+// P004 (Chromebook) left poster
+import p004LeftPoster from '../assets/videos/P0/P004/jpeg/P004-02.jpg';
+
+// P004 (Chromebook) poster – null where no jpeg
 const p004HeroPoster: string | null = null;
 const p004HeroMobilePoster: string | null = null;
-const p004LeftPoster: string | null = null;
 const p004RightPoster: string | null = null;
-const p004GamingHeroPoster: string | null = null;
-const p004GamingHeroMobilePoster: string | null = null;
-const p004GamingLeftPoster: string | null = null;
-const p004GamingRightPoster: string | null = null;
+const p004BottomLeftPoster: string | null = null;
+const p004BottomRightPoster: string | null = null;
 
 // Partner logos configuration
 export const PARTNER_LOGOS = [
@@ -137,19 +135,10 @@ export const TEAM_PHOTOS: Record<string, string> = {
   T07: teamT07,
 };
 
-// About page assets
 export const ABOUT_ASSETS = {
   hero: {
     desktop: aboutHeroVideo,
     mobile: aboutHeroVideoMobile,
-  },
-} as const;
-
-// AI page assets
-export const AI_ASSETS = {
-  hero: {
-    desktop: aiHeroImage,
-    mobile: aiHeroImageMobile,
   },
 } as const;
 
@@ -249,27 +238,27 @@ export const PROJECT_ASSETS = {
       webm: p004RightVideoWebm,
       poster: p004RightPoster,
     },
-    gamingHero: {
-      desktop: p004GamingHeroVideo,
-      mobile: p004GamingHeroVideoMobile,
+    midHero: {
+      desktop: p004MidVideo,
+      mobile: p004MidVideoMobile,
       webm: {
-        desktop: p004GamingHeroVideoWebm,
-        mobile: p004GamingHeroVideoMobileWebm,
+        desktop: p004MidVideoWebm,
+        mobile: p004MidVideoMobileWebm,
       },
       poster: {
-        desktop: p004GamingHeroPoster,
-        mobile: p004GamingHeroMobilePoster,
+        desktop: p004TopPoster,
+        mobile: p004TopPosterMobile,
       },
     },
-    gamingLeft: {
-      video: p004GamingLeftVideo,
-      webm: p004GamingLeftVideoWebm,
-      poster: p004GamingLeftPoster,
+    bottomLeft: {
+      video: p004BottomLeftVideo,
+      webm: p004BottomLeftVideoWebm,
+      poster: p004BottomLeftPoster,
     },
-    gamingRight: {
-      video: p004GamingRightVideo,
-      webm: p004GamingRightVideoWebm,
-      poster: p004GamingRightPoster,
+    bottomRight: {
+      video: p004BottomRightVideo,
+      webm: p004BottomRightVideoWebm,
+      poster: p004BottomRightPoster,
     },
   },
 } as const;

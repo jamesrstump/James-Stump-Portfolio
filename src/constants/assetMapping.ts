@@ -2,7 +2,7 @@
  * Reference-only: not imported by the app. Internal mapping of anonymized asset codes
  * for development/debugging – paths remain opaque in production.
  *
- * Folder codes: L0 (partners), T0 (team), P0 (work), A0 (about)
+ * Folder codes: L0 (partners), T0 (team), P0 (work)
  *
  * Asset role codes (per project): 01=hero, 01M=hero mobile, 02=left, 03=right,
  * 04=large, 04M=large mobile, 05=large2, 05M=large2 mobile, 06=large3, 06M=large3 mobile,
