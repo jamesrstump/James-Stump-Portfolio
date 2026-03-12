@@ -21,4 +21,5 @@ export const TEAM_MEMBERS: TeamMember[] = [
   { id: 'T05', name: 'Jane S', department: 'Managing Director UK', imageKey: 'T05', hidden: true },
   { id: 'T06', name: 'Lynette Webb', department: 'Global AI Strategy', imageKey: 'T06' },
   { id: 'T07', name: 'Harry Bibracher-Newell', department: 'Finance Director', imageKey: 'T07' },
+  { id: 'T08', name: 'Elliott Holman', department: 'Design', imageKey: 'T08' },
 ];

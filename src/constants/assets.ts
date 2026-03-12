@@ -11,7 +11,7 @@ import logoL04 from '../assets/images/L0/L04.png';
 import logoL05 from '../assets/images/L0/L05.png';
 import logoL06 from '../assets/images/L0/L06.png';
 
-// Team photos (T01–T07) – keyed by imageKey
+// Team photos (T01–T08) – keyed by imageKey
 import teamT01 from '../assets/images/T0/T01.png';
 import teamT02 from '../assets/images/T0/T02.png';
 import teamT03 from '../assets/images/T0/T03.png';
@@ -19,6 +19,7 @@ import teamT04 from '../assets/images/T0/T04.png';
 import teamT05 from '../assets/images/T0/T05.png';
 import teamT06 from '../assets/images/T0/T06.png';
 import teamT07 from '../assets/images/T0/T07.png';
+import teamT08 from '../assets/images/T0/T08.png';
 
 // About page hero video (A0 folder)
 import aboutHeroVideo from '../assets/videos/A0/A0-01.mp4?url';
@@ -124,7 +125,7 @@ export const PARTNER_LOGOS = [
   { logo: logoL06, name: 'Woolworths Group' },
 ] as const;
 
-// Team photos – keyed by imageKey (T01–T07)
+// Team photos – keyed by imageKey (T01–T08)
 export const TEAM_PHOTOS: Record<string, string> = {
   T01: teamT01,
   T02: teamT02,
@@ -133,6 +134,7 @@ export const TEAM_PHOTOS: Record<string, string> = {
   T05: teamT05,
   T06: teamT06,
   T07: teamT07,
+  T08: teamT08,
 };
 
 export const ABOUT_ASSETS = {
