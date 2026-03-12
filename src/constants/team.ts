@@ -15,10 +15,10 @@ export interface TeamMember {
 /** Display order and metadata for leadership team on About page */
 export const TEAM_MEMBERS: TeamMember[] = [
   { id: 'T01', name: 'Dusan Hamlin', department: 'CEO', imageKey: 'T01' },
-  { id: 'T02', name: 'Ben Aldred', department: 'Design', imageKey: 'T02' },
-  { id: 'T03', name: 'Aman Paul', department: 'Strategy', imageKey: 'T03' },
+  { id: 'T02', name: 'Ben Aldred', department: 'Global Design', imageKey: 'T02' },
+  { id: 'T03', name: 'Aman Paul', department: 'Global Strategy', imageKey: 'T03' },
   { id: 'T04', name: 'Tori Jefferson', department: 'Managing Director', imageKey: 'T04' },
   { id: 'T05', name: 'Jane S', department: 'Managing Director UK', imageKey: 'T05', hidden: true },
-  { id: 'T06', name: 'Lynette Webb', department: 'AI', imageKey: 'T06' },
-  { id: 'T07', name: 'Harry Bibracher-Newell', department: 'Finance', imageKey: 'T07' },
+  { id: 'T06', name: 'Lynette Webb', department: 'Global AI Strategy', imageKey: 'T06' },
+  { id: 'T07', name: 'Harry Bibracher-Newell', department: 'Finance Director', imageKey: 'T07' },
 ];
