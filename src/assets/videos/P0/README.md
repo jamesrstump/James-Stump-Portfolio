@@ -33,7 +33,7 @@ P0/
 | P001  | gemini        | Hero + left/right split; WebM + posters |
 | P002  | selectedWork  | Items 1, 2, 6 in selected-work carousel (01, 01M, 05, 07, 07M) |
 | P003  | pixel         | Single hero (desktop + mobile); WebM + posters |
-| P004  | chromebook    | Top hero, main hero, left/right, gaming hero + left/right |
+| P004  | chromebook    | Top hero, main hero, left/right; full-width mid (05/05M); bottom left (06) + right (07) |
 | P005  | selectedWork  | Items 3, 4, 5 in selected-work carousel |
 
 ## Video format

@@ -61,7 +61,7 @@ export const SPACING = {
   hero: '100px',
   footer: '200px',
   /** Gap between page sections (e.g. About page) */
-  sectionGap: '120px',
+  sectionGap: '80px',
   /** Mobile contact dropdown panel padding */
   contactDropdown: '15px',
 } as const;

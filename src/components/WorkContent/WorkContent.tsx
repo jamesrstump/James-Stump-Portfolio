@@ -370,33 +370,34 @@ export function WorkContent({
             style={{ cursor: isMobile || !isNavCompact ? undefined : 'pointer', ...preloadedVideoStyle(chromebookVisible) }}
           />
           <Video
-            key={isMobile ? 'chromebook-gaming-hero-mobile' : 'chromebook-gaming-hero-desktop'}
+            key={isMobile ? 'chromebook-mid-mobile' : 'chromebook-mid-desktop'}
             loadImmediately={chromebookVisible}
-            src={isMobile ? PROJECT_ASSETS.chromebook.gamingHero.mobile : PROJECT_ASSETS.chromebook.gamingHero.desktop}
-            webmSrc={isMobile ? PROJECT_ASSETS.chromebook.gamingHero.webm.mobile : PROJECT_ASSETS.chromebook.gamingHero.webm.desktop}
-            poster={isMobile ? PROJECT_ASSETS.chromebook.gamingHero.poster.mobile : PROJECT_ASSETS.chromebook.gamingHero.poster.desktop}
+            src={isMobile ? PROJECT_ASSETS.chromebook.midHero.mobile : PROJECT_ASSETS.chromebook.midHero.desktop}
+            webmSrc={isMobile ? PROJECT_ASSETS.chromebook.midHero.webm.mobile : PROJECT_ASSETS.chromebook.midHero.webm.desktop}
+            poster={isMobile ? PROJECT_ASSETS.chromebook.midHero.poster.mobile : PROJECT_ASSETS.chromebook.midHero.poster.desktop}
             aspectRatio={isMobile ? '625 / 710' : '1260 / 710'}
             containerProps={getProjectClickableContainerProps('chromebook')}
             style={{
               gridColumn: isMobile ? '1' : '1 / -1',
+              width: '100%',
               cursor: isMobile || !isNavCompact ? undefined : 'pointer',
               ...preloadedVideoStyle(chromebookVisible),
             }}
           />
           <Video
             loadImmediately={chromebookVisible}
-            src={PROJECT_ASSETS.chromebook.gamingLeft.video}
-            webmSrc={PROJECT_ASSETS.chromebook.gamingLeft.webm}
-            poster={PROJECT_ASSETS.chromebook.gamingLeft.poster}
+            src={PROJECT_ASSETS.chromebook.bottomLeft.video}
+            webmSrc={PROJECT_ASSETS.chromebook.bottomLeft.webm}
+            poster={PROJECT_ASSETS.chromebook.bottomLeft.poster}
             aspectRatio="625 / 710"
             containerProps={getProjectClickableContainerProps('chromebook')}
             style={{ cursor: isMobile || !isNavCompact ? undefined : 'pointer', ...preloadedVideoStyle(chromebookVisible) }}
           />
           <Video
             loadImmediately={chromebookVisible}
-            src={PROJECT_ASSETS.chromebook.gamingRight.video}
-            webmSrc={PROJECT_ASSETS.chromebook.gamingRight.webm}
-            poster={PROJECT_ASSETS.chromebook.gamingRight.poster}
+            src={PROJECT_ASSETS.chromebook.bottomRight.video}
+            webmSrc={PROJECT_ASSETS.chromebook.bottomRight.webm}
+            poster={PROJECT_ASSETS.chromebook.bottomRight.poster}
             aspectRatio="625 / 710"
             containerProps={getProjectClickableContainerProps('chromebook')}
             style={{ cursor: isMobile || !isNavCompact ? undefined : 'pointer', ...preloadedVideoStyle(chromebookVisible) }}

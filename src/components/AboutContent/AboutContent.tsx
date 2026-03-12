@@ -24,7 +24,9 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
   const [servicesHeight, setServicesHeight] = useState<number | null>(null);
   const servicesOuterRef = useRef<HTMLDivElement | null>(null);
   const servicesInnerRef = useRef<HTMLDivElement | null>(null);
+  const servicesTabBarRef = useRef<HTMLDivElement | null>(null);
   const [showServicesContent, setShowServicesContent] = useState(true);
+  const [indicatorStyle, setIndicatorStyle] = useState<{ left: number; width: number } | null>(null);
 
   const handleServicesTabClick = (tab: 'plan' | 'aiShift') => {
     if (tab === servicesTab) return;
@@ -57,7 +59,7 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
 
   const teamMembers = useMemo(
     () =>
-      TEAM_MEMBERS.map((member) => ({
+      TEAM_MEMBERS.filter((member) => !member.hidden).map((member) => ({
         ...member,
         imageSrc: TEAM_PHOTOS[member.imageKey],
       })),
@@ -78,6 +80,27 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
       setServicesHeight(nextHeight);
     }
   }, [servicesTab, isMobile]);
+
+  const updateTabIndicator = () => {
+    const bar = servicesTabBarRef.current;
+    if (!bar) return;
+    const index = servicesTab === 'plan' ? 0 : 1;
+    const tabEl = bar.children[index] as HTMLElement | undefined;
+    if (tabEl) {
+      setIndicatorStyle({ left: tabEl.offsetLeft, width: tabEl.offsetWidth });
+    }
+  };
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(updateTabIndicator);
+    return () => cancelAnimationFrame(raf);
+  }, [servicesTab]);
+
+  useEffect(() => {
+    const onResize = () => updateTabIndicator();
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [servicesTab]);
 
   return (
     <div
@@ -148,14 +171,17 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
           We work directly with marketing leaders to shape the next move. We concept ideas, develop strategies, and make the vision tangible through stories, design, and experiences.
         </p>
         <div
+          ref={servicesTabBarRef}
           style={{
+            position: 'relative',
             display: 'flex',
             gap: SPACING.lg,
             marginTop: isMobile ? SPACING.xl : SPACING.xxl,
+            paddingBottom: SPACING.xs,
           }}
         >
           {(['plan', 'aiShift'] as const).map((tab) => {
-            const label = tab === 'plan' ? 'Plan your future' : 'Navigate the AI Shift';
+            const label = tab === 'plan' ? 'Brand Experience' : 'AI Strategy';
             const isActive = servicesTab === tab;
             return (
               <button
@@ -195,18 +221,21 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
                 >
                   {label}
                 </span>
-                <span
-                  style={{
-                    marginTop: SPACING.xs,
-                    height: '1px',
-                    width: '100%',
-                    backgroundColor: isActive ? COLORS.text.primary : 'transparent',
-                    transition: TRANSITIONS.fast,
-                  }}
-                />
               </button>
             );
           })}
+          <div
+            aria-hidden
+            style={{
+              position: 'absolute',
+              bottom: 0,
+              left: indicatorStyle?.left ?? 0,
+              width: indicatorStyle?.width ?? 0,
+              height: '1px',
+              backgroundColor: COLORS.text.primary,
+              transition: 'left 0.25s cubic-bezier(0.4, 0, 0.2, 1), width 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
+            }}
+          />
         </div>
         <div
           ref={servicesOuterRef}
@@ -222,64 +251,104 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
             style={{
               display: 'flex',
               flexDirection: isMobile || servicesTab === 'aiShift' ? 'column' : 'row',
-              gap: !isMobile ? '32px' : SPACING.xl,
+              flexWrap: !isMobile && servicesTab === 'plan' ? 'wrap' : 'nowrap',
+              gap: !isMobile ? '32px' : '48px',
               opacity: isServicesTabContentVisible ? 1 : 0,
               transition: 'opacity 0.3s ease 0.2s',
             }}
           >
             {servicesTab === 'plan' ? (
               <>
-                <div style={{ flex: 1, maxWidth: '360px', minWidth: isMobile ? undefined : '400px' }}>
+                <div style={{ flex: 1, maxWidth: isMobile ? '469px' : '360px', minWidth: isMobile ? undefined : '400px' }}>
+                  <p
+                    style={{
+                      fontFamily: TYPOGRAPHY.fontFamily,
+                      fontSize: TYPOGRAPHY.fontSize.base,
+                      fontWeight: TYPOGRAPHY.fontWeight.medium,
+                      color: '#808080',
+                      letterSpacing: TYPOGRAPHY.letterSpacing.base,
+                      lineHeight: '1.4',
+                      margin: `0 0 ${SPACING.xl} 0`,
+                    }}
+                  >
+                    A partner to plan your future
+                  </p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                     <ServiceItem
                       title="Brand strategy"
-                      body="Positioning, architecture and naming, go to market"
+                      body="Positioning, architecture, naming, and go-to-market"
                       isVisible={isServicesTabContentVisible}
                     />
                     <ServiceItem
                       title="Product strategy"
-                      body="New proposition and product development"
+                      body="New proposition development and product innovation"
                       isVisible={isServicesTabContentVisible}
                     />
                     <ServiceItem
                       title="Experience strategy"
-                      body="New proposition and product development"
+                      body="Defining how a brand shows up across every touchpoint"
                       isVisible={isServicesTabContentVisible}
                     />
                     <ServiceItem
                       title="Org enablement"
-                      body="Organizational design, strategic planning, optimizing process"
+                      body="Organizational design, planning, and process improvement"
                       isVisible={isServicesTabContentVisible}
                     />
                   </div>
                 </div>
-                <div style={{ flex: 1, maxWidth: '360px', minWidth: isMobile ? undefined : '400px' }}>
+                <div style={{ flex: 1, maxWidth: isMobile ? '469px' : '360px', minWidth: isMobile ? undefined : '400px' }}>
+                  <p
+                    style={{
+                      fontFamily: TYPOGRAPHY.fontFamily,
+                      fontSize: TYPOGRAPHY.fontSize.base,
+                      fontWeight: TYPOGRAPHY.fontWeight.medium,
+                      color: '#808080',
+                      letterSpacing: TYPOGRAPHY.letterSpacing.base,
+                      lineHeight: '1.4',
+                      margin: `0 0 ${SPACING.xl} 0`,
+                    }}
+                  >
+                    A partner to bring your brand to life
+                  </p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                     <ServiceItem
                       title="Creative concepting"
-                      body="Showcasing the future of the brand"
+                      body="Ideas that define what a brand could be and do next"
                       isVisible={isServicesTabContentVisible}
                     />
                     <ServiceItem
                       title="Brand identity & design"
-                      body="Design systems, GTM toolkits and assets"
+                      body="Design systems, go-to-market toolkits, and campaign assets"
                       isVisible={isServicesTabContentVisible}
                     />
                     <ServiceItem
                       title="Experience prototyping"
-                      body="Rapid building and testing of experience concepts"
+                      body="Rapid build-and-test of new concepts before you commit"
                       isVisible={isServicesTabContentVisible}
                     />
                     <ServiceItem
                       title="Customer experience design"
-                      body="Digital, product and physical retail design"
+                      body="Digital, product, and physical retail design"
                       isVisible={isServicesTabContentVisible}
                     />
                   </div>
                 </div>
               </>
             ) : (
-              <div style={{ flex: 1, maxWidth: isMobile ? '100%' : '720px' }}>
+              <div style={{ flex: 1, maxWidth: isMobile ? '469px' : '720px' }}>
+                <p
+                  style={{
+                    fontFamily: TYPOGRAPHY.fontFamily,
+                    fontSize: TYPOGRAPHY.fontSize.base,
+                    fontWeight: TYPOGRAPHY.fontWeight.medium,
+                    color: '#808080',
+                    letterSpacing: TYPOGRAPHY.letterSpacing.base,
+                    lineHeight: '1.4',
+                    margin: `0 0 ${SPACING.xl} 0`,
+                  }}
+                >
+                  A partner to navigate the AI shift
+                </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                   <ServiceItem
                     title="Strategy and focus"
