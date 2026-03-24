@@ -6,6 +6,7 @@ import { TRANSITIONS, TRANSFORMS, ANIMATION_DELAYS } from '../../constants/anima
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import { useProjectPreload } from '../../hooks/useProjectPreload';
 import { Video } from '../Video/Video';
+import { ProjectImage } from '../ProjectImage/ProjectImage';
 import { LogoSVG } from '../Logo/LogoSVG';
 import { Text } from '../UI/Text';
 
@@ -18,7 +19,9 @@ export interface WorkContentProps {
   setActiveProjectName: React.Dispatch<React.SetStateAction<string | null>>;
   isNavCompact: boolean;
   navRef: React.RefObject<HTMLElement | null>;
-  onProjectMediaClick: (sectionId: 'gemini' | 'pixel' | 'chromebook' | 'selectedWork') => void;
+  onProjectMediaClick: (
+    sectionId: 'gemini' | 'pixel' | 'bowersWilkins' | 'chromebook' | 'selectedWork'
+  ) => void;
 }
 
 export function WorkContent({
@@ -35,22 +38,31 @@ export function WorkContent({
 
   const googleProjectRef = useRef<HTMLElement | null>(null);
   const pixelProjectRef = useRef<HTMLElement | null>(null);
+  const bowersWilkinsProjectRef = useRef<HTMLElement | null>(null);
   const chromebookProjectRef = useRef<HTMLElement | null>(null);
   const selectedWorkProjectRef = useRef<HTMLElement | null>(null);
 
   const projectEntries = useMemo(() => {
-    const entries: Array<{ id: 'gemini' | 'pixel' | 'chromebook' | 'selectedWork'; ref: typeof googleProjectRef }> = [
-      { id: 'gemini', ref: googleProjectRef },
-    ];
+    const entries: Array<{
+      id: 'gemini' | 'pixel' | 'bowersWilkins' | 'chromebook' | 'selectedWork';
+      ref: typeof googleProjectRef;
+    }> = [{ id: 'gemini', ref: googleProjectRef }];
     if (SHOW_PIXEL_SECTION) {
       entries.push({ id: 'pixel', ref: pixelProjectRef });
     }
     entries.push(
+      { id: 'bowersWilkins', ref: bowersWilkinsProjectRef },
       { id: 'chromebook', ref: chromebookProjectRef },
       { id: 'selectedWork', ref: selectedWorkProjectRef },
     );
     return entries;
-  }, [googleProjectRef, pixelProjectRef, chromebookProjectRef, selectedWorkProjectRef]);
+  }, [
+    googleProjectRef,
+    pixelProjectRef,
+    bowersWilkinsProjectRef,
+    chromebookProjectRef,
+    selectedWorkProjectRef,
+  ]);
 
   const projectVisibleStates = useProjectPreload(
     projectEntries.map((entry) => entry.ref),
@@ -68,6 +80,7 @@ export function WorkContent({
 
   const googleVisible = projectVisibilityMap.gemini ?? false;
   const pixelVisible = SHOW_PIXEL_SECTION ? projectVisibilityMap.pixel ?? false : false;
+  const bowersWilkinsVisible = projectVisibilityMap.bowersWilkins ?? false;
   const chromebookVisible = projectVisibilityMap.chromebook ?? false;
   const selectedWorkVisible = projectVisibilityMap.selectedWork ?? false;
 
@@ -85,6 +98,7 @@ export function WorkContent({
     }
     const projects = [
       { ref: googleProjectRef, name: 'Google Gemini' },
+      { ref: bowersWilkinsProjectRef, name: 'Bowers & Wilkins' },
       { ref: chromebookProjectRef, name: 'Chromebook' },
       { ref: selectedWorkProjectRef, name: 'Selected work' },
     ];
@@ -137,6 +151,7 @@ export function WorkContent({
     }
     const projects = [
       { ref: googleProjectRef, name: 'Google Gemini' },
+      { ref: bowersWilkinsProjectRef, name: 'Bowers & Wilkins' },
       { ref: chromebookProjectRef, name: 'Chromebook' },
       { ref: selectedWorkProjectRef, name: 'Selected work' },
     ];
@@ -178,7 +193,9 @@ export function WorkContent({
     };
   }, [isMobile, activeTab, setActiveProjectName]);
 
-  const getProjectClickableContainerProps = (sectionId: 'gemini' | 'pixel' | 'chromebook' | 'selectedWork') => {
+  const getProjectClickableContainerProps = (
+    sectionId: 'gemini' | 'pixel' | 'bowersWilkins' | 'chromebook' | 'selectedWork'
+  ) => {
     // Always include data-tp-project-media so cursor luminance can find work tiles (and use 0.3 fallback when sampling fails)
     const base = { 'data-tp-project-media': sectionId };
     if (!isMobile && !isNavCompact) return base;
@@ -312,6 +329,65 @@ export function WorkContent({
             />
           </section>
         )}
+
+        <section
+          ref={(el: HTMLElement | null) => {
+            bowersWilkinsProjectRef.current = el;
+          }}
+          data-project-section="bowersWilkins"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)',
+            gap: LAYOUT.grid.gap,
+            marginTop: LAYOUT.grid.gap,
+          }}
+        >
+          <Video
+            key={isMobile ? 'bowers-hero-mobile' : 'bowers-hero-desktop'}
+            loadImmediately={bowersWilkinsVisible}
+            src={isMobile ? PROJECT_ASSETS.bowersWilkins.hero.mobile : PROJECT_ASSETS.bowersWilkins.hero.desktop}
+            webmSrc={
+              isMobile
+                ? PROJECT_ASSETS.bowersWilkins.hero.webm.mobile
+                : PROJECT_ASSETS.bowersWilkins.hero.webm.desktop
+            }
+            poster={
+              isMobile
+                ? PROJECT_ASSETS.bowersWilkins.hero.poster.mobile
+                : PROJECT_ASSETS.bowersWilkins.hero.poster.desktop
+            }
+            aspectRatio={isMobile ? '625 / 710' : '1260 / 710'}
+            containerProps={getProjectClickableContainerProps('bowersWilkins')}
+            style={{
+              gridColumn: isMobile ? '1' : '1 / -1',
+              width: '100%',
+              cursor: isMobile || !isNavCompact ? undefined : 'pointer',
+              ...preloadedVideoStyle(bowersWilkinsVisible),
+            }}
+          />
+          <Video
+            loadImmediately={bowersWilkinsVisible}
+            src={PROJECT_ASSETS.bowersWilkins.left.video}
+            webmSrc={PROJECT_ASSETS.bowersWilkins.left.webm}
+            poster={PROJECT_ASSETS.bowersWilkins.left.poster}
+            aspectRatio="625 / 710"
+            containerProps={getProjectClickableContainerProps('bowersWilkins')}
+            style={{
+              cursor: isMobile || !isNavCompact ? undefined : 'pointer',
+              ...preloadedVideoStyle(bowersWilkinsVisible),
+            }}
+          />
+          <ProjectImage
+            loadImmediately={bowersWilkinsVisible}
+            src={PROJECT_ASSETS.bowersWilkins.right.image}
+            aspectRatio="625 / 710"
+            containerProps={getProjectClickableContainerProps('bowersWilkins')}
+            style={{
+              cursor: isMobile || !isNavCompact ? undefined : 'pointer',
+              ...preloadedVideoStyle(bowersWilkinsVisible),
+            }}
+          />
+        </section>
 
         <section
           ref={(el: HTMLElement | null) => { chromebookProjectRef.current = el; }}

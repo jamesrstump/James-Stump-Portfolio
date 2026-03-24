@@ -11,6 +11,8 @@ const PROJECT_DESCRIPTIONS: Record<string, string> = {
   'Google Gemini':
     "Crafted brand strategy and creative to establish Gemini's global presence in competitive retail environments, making Google's AI both accessible and human.",
   'Google Pixel 10a': 'Google Pixel 10a placeholder description',
+  'Bowers & Wilkins':
+    'Placeholder description for Bowers & Wilkins — strategy, retail, and campaign creative for premium audio (replace with final project copy).',
   'Chromebook':
     'Drove the end to end strategy and creative for chromebook.com, creating a site that shifts user perceptions, drives purchase intent, and brings the brand story to life.',
   'Selected work': 'Selected work placeholder description.',

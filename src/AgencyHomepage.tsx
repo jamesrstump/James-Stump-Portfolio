@@ -28,9 +28,13 @@ function getPathForTab(tab: TabId): string {
   return base === '/' ? `/${tab}` : `${base}/${tab}`;
 }
 
-const PROJECT_SECTION_NAMES: Record<'gemini' | 'pixel' | 'chromebook' | 'selectedWork', string> = {
+const PROJECT_SECTION_NAMES: Record<
+  'gemini' | 'pixel' | 'bowersWilkins' | 'chromebook' | 'selectedWork',
+  string
+> = {
   gemini: 'Google Gemini',
   pixel: 'Google Pixel 10a',
+  bowersWilkins: 'Bowers & Wilkins',
   chromebook: 'Chromebook',
   selectedWork: 'Selected work',
 };
@@ -179,7 +183,9 @@ export default function AgencyHomepage() {
     };
   }, [isMobile, isNavCompact, activeTab]);
 
-  const handleProjectMediaClick = (sectionId: 'gemini' | 'pixel' | 'chromebook' | 'selectedWork') => {
+  const handleProjectMediaClick = (
+    sectionId: 'gemini' | 'pixel' | 'bowersWilkins' | 'chromebook' | 'selectedWork'
+  ) => {
     // Desktop: only allow clicks when nav is compact. Mobile: always allow clicks.
     if (activeTab !== 'work') return;
     if (!isMobile && !isNavCompact) return;

@@ -91,6 +91,23 @@ import p005HeroVideoMobileWebm from '../assets/videos/P0/P005/webm/P005-01M.webm
 import p005LeftVideoWebm from '../assets/videos/P0/P005/webm/P005-02.webm?url';
 import p005RightVideoWebm from '../assets/videos/P0/P005/webm/P005-03.webm?url';
 
+// P006 (Bowers & Wilkins) videos - MP4
+import p006HeroVideo from '../assets/videos/P0/P006/mp4/P006-01.mp4?url';
+import p006HeroVideoMobile from '../assets/videos/P0/P006/mp4/P006-01M.mp4?url';
+import p006LeftVideo from '../assets/videos/P0/P006/mp4/P006-02.mp4?url';
+
+// P006 (Bowers & Wilkins) videos - WebM
+import p006HeroVideoWebm from '../assets/videos/P0/P006/webm/P006-01.webm?url';
+import p006HeroVideoMobileWebm from '../assets/videos/P0/P006/webm/P006-01M.webm?url';
+import p006LeftVideoWebm from '../assets/videos/P0/P006/webm/P006-02.webm?url';
+
+// P006 (Bowers & Wilkins) poster images
+import p006HeroPoster from '../assets/videos/P0/P006/jpeg/P006-01.jpg';
+import p006HeroMobilePoster from '../assets/videos/P0/P006/jpeg/P006-01M.jpg';
+import p006LeftPoster from '../assets/videos/P0/P006/jpeg/P006-02.jpg';
+// P006-03: static image only (right tile), not video
+import p006RightImage from '../assets/videos/P0/P006/jpeg/P006-03.png';
+
 // P005 (Polk) poster images – currently null (no jpeg fallbacks yet)
 const p005HeroPoster: string | null = null;
 const p005HeroMobilePoster: string | null = null;
@@ -176,6 +193,28 @@ export const PROJECT_ASSETS = {
         desktop: p003HeroPoster,
         mobile: p003HeroMobilePoster,
       },
+    },
+  },
+  bowersWilkins: {
+    hero: {
+      desktop: p006HeroVideo,
+      mobile: p006HeroVideoMobile,
+      webm: {
+        desktop: p006HeroVideoWebm,
+        mobile: p006HeroVideoMobileWebm,
+      },
+      poster: {
+        desktop: p006HeroPoster,
+        mobile: p006HeroMobilePoster,
+      },
+    },
+    left: {
+      video: p006LeftVideo,
+      webm: p006LeftVideoWebm,
+      poster: p006LeftPoster,
+    },
+    right: {
+      image: p006RightImage,
     },
   },
   selectedWork: {
