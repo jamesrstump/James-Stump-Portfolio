@@ -2,6 +2,8 @@
 
 Video assets for the work page are organized by project code (P001–P005). All imports are centralized in `src/constants/assets.ts`.
 
+The **About page** hero uses the same `mp4` / `webm` / `jpeg` layout under [`../A0/README.md`](../A0/README.md) (`ABOUT_ASSETS`).
+
 ## Folder structure
 
 Each project has a subdirectory with type-specific subfolders:

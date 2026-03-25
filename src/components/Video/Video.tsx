@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { BORDER_RADIUS, COLORS } from '../../constants/theme';
 
-export interface VideoProps extends React.VideoHTMLAttributes<HTMLVideoElement> {
+export interface VideoProps extends Omit<React.VideoHTMLAttributes<HTMLVideoElement>, 'src' | 'poster'> {
   src: string | null;
   webmSrc?: string | null;
   poster?: string | null;
@@ -28,6 +28,7 @@ export const Video: React.FC<VideoProps> = ({
   onMouseLeave,
   loadImmediately = false,
   containerProps,
+  loop = true,
   ...props
 }) => {
   const [shouldLoad, setShouldLoad] = useState(loadImmediately);
@@ -188,7 +189,7 @@ export const Video: React.FC<VideoProps> = ({
           <video
             ref={videoRef}
             autoPlay
-            loop
+            loop={loop}
             muted
             playsInline
             preload={loadImmediately ? "auto" : "metadata"}

@@ -139,8 +139,11 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
         <Video
           key={isMobile ? 'about-hero-mobile' : 'about-hero-desktop'}
           src={isMobile ? ABOUT_ASSETS.hero.mobile : ABOUT_ASSETS.hero.desktop}
+          webmSrc={isMobile ? ABOUT_ASSETS.hero.webm.mobile : ABOUT_ASSETS.hero.webm.desktop}
+          poster={isMobile ? ABOUT_ASSETS.hero.poster.mobile : ABOUT_ASSETS.hero.poster.desktop}
           aspectRatio={isMobile ? '625 / 710' : '945 / 533'}
           loadImmediately={true}
+          loop={false}
           style={{ width: '100%' }}
           containerProps={{ 'data-tp-cursor-force-light': 'true' }}
         />

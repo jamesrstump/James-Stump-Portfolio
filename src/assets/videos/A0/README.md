@@ -1,41 +1,49 @@
-# About Page Videos
+# About Page Hero (A0)
 
-This directory contains video assets for the about page hero section.
+Video and poster assets for the About page introduction hero. Imports live in `src/constants/assets.ts` as `ABOUT_ASSETS`.
 
-## Video Requirements
+## Folder structure
 
-### Hero Video
+Same pattern as work-page project folders under `P0/` (`mp4`, `webm`, `jpeg`):
 
-- **hero-desktop.mp4**: Desktop hero video
-  - Aspect ratio: 945:533
-  - Recommended resolution: 945×533 or 1890×1066 (2x retina)
-  - Bitrate: 2-4 Mbps
-  - Frame rate: 24-30 fps
-  - File size target: < 6MB for 15-20 second clips
+```
+A0/
+├── mp4/
+│   ├── A0-01.mp4    # desktop hero
+│   └── A0-01M.mp4   # mobile hero
+├── webm/
+│   ├── A0-01.webm
+│   └── A0-01M.webm
+└── jpeg/
+    ├── A0-01.png    # desktop poster (while video loads / fallback)
+    └── A0-01M.png   # mobile poster
+```
 
-- **hero-mobile.mp4**: Mobile hero video
-  - Aspect ratio: 9:16 (portrait)
-  - Recommended resolution: 1080×1920
-  - Bitrate: 3-5 Mbps
-  - Frame rate: 24-30 fps
-  - File size target: < 6MB for 15-20 second clips
+## Naming
 
-## Optional WebM Versions
+- **Desktop hero:** `A0-01`
+- **Mobile hero:** `A0-01M` (suffix `M`)
 
-For better compression, you can also provide WebM (VP9) versions:
-- hero-desktop.webm
-- hero-mobile.webm
+Poster files use the same base names as the videos. You can use `.jpg` or `.png` in `jpeg/` as long as the import path in `assets.ts` matches the file on disk.
 
-## Poster Images
+## Video format
 
-Each video should have a corresponding poster image (first frame or custom thumbnail) for the fallback. These should be placed in `src/assets/images/A0/` with matching names:
-- hero-desktop-poster.jpg
-- hero-mobile-poster.jpg
+- **Primary:** MP4 (H.264), no audio (muted for autoplay)
+- **Optional:** WebM (VP9) for smaller files where supported
 
-## Video Format
+### Hero — desktop (`A0-01`)
 
-- **Primary**: MP4 (H.264)
-- **Profile**: High Profile (H.264 High)
-- **Level**: 4.0 or 4.1
-- **Audio**: None (muted videos for autoplay)
-- **Keyframe Interval**: Every 2-3 seconds
+- Aspect ratio: **945:533** (layout in app: `945 / 533`)
+- Recommended resolution: 945×533 or 1890×1066 (2×)
+- Bitrate: roughly 2–4 Mbps for short clips
+- Frame rate: 24–30 fps
+
+### Hero — mobile (`A0-01M`)
+
+- Aspect ratio: **625:710** (layout in app: `625 / 710`)
+- Bitrate: roughly 3–5 Mbps for short clips
+- Frame rate: 24–30 fps
+
+## Posters
+
+Place a still (first frame or custom thumbnail) in `jpeg/` for each variant so the `Video` component can show it before the file loads, matching homepage project heroes.

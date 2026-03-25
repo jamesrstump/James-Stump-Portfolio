@@ -21,9 +21,13 @@ import teamT06 from '../assets/images/T0/T06.png';
 import teamT07 from '../assets/images/T0/T07.png';
 import teamT08 from '../assets/images/T0/T08.png';
 
-// About page hero video (A0 folder)
-import aboutHeroVideo from '../assets/videos/A0/A0-01.mp4?url';
-import aboutHeroVideoMobile from '../assets/videos/A0/A0-01M.mp4?url';
+// About page hero (A0) — MP4, WebM, posters (same layout as P0 projects)
+import aboutHeroVideo from '../assets/videos/A0/mp4/A0-01.mp4?url';
+import aboutHeroVideoMobile from '../assets/videos/A0/mp4/A0-01M.mp4?url';
+import aboutHeroVideoWebm from '../assets/videos/A0/webm/A0-01.webm?url';
+import aboutHeroVideoMobileWebm from '../assets/videos/A0/webm/A0-01M.webm?url';
+import aboutHeroPoster from '../assets/videos/A0/jpeg/A0-01.png';
+import aboutHeroMobilePoster from '../assets/videos/A0/jpeg/A0-01M.png';
 
 // P001 (Gemini) videos - MP4
 import p001HeroVideo from '../assets/videos/P0/P001/mp4/P001-01.mp4?url';
@@ -152,6 +156,14 @@ export const ABOUT_ASSETS = {
   hero: {
     desktop: aboutHeroVideo,
     mobile: aboutHeroVideoMobile,
+    webm: {
+      desktop: aboutHeroVideoWebm,
+      mobile: aboutHeroVideoMobileWebm,
+    },
+    poster: {
+      desktop: aboutHeroPoster,
+      mobile: aboutHeroMobilePoster,
+    },
   },
 } as const;
 
