@@ -100,7 +100,7 @@ export function WorkContent({
       { ref: googleProjectRef, name: 'Google Gemini' },
       { ref: bowersWilkinsProjectRef, name: 'Bowers & Wilkins' },
       { ref: chromebookProjectRef, name: 'Chromebook' },
-      { ref: selectedWorkProjectRef, name: 'Selected work' },
+      { ref: selectedWorkProjectRef, name: 'Other' },
     ];
     if (SHOW_PIXEL_SECTION) {
       projects.splice(1, 0, { ref: pixelProjectRef, name: 'Google Pixel 10a' });
@@ -153,7 +153,7 @@ export function WorkContent({
       { ref: googleProjectRef, name: 'Google Gemini' },
       { ref: bowersWilkinsProjectRef, name: 'Bowers & Wilkins' },
       { ref: chromebookProjectRef, name: 'Chromebook' },
-      { ref: selectedWorkProjectRef, name: 'Selected work' },
+      { ref: selectedWorkProjectRef, name: 'Other' },
     ];
     if (SHOW_PIXEL_SECTION) {
       projects.splice(1, 0, { ref: pixelProjectRef, name: 'Google Pixel 10a' });

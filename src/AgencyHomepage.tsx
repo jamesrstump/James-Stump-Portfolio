@@ -36,7 +36,7 @@ const PROJECT_SECTION_NAMES: Record<
   pixel: 'Google Pixel 10a',
   bowersWilkins: 'Bowers & Wilkins',
   chromebook: 'Chromebook',
-  selectedWork: 'Selected work',
+  selectedWork: 'Other',
 };
 
 export default function AgencyHomepage() {

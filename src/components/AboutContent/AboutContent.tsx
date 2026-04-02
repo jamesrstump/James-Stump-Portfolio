@@ -130,11 +130,12 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
             letterSpacing: TYPOGRAPHY.letterSpacing.base,
             lineHeight: '1.4',
             margin: 0,
-            maxWidth: '340px',
+            maxWidth: '632px',
             paddingTop: isMobile ? SPACING.md : 0,
+            whiteSpace: 'pre-wrap',
           }}
         >
-          We work where the future is still being figured out: new products new positions new possibilities.
+          {`We work where the future is still being figured out. Working with global brands to shape their next move. We bring candor when it matters, show up when it counts, and hold the space between ambition and reality — where the real work happens.`}
         </p>
         <Video
           key={isMobile ? 'about-hero-mobile' : 'about-hero-desktop'}
@@ -168,10 +169,10 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
             letterSpacing: TYPOGRAPHY.letterSpacing.base,
             lineHeight: '1.4',
             margin: 0,
-            maxWidth: '469px',
+            maxWidth: '472px',
           }}
         >
-          We work directly with marketing leaders to shape the next move. We concept ideas, develop strategies, and make the vision tangible through stories, design, and experiences.
+          {`Marketing leaders come to us at inflection points — new products, new pressures, new possibilities. We provide outside-in honest counsel that's bold enough to believe in and sharp enough to act on.`}
         </p>
         <div
           ref={servicesTabBarRef}

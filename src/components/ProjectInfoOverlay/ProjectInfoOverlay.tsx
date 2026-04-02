@@ -8,14 +8,44 @@ const DEFAULT_BODY =
   "We are committed to providing an inclusive and welcoming environment for all members of our community. Instrument does not and shall not discriminate on the basis of race, color, religion, gender, gender expression, age, national origin, disability, marital status, sexual orientation, or military status. Our pay bands ensure compensational equity and serve as an essential benchmark for measuring the velocity of performance against monetary growth.\n\nAs an equal opportunity employer, This Place LLC values the diversity of our work force and the knowledge of our personnel. Labor Condition Applications (LCAs) for specialty occupation petitions are displayed electronically in accordance with notice requirements pursuant to U.S. Department of Labor regulations, and public access files are available pursuant to regulation.";
 
 const PROJECT_DESCRIPTIONS: Record<string, string> = {
-  'Google Gemini':
-    "Crafted brand strategy and creative to establish Gemini's global presence in competitive retail environments, making Google's AI both accessible and human.",
-  'Google Pixel 10a': 'Google Pixel 10a placeholder description',
-  'Bowers & Wilkins':
-    'Placeholder description for Bowers & Wilkins — strategy, retail, and campaign creative for premium audio (replace with final project copy).',
-  'Chromebook':
-    'Drove the end to end strategy and creative for chromebook.com, creating a site that shifts user perceptions, drives purchase intent, and brings the brand story to life.',
-  'Selected work': 'Selected work placeholder description.',
+  'Google Gemini': `Gemini is Google's biggest bet on AI — and getting it right with consumers meant more than a product launch. We crafted the brand strategy and creative to establish Gemini's global retail presence in some of the world's most competitive environments.
+
+Our approach was deliberate: anchor Gemini firmly to the Google master brand, then build a visual and verbal identity that makes the promise of instant, accessible AI feel intuitive and human.`,
+  'Google Pixel 10a': `The Pixel 10a is Google's premium entry-level smartphone targeting everyday users seeking great value and a reliable device, rather than professional-level specs.
+
+We worked closely with the Pixel brand team to develop the visual system for its launch in February 2026. The project delivered a fresh take on the Pixel brand that perfectly embodied their new provocative positioning.`,
+  'Bowers & Wilkins': `Bowers & Wilkins is a brand built on legacy — legendary products, a storied place in audio history. But a new generation of listeners was waiting, and reaching them meant selling direct, embracing the growing importance of headphones, and building a digital presence worthy of the name.
+
+We designed an ecommerce experience that let the brand tell both stories at once — heritage and ambition — while opening a new direct relationship with their customers.`,
+  'Chromebook': `As the Chromebook brand launched premium-tier laptops, the brand and product marketing teams set out to drive reconsideration among consumers through a brand refresh.
+
+We led a strategic program to redefine the role of their retail and web presence and redesign these environments so they deliver on consumer expectations across the shopping journey and cut through in noisy retail environments.
+
+The project led to increases in consumer consideration and engagement across channels across key global markets that outperformed targets.`,
+  Other: `This Place has shaped brand experiences for some of the world's leading companies across regions and industries.
+
+Ahold Delhaize
+Alaska Airline
+Ballantine's
+BBC
+Big W
+Boeing
+Bowers & Wilkins
+BP
+Charlesbank
+Cannondale
+Coca-Cola
+DFI
+Google
+Mandarin Oriental
+Microsoft
+Nike
+Novo Nordisk
+Polk Audio
+Puma
+TED
+T-Mobile
+Woolworths`,
 };
 
 type Props = {
