@@ -132,7 +132,7 @@ const p004HeroMobilePoster: string | null = null;
 
 // Partner logos configuration
 export const PARTNER_LOGOS = [
-  { logo: logoL01, name: 'Google' },
+  { logo: logoL01, name: 'Google', imageWidthPx: 26 },
   { logo: logoL02, name: 'Olympics' },
   { logo: logoL03, name: 'T-Mobile' },
   { logo: logoL04, name: 'Nike' },

@@ -416,7 +416,12 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
             alignItems: 'flex-start',
           }}
         >
-          {PARTNER_LOGOS.map((partner, i) => (
+          {PARTNER_LOGOS.map((partner, i) => {
+            const imgWidth =
+              'imageWidthPx' in partner && typeof partner.imageWidthPx === 'number'
+                ? `${partner.imageWidthPx}px`
+                : 'auto';
+            return (
             <div
               key={i}
               style={{
@@ -436,10 +441,11 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
               <img
                 src={partner.logo}
                 alt={`${partner.name} logo`}
-                style={{ height: '100%', width: 'auto', objectFit: 'contain', display: 'block' }}
+                style={{ height: '100%', width: imgWidth, objectFit: 'contain', display: 'block' }}
               />
             </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
