@@ -333,7 +333,7 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
       )}
 
       <section id="find-me" aria-labelledby="find-me-heading">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', marginBottom: isMobile ? '60px' : 0 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', marginBottom: isMobile ? '140px' : '80px' }}>
           <h2
             id="find-me-heading"
             style={{
