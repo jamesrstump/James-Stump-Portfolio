@@ -14,4 +14,5 @@ export const PROJECT_CODE_TO_NAME: Record<string, string> = {
   P004: 'chromebookGaming',
   P005: 'selectedWork',
   P006: 'bowersWilkins', // hidden from work feed for launch
+  P007: 'geminiRetail',
 };

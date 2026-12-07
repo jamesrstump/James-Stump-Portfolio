@@ -38,6 +38,12 @@ import p001HeroMobilePoster from '../assets/videos/P0/P001/jpeg/P001-01M.jpg';
 import p001LeftPoster from '../assets/videos/P0/P001/jpeg/P001-02.jpg';
 import p001RightPoster from '../assets/videos/P0/P001/jpeg/P001-03.jpg';
 
+// P007 (Gemini Retail) – static hero, left, and right
+import p007HeroImage from '../assets/videos/P0/P007/jpeg/P007-01.png';
+import p007HeroImageMobile from '../assets/videos/P0/P007/jpeg/P007-01M.png';
+import p007LeftImage from '../assets/videos/P0/P007/jpeg/P007-02.png';
+import p007RightImage from '../assets/videos/P0/P007/jpeg/P007-03.png';
+
 // P002 (Hargreaves Lansdown) – static hero/left + motion right (MP4 only for launch)
 import p002HeroImage from '../assets/videos/P0/P002/jpeg/P002-01.png';
 import p002HeroImageMobile from '../assets/videos/P0/P002/jpeg/P002-01M.png';
@@ -158,6 +164,18 @@ export const PROJECT_ASSETS = {
       video: p001RightVideo,
       webm: p001RightVideoWebm,
       poster: p001RightPoster,
+    },
+  },
+  geminiRetail: {
+    hero: {
+      desktop: p007HeroImage,
+      mobile: p007HeroImageMobile,
+    },
+    left: {
+      image: p007LeftImage,
+    },
+    right: {
+      image: p007RightImage,
     },
   },
   hargreavesLansdown: {
