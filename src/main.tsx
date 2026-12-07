@@ -1,33 +1,13 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import AgencyHomepage from './AgencyHomepage'
-
-// Duplicates cursor:none from index.html so this injected style wins cascade order (avoids native cursor reappearing over videos / lower on page).
-function injectCursorHideStyle() {
-  const existing = document.getElementById('tp-hide-native-cursor')
-  if (existing) existing.remove()
-  const style = document.createElement('style')
-  style.id = 'tp-hide-native-cursor'
-  style.textContent = `
-    html, body, html *, body *, html *::before, html *::after, body *::before, body *::after,
-    video, canvas { cursor: none !important; }
-  `
-  document.body?.appendChild(style)
-}
-if (document.body) {
-  injectCursorHideStyle()
-} else {
-  document.addEventListener('DOMContentLoaded', injectCursorHideStyle)
-}
-// Re-append after React mount so this style stays last in cascade
-setTimeout(injectCursorHideStyle, 0)
+import Homepage from './Homepage'
 
 const rootElement = document.getElementById('root');
 
 if (rootElement) {
   ReactDOM.createRoot(rootElement).render(
     <React.StrictMode>
-      <AgencyHomepage />
+      <Homepage />
     </React.StrictMode>,
   )
 } else {

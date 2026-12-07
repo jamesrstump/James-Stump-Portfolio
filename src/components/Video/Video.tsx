@@ -79,6 +79,34 @@ export const Video: React.FC<VideoProps> = ({
     };
   }, [loadImmediately]);
 
+  // Pause playback when off-screen to reduce decode/GPU load (especially with looped feed copies)
+  useEffect(() => {
+    if (!shouldLoad || !containerRef.current) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const video = videoRef.current;
+        if (!video) return;
+
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      {
+        threshold: 0,
+        rootMargin: '800px 0px',
+      }
+    );
+
+    observer.observe(containerRef.current);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [shouldLoad]);
+
   // Update video source when src prop changes (for responsive switching)
   useEffect(() => {
     if (videoRef.current && src && shouldLoad) {

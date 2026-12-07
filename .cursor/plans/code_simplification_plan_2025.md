@@ -2,13 +2,13 @@
 
 **Scope:** Simplify and tighten the codebase without changing functionality.  
 **Date:** January 2025  
-**Primary file:** `AgencyHomepage.tsx` (~1893 lines)
+**Primary file:** `Homepage.tsx` (~1893 lines)
 
 ---
 
 ## Executive Summary
 
-The codebase has good foundations: theme constants, animation utilities, and some extracted components. There are many opportunities to reduce duplication, standardize patterns, remove leftover instrumentation, and split the monolithic `AgencyHomepage.tsx` into clearer modules.
+The codebase has good foundations: theme constants, animation utilities, and some extracted components. There are many opportunities to reduce duplication, standardize patterns, remove leftover instrumentation, and split the monolithic `Homepage.tsx` into clearer modules.
 
 ---
 
@@ -24,7 +24,7 @@ There are several `#region agent log` blocks with fetch calls to a debug ingest 
 ### 1.2 Consolidate hardcoded theme values in navigation
 **Status:** Ready  
 **Impact:** Consistency, single source of truth  
-**Files:** `src/AgencyHomepage.tsx`
+**Files:** `src/Homepage.tsx`
 
 The About and Contact nav tabs (desktop and mobile) use hardcoded values instead of theme constants:
 - `'rgba(204, 202, 198, 0.4)'` → `COLORS.background.navHover`
@@ -39,18 +39,18 @@ The About and Contact nav tabs (desktop and mobile) use hardcoded values instead
 - `'15px'` → Add to SPACING if needed
 - `'12px 10px'` → `LAYOUT.mobileNav.padding`
 
-~58 instances of hardcoded values in AgencyHomepage.
+~58 instances of hardcoded values in Homepage.
 
 ### 1.3 Consolidate animation utilities: deprecate getFadeInWithDelay
 **Status:** Ready  
 **Impact:** Less code, one API  
-**Files:** `src/utils/animations.ts`, `src/AgencyHomepage.tsx`
+**Files:** `src/utils/animations.ts`, `src/Homepage.tsx`
 
 `getFadeInWithDelay(isVisible, delay)` is equivalent to `getFadeInStyles(isVisible, delay)`. The latter already supports an optional delay. Replace all `getFadeInWithDelay(x, ANIMATION_DELAYS.short)` with `getFadeInStyles(x, ANIMATION_DELAYS.short)` and remove `getFadeInWithDelay`.
 
 ### 1.4 Add missing constants for magic numbers
 **Status:** Ready  
-**Files:** `src/constants/theme.ts`, `src/AgencyHomepage.tsx`
+**Files:** `src/constants/theme.ts`, `src/Homepage.tsx`
 
 Several magic numbers appear in scroll/layout logic:
 - `logoHeight = 200`, `maxMovement = 140`, `20`, `160` (mobile nav scroll)
@@ -75,28 +75,28 @@ Move these into `LAYOUT` or a dedicated section in `theme.ts`.
 ### 2.1 Extract NavTab / NavButton component
 **Status:** Decision needed (see #1)  
 **Impact:** ~150 lines reduction, reusable nav item  
-**Files:** New `src/components/Navigation/NavTab.tsx`, `AgencyHomepage.tsx`
+**Files:** New `src/components/Navigation/NavTab.tsx`, `Homepage.tsx`
 
 Desktop and mobile nav both render Work, About, Contact tabs with very similar styles. Extract a `NavTab` component that accepts `label`, `isActive`, `onClick`, `children` (for Contact’s inline expansion), and shared style props. Reduces duplication between desktop (3 tabs) and mobile (3 tabs).
 
 ### 2.2 Extract WorkContent into its own file
 **Status:** Decision needed (see #2)  
 **Impact:** ~800+ lines moved, clearer structure  
-**Files:** New `src/components/WorkContent/WorkContent.tsx`, `AgencyHomepage.tsx`
+**Files:** New `src/components/WorkContent/WorkContent.tsx`, `Homepage.tsx`
 
-`WorkContent` is a large inline component. Extract to `src/components/WorkContent/WorkContent.tsx` with props: `isMobile`, `projectsRef`, `activeTab`, `setActiveProjectName`, `isNavCompact`, `navRef`, `onProjectMediaClick`. Keeps `AgencyHomepage.tsx` focused on layout, routing, and shared state.
+`WorkContent` is a large inline component. Extract to `src/components/WorkContent/WorkContent.tsx` with props: `isMobile`, `projectsRef`, `activeTab`, `setActiveProjectName`, `isNavCompact`, `navRef`, `onProjectMediaClick`. Keeps `Homepage.tsx` focused on layout, routing, and shared state.
 
 ### 2.3 Extract AboutContent into its own file
 **Status:** Decision needed (see #3)  
 **Impact:** ~250+ lines moved  
-**Files:** New `src/components/AboutContent/AboutContent.tsx`, `AgencyHomepage.tsx`
+**Files:** New `src/components/AboutContent/AboutContent.tsx`, `Homepage.tsx`
 
 Similar to WorkContent. Props: `isMobile`, `activeTab`. Contains hero, services, partners, team sections.
 
 ### 2.4 Extract Footer into its own file
 **Status:** Decision needed (see #4)  
 **Impact:** ~60 lines moved  
-**Files:** New `src/components/Footer/Footer.tsx`, `AgencyHomepage.tsx`
+**Files:** New `src/components/Footer/Footer.tsx`, `Homepage.tsx`
 
 Footer is self-contained. Low risk extraction.
 
@@ -113,7 +113,7 @@ Each project (Gemini, Chromebook, Polk) follows the same structure: hero Video, 
 
 ### 3.1 Unify projects config (single source of truth)
 **Status:** Decision needed (see #6)  
-**Files:** `AgencyHomepage.tsx`, possibly `constants/projects.ts`
+**Files:** `Homepage.tsx`, possibly `constants/projects.ts`
 
 `PROJECT_SECTION_NAMES` and the `projects` array in WorkContent (desktop + mobile scroll effects) are defined separately. A single `PROJECTS` config could drive:
 - Section names for nav/overlay
@@ -122,7 +122,7 @@ Each project (Gemini, Chromebook, Polk) follows the same structure: hero Video, 
 
 ### 3.2 Consider consolidating scroll effects
 **Status:** Decision needed (see #7)  
-**Files:** `AgencyHomepage.tsx`, `src/hooks/`
+**Files:** `Homepage.tsx`, `src/hooks/`
 
 Multiple scroll listeners exist:
 - Nav compact (desktop Work)
@@ -135,7 +135,7 @@ Some could be unified (e.g. one scroll handler that dispatches to different logi
 
 ### 3.3 Asset loading: lazy load below-fold project videos
 **Status:** Decision needed (see #8)  
-**Files:** `Video.tsx`, `useProjectPreload`, `AgencyHomepage.tsx`
+**Files:** `Video.tsx`, `useProjectPreload`, `Homepage.tsx`
 
 `loadImmediately` is used for the top 2 projects. Remaining projects lazy-load via IntersectionObserver. This is already a good pattern. Optional improvement: ensure poster images are always loaded (they are), and consider `preload="metadata"` for videos that aren’t yet visible to reduce initial bandwidth. Likely already optimal.
 
@@ -145,7 +145,7 @@ Some could be unified (e.g. one scroll handler that dispatches to different logi
 
 ### 4.1 Add TypeScript types for component props
 **Status:** Ready  
-**Files:** `AgencyHomepage.tsx` (WorkContent, AboutContent, Footer)
+**Files:** `Homepage.tsx` (WorkContent, AboutContent, Footer)
 
 `WorkContent`, `AboutContent`, and `Footer` use untyped props. Add explicit interfaces for better maintainability.
 
@@ -162,7 +162,7 @@ This effect does nothing. Remove it unless there’s a specific reason to keep i
 
 ### 4.3 Review PROJECT_SECTION_NAMES vs. projects array
 **Status:** Ready  
-**Files:** `AgencyHomepage.tsx`
+**Files:** `Homepage.tsx`
 
 Ensure `PROJECT_SECTION_NAMES` keys match `sectionId` used in `handleProjectMediaClick` and `getProjectClickableContainerProps`. Currently: `gemini`, `chromebook`, `polk` – verify consistency.
 
@@ -199,7 +199,7 @@ These require your input before implementation. I’ll ask each one separately w
 | File | Phase 1 | Phase 2 | Phase 3 | Phase 4 |
 |------|---------|---------|---------|---------|
 | Video.tsx | Remove logs | – | – | – |
-| AgencyHomepage.tsx | Hardcodes, anims | Extract components | Projects config? | Types |
+| Homepage.tsx | Hardcodes, anims | Extract components | Projects config? | Types |
 | theme.ts | Add constants | – | – | – |
 | animations.ts | Consolidate | – | – | – |
 | useScrollAnimation.ts | Fix observe | – | – | – |

@@ -1,6 +1,7 @@
 import React from 'react';
-import { BORDER_RADIUS, COLORS, LAYOUT, SPACING, TYPOGRAPHY } from '../../constants/theme';
+import { COLORS, LAYOUT, SPACING, TYPOGRAPHY } from '../../constants/theme';
 import { TRANSITIONS } from '../../constants/animations';
+import { getNavSectionBorderRadius, type NavSectionPosition } from './navSectionStyles';
 
 export interface NavTabProps {
   label: React.ReactNode;
@@ -18,8 +19,8 @@ export interface NavTabProps {
   justifyContent?: 'flex-start' | 'center';
   /** When true, label always uses secondary color (e.g. Contact tab) */
   labelAlwaysSecondary?: boolean;
-  /** When true, label uses primary color (e.g. "What we did" when overlay open) */
-  labelUsePrimary?: boolean;
+  /** Which tab in the row — controls outer corner rounding */
+  position?: NavSectionPosition;
 }
 
 export const NavTab: React.FC<NavTabProps> = ({
@@ -37,15 +38,19 @@ export const NavTab: React.FC<NavTabProps> = ({
   minHeight,
   justifyContent = 'center',
   labelAlwaysSecondary = false,
-  labelUsePrimary = false,
+  position = 'middle',
 }) => {
   const baseStyle: React.CSSProperties = {
     font: 'inherit',
     boxSizing: 'border-box',
-    backgroundColor: isHovered ? COLORS.background.navHover : COLORS.background.nav,
+    marginLeft: 0,
+    marginRight: 0,
+    backgroundColor: COLORS.background.nav,
+    boxShadow: `inset 0 0 0 999px ${isHovered ? COLORS.background.hoverOverlay : 'rgba(255, 255, 255, 0)'}`,
     backdropFilter: 'blur(20px)',
+    WebkitBackdropFilter: 'blur(20px)',
     border: 'none',
-    borderRadius: BORDER_RADIUS.sm,
+    ...getNavSectionBorderRadius(position),
     padding: variant === 'desktop' ? `${SPACING.sm} ${SPACING.md}` : LAYOUT.mobileNav.padding,
     cursor: 'pointer',
     transition: TRANSITIONS.fast,
@@ -56,17 +61,20 @@ export const NavTab: React.FC<NavTabProps> = ({
     justifyContent: variant === 'desktop' && !children ? 'flex-start' : (children ? justifyContent : 'center'),
     ...(width && { width }),
     ...(flex !== undefined && { flex }),
-    ...(variant === 'desktop' && !children && { height: LAYOUT.nav.height }),
+    ...(variant === 'desktop' && !children && {
+      height: LAYOUT.nav.height,
+      overflow: 'hidden' as const,
+      minWidth: 0,
+    }),
     ...(variant === 'desktop' && children && { minHeight: minHeight ?? LAYOUT.nav.height }),
+    ...(variant === 'mobile' && { height: LAYOUT.nav.height }),
     ...(minHeight && { minHeight }),
     ...(children && { overflow: 'hidden' as const }),
   };
 
-  const labelColor = labelUsePrimary
-    ? COLORS.text.primary
-    : labelAlwaysSecondary
-      ? COLORS.text.secondary
-      : (isActive ? COLORS.text.primary : COLORS.text.secondary);
+  const labelColor = labelAlwaysSecondary
+    ? COLORS.text.secondary
+    : (isActive ? COLORS.text.primary : COLORS.text.secondary);
   const labelStyle: React.CSSProperties = {
     fontSize: TYPOGRAPHY.fontSize.base,
     fontWeight: TYPOGRAPHY.fontWeight.normal,
@@ -74,6 +82,12 @@ export const NavTab: React.FC<NavTabProps> = ({
     letterSpacing: TYPOGRAPHY.letterSpacing.base,
     ...(variant === 'mobile' && { lineHeight: 1 }),
     ...(variant === 'desktop' && !children && { lineHeight: 1 }),
+    ...(variant === 'desktop' && {
+      marginLeft: LAYOUT.nav.labelInsetLeft,
+      flex: 1,
+      minWidth: 0,
+      overflow: 'hidden',
+    }),
   };
 
   return (

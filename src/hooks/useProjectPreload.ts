@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 
 /** Number of projects to show (and load) on initial Work page load: top project + 1 */
 const INITIAL_PRELOAD_COUNT = 2;
@@ -9,62 +9,78 @@ function getInitialVisibleStates(length: number): boolean[] {
     .map((_, i) => i < INITIAL_PRELOAD_COUNT);
 }
 
+export interface UseProjectPreloadOptions {
+  /** When true, nothing is preloaded until intersection observers fire */
+  deferInitialPreload?: boolean;
+  /** When true, every project section loads immediately (loop copy runway) */
+  preloadAll?: boolean;
+}
+
 /**
  * Hook for preloading projects in sequence
  * - On load: top project + 1 are visible and loading so the feed feels instant.
  * - When a project scrolls into view, the next project is already visible/loading (infinite feel).
- *
- * @param projectRefs - Array of refs for each project in order
- * @param resetTrigger - e.g. activeTab; when 'work' we reset to top+1 visible, otherwise all hidden
- * @returns Array of visibility states for each project (used for display + loadImmediately)
  */
 export function useProjectPreload(
   projectRefs: React.RefObject<HTMLElement>[],
-  resetTrigger: unknown = null
+  resetTrigger: unknown = null,
+  options: UseProjectPreloadOptions = {}
 ): boolean[] {
-  const [visibleStates, setVisibleStates] = useState<boolean[]>(() =>
-    getInitialVisibleStates(projectRefs.length)
-  );
+  const { deferInitialPreload = false, preloadAll = false } = options;
 
-  // On tab change: when Work is active, show top project + 1; otherwise hide all
+  const [visibleStates, setVisibleStates] = useState<boolean[]>(() => {
+    if (preloadAll) {
+      return new Array(projectRefs.length).fill(true);
+    }
+    return deferInitialPreload
+      ? new Array(projectRefs.length).fill(false)
+      : getInitialVisibleStates(projectRefs.length);
+  });
+
   useEffect(() => {
-    setVisibleStates(prev => {
+    setVisibleStates(() => {
       const length = projectRefs.length;
+      if (preloadAll) {
+        return new Array(length).fill(true);
+      }
       if (resetTrigger === 'work') {
-        return getInitialVisibleStates(length);
+        return deferInitialPreload
+          ? new Array(length).fill(false)
+          : getInitialVisibleStates(length);
       }
       return new Array(length).fill(false);
     });
-  }, [resetTrigger, projectRefs.length]);
+  }, [resetTrigger, projectRefs.length, deferInitialPreload, preloadAll]);
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
     const timeouts: ReturnType<typeof setTimeout>[] = [];
 
-    // Set up observers for each project ref
     projectRefs.forEach((ref, index) => {
       const setupObserver = () => {
         if (!ref.current) return null;
 
         const observer = new IntersectionObserver(
           ([entry]) => {
-            if (entry.isIntersecting) {
-              // When this project becomes visible, make it and the next project visible
-              setVisibleStates(prev => {
-                const newStates = [...prev];
-                // Make current project visible
-                newStates[index] = true;
-                // Preload next project (if exists) - make it visible immediately
-                if (index + 1 < projectRefs.length) {
-                  newStates[index + 1] = true;
-                }
-                return newStates;
-              });
-            }
+            if (!entry.isIntersecting) return;
+
+            setVisibleStates((prev) => {
+              const nextVisible = prev[index] ?? false;
+              const nextPreload =
+                index + 1 < projectRefs.length ? (prev[index + 1] ?? false) : true;
+              if (nextVisible && nextPreload) return prev;
+
+              const newStates = [...prev];
+              newStates[index] = true;
+              if (index + 1 < projectRefs.length) {
+                newStates[index + 1] = true;
+              }
+              return newStates;
+            });
           },
           {
             threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
+            rootMargin: '0px 0px -100px 0px',
           }
         );
 
@@ -72,12 +88,10 @@ export function useProjectPreload(
         return observer;
       };
 
-      // Try to set up observer immediately
       const observer = setupObserver();
       if (observer) {
         observers.push(observer);
       } else {
-        // If ref not ready, try again after a short delay
         const timeoutId = setTimeout(() => {
           const delayedObserver = setupObserver();
           if (delayedObserver) {
@@ -89,8 +103,8 @@ export function useProjectPreload(
     });
 
     return () => {
-      observers.forEach(observer => observer.disconnect());
-      timeouts.forEach(timeout => clearTimeout(timeout));
+      observers.forEach((observer) => observer.disconnect());
+      timeouts.forEach((timeout) => clearTimeout(timeout));
     };
   }, [resetTrigger, projectRefs]);
 

@@ -21,18 +21,10 @@ export const ANIMATION_DELAYS = {
   long: '0.4s',
 } as const;
 
-/** Tab switch: fade-out duration, delay before fade-in, contact dropdown close delay */
+/** Tab switch: fade-out duration and delay before fade-in */
 export const TAB_TRANSITION_MS = {
   fadeOut: 300,
   between: 50,
-  contactCloseDelay: 300,
-} as const;
-
-/** About services section: coordinated fade and height timings (in ms) */
-export const SERVICES_ANIMATION_MS = {
-  fade: 300,
-  height: 300,
-  fadeInDelay: 200,
 } as const;
 
 // Transform values

@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>This Place</title>
+    <title>James Stump · Design Director</title>
+    <meta name="description" content="Designer and director with 11 years’ experience across product, brand, service and retail design." />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
@@ -23,6 +24,8 @@
         margin: 0;
         padding: 0;
         overflow-x: hidden;
+        background-color: #000000;
+        color: #ffffff;
       }
       
       /* Ensure consistent font rendering across browsers */
@@ -31,7 +34,8 @@
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
         text-rendering: optimizeLegibility;
-        font-feature-settings: 'kern' 1;
+        font-variant-ligatures: none;
+        font-feature-settings: 'kern' 1, 'liga' 0, 'clig' 0, 'dlig' 0, 'hlig' 0;
         font-kerning: normal;
       }
       
@@ -46,17 +50,6 @@
       /* Mobile project overlay: hide scrollbar so text appears to flow off and get cut off */
       .project-info-overlay-mobile-scroll::-webkit-scrollbar {
         display: none;
-      }
-
-      /* Hide default cursor at all times; custom cursor is shown via JS when applicable.
-         Repeated and injected at runtime in main.tsx so it wins cascade order (cursor stays hidden
-         when moving down the page over videos, dynamic content, etc.). */
-      html, body,
-      html *, body *,
-      html *::before, html *::after,
-      body *::before, body *::after,
-      video, canvas {
-        cursor: none !important;
       }
     </style>
   </head>

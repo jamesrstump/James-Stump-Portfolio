@@ -1,5 +1,5 @@
 /**
- * Theme constants for the This Place website
+ * Theme constants — dark mode palette aligned with portorocha.com
  * Centralized values for colors, typography, spacing, and breakpoints
  */
 
@@ -8,27 +8,28 @@ export const BREAKPOINTS = {
   mobile: 768, // Mobile breakpoint in pixels
 } as const;
 
-// Colors
+// Colors (Porto Rocha: #000 page, #1a1a1a surfaces, #fff / #999 text)
 export const COLORS = {
   // Text colors
   text: {
-    primary: '#000000',
-    secondary: 'rgba(0, 0, 0, 0.6)',
-    muted: '#777',
+    primary: '#ffffff',
+    secondary: 'rgba(255, 255, 255, 0.6)',
+    muted: '#999999',
+    body: 'rgba(255, 255, 255, 0.85)',
+    emphasis: '#808080',
   },
   // Background colors
   background: {
-    default: '#ffffff',
-    nav: 'rgba(239, 237, 233, 0.6)',
-    navHover: 'rgba(204, 202, 198, 0.4)',
+    default: '#000000',
+    elevated: '#1a1a1a',
+    nav: '#1a1a1a',
+    /** White at 3% opacity, layered on the existing nav or client-tile surface */
+    hoverOverlay: 'rgba(255, 255, 255, 0.03)',
+    /** Light surface for partner logos that need brand-accurate rendering */
+    logo: '#ffffff',
   },
   // Logo opacity
   logoOpacity: 0.1,
-  /** Adaptive cursor: light (nav-style) over dark content, dark over light content */
-  cursor: {
-    light: { bg: 'rgba(239, 237, 233, 0.6)', text: '#000000' },
-    dark: { bg: 'rgba(43, 37, 37, 0.4)', text: '#ffffff' },
-  },
 } as const;
 
 // Typography
@@ -61,9 +62,9 @@ export const SPACING = {
   hero: '100px',
   footer: '200px',
   /** Gap between page sections (e.g. About page) */
-  sectionGap: '80px',
-  /** Mobile contact dropdown panel padding */
-  contactDropdown: '15px',
+  sectionGap: '60px',
+  /** Desktop About page: space between nav tab bottom and content start */
+  aboutContentBelowNavPx: 80,
 } as const;
 
 // Border radius
@@ -74,36 +75,32 @@ export const BORDER_RADIUS = {
 // Layout
 export const LAYOUT = {
   nav: {
-    height: '30px',
-    padding: '10px',
-    paddingPx: 10,
-    paddingCompact: '10px 20px',
-    gap: '5px',
+    height: '40px',
+    /** Half of nav height — fully rounds outer end caps of first/last tabs */
+    outerRadius: '20px',
+    /** Desktop nav: 10px vertical, 20px horizontal on Home and About */
+    padding: '10px 20px',
+    /** Desktop nav horizontal inset from the viewport edges (px) */
+    paddingPx: 20,
+    gap: '10px',
     zIndex: 100,
+    /** Extra inset for tab labels (Work, About) from the left edge */
+    labelInsetLeft: '12px',
   },
   mobileNav: {
+    /** Fixed offset from the viewport bottom. Same inset as the about page sides. */
     bottom: '20px',
-    bottomMax: '160px',
-    bottomMinPx: 20,
-    /** Pixels from bottom at which nav movement starts (footer logo zone height) */
-    logoHeightPx: 200,
-    /** Nav position range: bottomMinPx to bottomMinPx + maxMovementPx */
-    maxMovementPx: 140,
-    padding: '12px 10px',
-    /** Height of the nav bar in px for overlay positioning (must match actual rendered height: padding 12+12 + content ~14) */
-    heightPx: 38,
+    /** Extra inset past the content edges so the bar is not flush with the media. */
+    sideInsetExtraPx: 10,
+    padding: '0 10px',
+    /** Height of the nav bar in px for overlay positioning (must match LAYOUT.nav.height) */
+    heightPx: 40,
     /** Gap between nav tabs and between overlays and nav bar (same value for visual consistency) */
-    gapPx: 5,
+    gapPx: 10,
     zIndex: 1000,
-    contactDropdownZIndex: 999,
   },
   /** Desktop: cap scroll this many px before bottom (logo sits in overscroll-reveal zone) */
   scrollClampOffsetPx: 80,
-  /** Team member rectangular frame (About page leadership) */
-  teamPhotoRect: {
-    widthPx: 80,
-    heightPx: 100,
-  },
   /** Project overlay: side padding (mobile), insets (desktop), aspect ratio */
   projectOverlay: {
     sidePaddingPx: 20,
@@ -118,10 +115,10 @@ export const LAYOUT = {
     scrollFadePx: 10,
     aspectRatio: 625 / 710,
   },
-  /** Desktop Contact dropdown max height when expanded */
-  contactDropdownMaxHeightPx: 60,
   content: {
-    padding: '50px 10px 0 10px',
+    padding: '10px 10px 0 10px',
+    /** Desktop page inset. The nav stays 20px so it sits inside the media. */
+    sideInsetPx: 10,
     paddingMobile: '0 10px 0 10px',
     paddingBottomMobile: '80px',
   },
