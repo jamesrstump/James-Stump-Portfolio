@@ -41,7 +41,9 @@ function getPathForTab(tab: TabId): string {
 
 export default function Homepage() {
   const [activeTab, setActiveTab] = useState<TabId>(getTabFromPath);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth <= BREAKPOINTS.mobile
+  );
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [hoveredNavTab, setHoveredNavTab] = useState<TabId | null>(null);
   const aboutButtonRef = useRef<HTMLButtonElement | null>(null);
