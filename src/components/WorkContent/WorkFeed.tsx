@@ -9,6 +9,7 @@ import { ProjectImage } from '../ProjectImage/ProjectImage';
 
 export type WorkProjectSectionId =
   | 'gemini'
+  | 'googlebook'
   | 'geminiRetail'
   | 'hargreavesLansdown'
   | 'chromebook'
@@ -35,6 +36,7 @@ export function WorkFeed({
   const [firstHeroImageVisible, setFirstHeroImageVisible] = useState(!isFirstCopy);
 
   const googleProjectRef = useRef<HTMLElement | null>(null);
+  const googlebookProjectRef = useRef<HTMLElement | null>(null);
   const geminiRetailProjectRef = useRef<HTMLElement | null>(null);
   const hargreavesLansdownProjectRef = useRef<HTMLElement | null>(null);
   const chromebookProjectRef = useRef<HTMLElement | null>(null);
@@ -47,6 +49,7 @@ export function WorkFeed({
       ref: typeof googleProjectRef;
     }> = [{ id: 'gemini', ref: googleProjectRef }];
     entries.push(
+      { id: 'googlebook', ref: googlebookProjectRef },
       { id: 'geminiRetail', ref: geminiRetailProjectRef },
       { id: 'hargreavesLansdown', ref: hargreavesLansdownProjectRef },
       { id: 'chromebook', ref: chromebookProjectRef },
@@ -75,6 +78,7 @@ export function WorkFeed({
   );
 
   const googleVisible = projectVisibilityMap.gemini ?? false;
+  const googlebookVisible = projectVisibilityMap.googlebook ?? false;
   const geminiRetailVisible = projectVisibilityMap.geminiRetail ?? false;
   const hargreavesLansdownVisible = projectVisibilityMap.hargreavesLansdown ?? false;
   const chromebookVisible = projectVisibilityMap.chromebook ?? false;
@@ -148,6 +152,72 @@ export function WorkFeed({
           aspectRatio="625 / 710"
           style={{
             ...getFadeInStyles(googleVisible, ANIMATION_DELAYS.short),
+          }}
+        />
+      </section>
+
+      <section
+        ref={(el: HTMLElement | null) => {
+          googlebookProjectRef.current = el;
+        }}
+        data-project-section="googlebook"
+        data-project-name="Googlebook"
+        style={{
+          display: 'grid',
+          gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)',
+          gap: LAYOUT.grid.gap,
+          marginTop: LAYOUT.grid.gap,
+        }}
+      >
+        <Video
+          key={`${keyPrefix}${isMobile ? 'gb-hero-mobile' : 'gb-hero-desktop'}`}
+          loadImmediately={googlebookVisible}
+          src={
+            isMobile
+              ? PROJECT_ASSETS.googlebook.hero.mobile
+              : PROJECT_ASSETS.googlebook.hero.desktop
+          }
+          aspectRatio={isMobile ? '625 / 710' : '1260 / 710'}
+          style={{
+            gridColumn: isMobile ? '1' : '1 / -1',
+            width: '100%',
+            ...preloadedVideoStyle(googlebookVisible),
+          }}
+        />
+        <ProjectImage
+          key={`${keyPrefix}gb-left`}
+          loadImmediately={googlebookVisible}
+          src={PROJECT_ASSETS.googlebook.left.image}
+          aspectRatio="625 / 710"
+          style={{
+            ...preloadedVideoStyle(googlebookVisible),
+          }}
+        />
+        <ProjectImage
+          key={`${keyPrefix}gb-right`}
+          loadImmediately={googlebookVisible}
+          src={PROJECT_ASSETS.googlebook.right.image}
+          aspectRatio="625 / 710"
+          style={{
+            ...preloadedVideoStyle(googlebookVisible),
+          }}
+        />
+        <ProjectImage
+          key={`${keyPrefix}gb-row3-left`}
+          loadImmediately={googlebookVisible}
+          src={PROJECT_ASSETS.googlebook.row3Left.image}
+          aspectRatio="625 / 710"
+          style={{
+            ...preloadedVideoStyle(googlebookVisible),
+          }}
+        />
+        <Video
+          key={`${keyPrefix}gb-row3-right`}
+          loadImmediately={googlebookVisible}
+          src={PROJECT_ASSETS.googlebook.row3Right.video}
+          aspectRatio="625 / 710"
+          style={{
+            ...preloadedVideoStyle(googlebookVisible),
           }}
         />
       </section>

@@ -44,6 +44,14 @@ import p007HeroImageMobile from '../assets/videos/P0/P007/jpeg/P007-01M.png';
 import p007LeftImage from '../assets/videos/P0/P007/jpeg/P007-02.png';
 import p007RightImage from '../assets/videos/P0/P007/jpeg/P007-03.png';
 
+// P008 (Googlebook) – motion hero + static row 2 + static left / motion right on row 3 (MP4 only)
+import p008HeroVideo from '../assets/videos/P0/P008/mp4/P008-01.mp4?url';
+import p008HeroVideoMobile from '../assets/videos/P0/P008/mp4/P008-01M.mp4?url';
+import p008LeftImage from '../assets/videos/P0/P008/jpeg/P008-02.png';
+import p008RightImage from '../assets/videos/P0/P008/jpeg/P008-03.png';
+import p008Row3LeftImage from '../assets/videos/P0/P008/jpeg/P008-04.png';
+import p008Row3RightVideo from '../assets/videos/P0/P008/mp4/P008-05.mp4?url';
+
 // P002 (Hargreaves Lansdown) – static hero/left + motion right (MP4 only for launch)
 import p002HeroImage from '../assets/videos/P0/P002/jpeg/P002-01.png';
 import p002HeroImageMobile from '../assets/videos/P0/P002/jpeg/P002-01M.png';
@@ -164,6 +172,24 @@ export const PROJECT_ASSETS = {
       video: p001RightVideo,
       webm: p001RightVideoWebm,
       poster: p001RightPoster,
+    },
+  },
+  googlebook: {
+    hero: {
+      desktop: p008HeroVideo,
+      mobile: p008HeroVideoMobile,
+    },
+    left: {
+      image: p008LeftImage,
+    },
+    right: {
+      image: p008RightImage,
+    },
+    row3Left: {
+      image: p008Row3LeftImage,
+    },
+    row3Right: {
+      video: p008Row3RightVideo,
     },
   },
   geminiRetail: {
