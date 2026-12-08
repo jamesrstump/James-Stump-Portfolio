@@ -15,7 +15,6 @@ export type WorkProjectSectionId =
   | 'chromebook'
   | 'chromebookGaming'
   | 'selectedWork';
-  // | 'bowersWilkins' // hidden for launch
 
 export interface WorkFeedProps {
   copyId: string;
@@ -59,8 +58,13 @@ export function WorkFeed({
     return entries;
   }, []);
 
+  const projectRefs = useMemo(
+    () => projectEntries.map((entry) => entry.ref),
+    [projectEntries],
+  );
+
   const projectVisibleStates = useProjectPreload(
-    projectEntries.map((entry) => entry.ref),
+    projectRefs,
     activeTab,
     {
       deferInitialPreload: !isFirstCopy && !isLoopCopy,
@@ -114,6 +118,7 @@ export function WorkFeed({
         }}
         data-project-section="gemini"
         data-project-name="Google Gemini"
+        aria-label="Google Gemini"
         style={{
           display: 'grid',
           gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)',
@@ -162,6 +167,7 @@ export function WorkFeed({
         }}
         data-project-section="googlebook"
         data-project-name="Googlebook"
+        aria-label="Googlebook"
         style={{
           display: 'grid',
           gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)',
@@ -228,6 +234,7 @@ export function WorkFeed({
         }}
         data-project-section="geminiRetail"
         data-project-name="Gemini Retail"
+        aria-label="Gemini Retail"
         style={{
           display: 'grid',
           gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)',
@@ -276,6 +283,7 @@ export function WorkFeed({
         }}
         data-project-section="hargreavesLansdown"
         data-project-name="Hargreaves Lansdown"
+        aria-label="Hargreaves Lansdown"
         style={{
           display: 'grid',
           gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)',
@@ -324,6 +332,7 @@ export function WorkFeed({
         }}
         data-project-section="chromebook"
         data-project-name="Chromebook"
+        aria-label="Chromebook"
         style={{
           display: 'grid',
           gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)',
@@ -367,6 +376,7 @@ export function WorkFeed({
         }}
         data-project-section="chromebookGaming"
         data-project-name="Chromebook Gaming"
+        aria-label="Chromebook Gaming"
         style={{
           display: 'grid',
           gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)',
@@ -419,6 +429,7 @@ export function WorkFeed({
         }}
         data-project-section="selectedWork"
         data-project-name="Polk Audio"
+        aria-label="Polk Audio"
         style={{
           display: 'flex',
           flexDirection: 'column',

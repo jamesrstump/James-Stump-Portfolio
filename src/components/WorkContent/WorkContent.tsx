@@ -22,14 +22,14 @@ export function WorkContent({ isMobile, activeTab }: WorkContentProps) {
 
   return (
     <div ref={workFeedRootRef}>
-      <div ref={bufferCopyRef}>
+      <div ref={bufferCopyRef} aria-hidden="true">
         <WorkFeed copyId="a" isFirstCopy={false} isMobile={isMobile} activeTab={activeTab} />
       </div>
       <div ref={primaryCopyRef}>
         <WorkFeed copyId="b" isFirstCopy isMobile={isMobile} activeTab={activeTab} />
       </div>
-      <div ref={loopCopyRef}>
-        <WorkFeed copyId="c" isLoopCopy isMobile={isMobile} activeTab={activeTab} />
+      <div ref={loopCopyRef} aria-hidden="true">
+        <WorkFeed copyId="c" isFirstCopy={false} isLoopCopy isMobile={isMobile} activeTab={activeTab} />
       </div>
     </div>
   );

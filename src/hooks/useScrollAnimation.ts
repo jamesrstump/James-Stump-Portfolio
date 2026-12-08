@@ -5,9 +5,11 @@ import { useState, useEffect, useRef } from 'react';
  * @param resetTrigger - Optional trigger to reset visibility (e.g., when tab changes)
  * @returns Tuple of [ref, isVisible]
  */
-export function useScrollAnimation(resetTrigger: unknown = null): [React.RefObject<HTMLElement>, boolean] {
+export function useScrollAnimation<T extends HTMLElement = HTMLElement>(
+  resetTrigger: unknown = null
+): [React.RefObject<T>, boolean] {
   const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<T>(null);
 
   // Reset visibility when resetTrigger changes (e.g., when tab changes)
   useEffect(() => {

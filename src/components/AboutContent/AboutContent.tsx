@@ -1,19 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { COLORS, SPACING } from '../../constants/theme';
 import { TRANSITIONS } from '../../constants/animations';
 import { ABOUT_ASSETS } from '../../constants/assets';
-import {
-  ABOUT_COPY,
-  ABOUT_UNIFIED_FONT_SIZE,
-  ABOUT_UNIFIED_TYPE,
-  CLIENTS,
-  CURRENT_LOCATION,
-  LOCATIONS,
-  PHOTO_STRIP,
-  SHOW_LIVE_TIME,
-  SHOW_PHOTO_STRIP,
-  SOCIAL_LINKS,
-} from '../../constants/about';
+import { ABOUT_COPY, CLIENTS, SOCIAL_LINKS } from '../../constants/about';
 import { getFadeInStyles } from '../../utils/animations';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 
@@ -28,7 +17,7 @@ const ABOUT_COLORS = {
 } as const;
 
 const ABOUT_TYPOGRAPHY = {
-  fontSize: ABOUT_UNIFIED_TYPE ? ABOUT_UNIFIED_FONT_SIZE : '20px',
+  fontSize: '16px',
   nameFontSize: '20px',
   letterSpacing: '-0.15px',
   lineHeight: {
@@ -136,56 +125,10 @@ const ABOUT_CSS = `
   max-width: 77%;
   object-fit: contain;
 }
-.about-photo-strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; }
-.about-photo-strip img { flex: 0 0 auto; scroll-snap-align: start; border-radius: 12px; filter: grayscale(1); object-fit: cover; }
 `;
 
-function useLocalTimes(enabled: boolean) {
-  const format = () =>
-    Object.fromEntries(
-      LOCATIONS.map((loc) => [
-        loc.id,
-        new Intl.DateTimeFormat('en-US', {
-          hour: 'numeric',
-          minute: '2-digit',
-          timeZone: loc.timeZone,
-        }).format(new Date()),
-      ]),
-    ) as Record<string, string>;
-
-  const [times, setTimes] = useState<Record<string, string> | null>(null);
-
-  useEffect(() => {
-    if (!enabled) return;
-    setTimes(format());
-    const id = window.setInterval(() => setTimes(format()), 30_000);
-    return () => window.clearInterval(id);
-  }, [enabled]);
-
-  return times;
-}
-
-/** Current city, with an optional live local time, shown inline after the title */
-function CurrentLocation() {
-  const times = useLocalTimes(SHOW_LIVE_TIME);
-  const current = LOCATIONS.find((l) => l.id === CURRENT_LOCATION);
-  if (!current) return null;
-
-  return (
-    <span aria-label={`Currently in ${current.label}`}>
-      {current.label}
-      {SHOW_LIVE_TIME && (
-        <>
-          {' '}
-          <span style={{ fontVariantNumeric: 'tabular-nums' }}>{times?.[current.id] ?? ''}</span>
-        </>
-      )}
-    </span>
-  );
-}
-
 export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
-  const [contentRef, contentVisible] = useScrollAnimation(isMobile ? activeTab : null);
+  const [contentRef, contentVisible] = useScrollAnimation<HTMLDivElement>(isMobile ? activeTab : null);
   const [hoveredClient, setHoveredClient] = useState<string | null>(null);
   const [hoveredSocial, setHoveredSocial] = useState<string | null>(null);
 
@@ -249,7 +192,7 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
               <span aria-hidden style={{ margin: '0 0.5em' }}>
                 ·
               </span>
-              <CurrentLocation />
+              <span aria-label={`Currently in ${ABOUT_COPY.location}`}>{ABOUT_COPY.location}</span>
             </p>
           </div>
           <p style={{ ...labelStyle, maxWidth: isMobile ? '100%' : INTRO_MAX_WIDTH, textWrap: 'pretty' } as React.CSSProperties}>{ABOUT_COPY.intro}</p>
@@ -316,21 +259,6 @@ export function AboutContent({ isMobile, activeTab }: AboutContentProps) {
           </ul>
         </div>
       </section>
-
-      {SHOW_PHOTO_STRIP && PHOTO_STRIP.length > 0 && (
-        <section id="photos" aria-label="Photos">
-          <div className="about-photo-strip">
-            {PHOTO_STRIP.map((photo) => (
-              <img
-                key={photo.src}
-                src={photo.src}
-                alt={photo.alt}
-                style={{ width: isMobile ? '70%' : '200px', height: isMobile ? 'auto' : '250px' }}
-              />
-            ))}
-          </div>
-        </section>
-      )}
 
       <section id="find-me" aria-labelledby="find-me-heading">
         <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', marginBottom: isMobile ? '140px' : '80px' }}>

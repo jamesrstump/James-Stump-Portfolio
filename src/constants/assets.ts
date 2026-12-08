@@ -18,7 +18,7 @@ import logoL10 from '../assets/images/L0/L10.png';
 // About page profile and social icons
 import aboutProfileImage from '../assets/images/about/profile-james-stump.png';
 import aboutSocialMail from '../assets/images/about/social-mail.svg';
-import aboutSocialLinkedin from '../assets/images/about/social-facebook.svg'; // file name is swapped: this file holds the LinkedIn icon
+import aboutSocialLinkedin from '../assets/images/about/social-linkedin.svg';
 
 // P001 (Gemini) videos - MP4
 import p001HeroVideo from '../assets/videos/P0/P001/mp4/P001-01.mp4?url';
@@ -106,19 +106,6 @@ import p005HeroVideoWebm from '../assets/videos/P0/P005/webm/P005-01.webm?url';
 import p005HeroVideoMobileWebm from '../assets/videos/P0/P005/webm/P005-01M.webm?url';
 import p005LeftVideoWebm from '../assets/videos/P0/P005/webm/P005-02.webm?url';
 import p005RightVideoWebm from '../assets/videos/P0/P005/webm/P005-03.webm?url';
-
-// P006 (Bowers & Wilkins) — assets remain on disk under P0/P006; imports unwired for launch
-// so they are not bundled while the section is hidden from the work feed.
-// import p006HeroVideo from '../assets/videos/P0/P006/mp4/P006-01.mp4?url';
-// import p006HeroVideoMobile from '../assets/videos/P0/P006/mp4/P006-01M.mp4?url';
-// import p006LeftVideo from '../assets/videos/P0/P006/mp4/P006-02.mp4?url';
-// import p006HeroVideoWebm from '../assets/videos/P0/P006/webm/P006-01.webm?url';
-// import p006HeroVideoMobileWebm from '../assets/videos/P0/P006/webm/P006-01M.webm?url';
-// import p006LeftVideoWebm from '../assets/videos/P0/P006/webm/P006-02.webm?url';
-// import p006HeroPoster from '../assets/videos/P0/P006/jpeg/P006-01.jpg';
-// import p006HeroMobilePoster from '../assets/videos/P0/P006/jpeg/P006-01M.jpg';
-// import p006LeftPoster from '../assets/videos/P0/P006/jpeg/P006-02.jpg';
-// import p006RightImage from '../assets/videos/P0/P006/jpeg/P006-03.png';
 
 // P005 (Polk) poster images – currently null (no jpeg fallbacks yet)
 const p005HeroPoster: string | null = null;
@@ -216,7 +203,6 @@ export const PROJECT_ASSETS = {
       video: p002RightVideo,
     },
   },
-  // bowersWilkins: hidden for launch — re-enable imports above + WorkFeed section to restore
   selectedWork: {
     items: [
       {

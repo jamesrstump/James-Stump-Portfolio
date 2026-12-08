@@ -2,7 +2,6 @@ import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { BREAKPOINTS, COLORS, TYPOGRAPHY, SPACING, LAYOUT } from './constants/theme';
 import { getFadeInSmallStyles } from './utils/animations';
 import { TRANSITIONS, TAB_TRANSITION_MS, ANIMATION_TIMINGS, ANIMATION_EASING } from './constants/animations';
-import { Footer } from './components/Footer/Footer';
 import { NavTab } from './components/Navigation/NavTab';
 import { HomeNavLabel } from './components/Navigation/HomeNavLabel';
 import { WorkContent } from './components/WorkContent/WorkContent';
@@ -10,6 +9,11 @@ import { AboutContent } from './components/AboutContent/AboutContent';
 import { useWorkNavProject } from './hooks/useWorkNavProject';
 
 export type TabId = 'work' | 'about';
+
+const PAGE_TITLES: Record<TabId, string> = {
+  work: 'James Stump · Work',
+  about: 'James Stump · About',
+};
 
 const NAV_ACTIVE_WIDTH = '70%';
 const NAV_INACTIVE_WIDTH = '30%';
@@ -46,11 +50,7 @@ export default function Homepage() {
   );
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [hoveredNavTab, setHoveredNavTab] = useState<TabId | null>(null);
-  const aboutButtonRef = useRef<HTMLButtonElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
-  const mainRef = useRef<HTMLElement | null>(null);
-  const mobileNavRef = useRef<HTMLElement | null>(null);
-  const footerRef = useRef<HTMLElement | null>(null);
   const [aboutPaddingWorkRatio, setAboutPaddingWorkRatio] = useState<number | null>(() =>
     getTabFromPath() === 'about' ? NAV_WORK_RATIO.inactive : null
   );
@@ -67,6 +67,10 @@ export default function Homepage() {
   const aboutContentPaddingTop = `calc(${SPACING.md} + ${LAYOUT.nav.height} + ${SPACING.aboutContentBelowNavPx}px)`;
 
   useEffect(() => {
+    document.title = PAGE_TITLES[activeTab];
+  }, [activeTab]);
+
+  useEffect(() => {
     const onPopState = () => {
       setActiveTab(getTabFromPath());
     };
@@ -75,10 +79,6 @@ export default function Homepage() {
   }, []);
 
   useEffect(() => {
-    if (typeof history !== 'undefined' && 'scrollRestoration' in history) {
-      history.scrollRestoration = 'manual';
-    }
-
     // Work feed loop hook positions at Gemini; About still starts at top.
     if (getTabFromPath() !== 'work') {
       window.scrollTo({ top: 0, behavior: 'auto' });
@@ -232,14 +232,12 @@ export default function Homepage() {
             variant="desktop"
             width={activeTab === 'about' ? NAV_ACTIVE_WIDTH : NAV_INACTIVE_WIDTH}
             position="last"
-            buttonRef={aboutButtonRef}
           />
         </nav>
       )}
 
       {isMobile && (
         <nav
-          ref={mobileNavRef}
           style={{
             position: 'fixed',
             bottom: LAYOUT.mobileNav.bottom,
@@ -275,7 +273,6 @@ export default function Homepage() {
       )}
 
       <main
-        ref={mainRef}
         style={{
         paddingTop:
           !isMobile && activeTab === 'about'
@@ -297,8 +294,6 @@ export default function Homepage() {
         )}
         {activeTab === 'about' && <AboutContent isMobile={isMobile} activeTab={activeTab} />}
       </main>
-
-      {activeTab === 'about' && <Footer isMobile={isMobile} footerRef={footerRef} />}
     </div>
   );
 }

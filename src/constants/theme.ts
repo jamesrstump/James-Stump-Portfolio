@@ -10,57 +10,37 @@ export const BREAKPOINTS = {
 
 // Colors (Porto Rocha: #000 page, #1a1a1a surfaces, #fff / #999 text)
 export const COLORS = {
-  // Text colors
   text: {
     primary: '#ffffff',
     secondary: 'rgba(255, 255, 255, 0.6)',
-    muted: '#999999',
-    body: 'rgba(255, 255, 255, 0.85)',
-    emphasis: '#808080',
   },
-  // Background colors
   background: {
     default: '#000000',
-    elevated: '#1a1a1a',
     nav: '#1a1a1a',
     /** White at 3% opacity, layered on the existing nav or client-tile surface */
     hoverOverlay: 'rgba(255, 255, 255, 0.03)',
-    /** Light surface for partner logos that need brand-accurate rendering */
-    logo: '#ffffff',
   },
-  // Logo opacity
-  logoOpacity: 0.1,
 } as const;
 
 // Typography
 export const TYPOGRAPHY = {
+  /** Keep in sync with the font-family on html, body in index.html */
   fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
   fontSize: {
     base: '14px',
   },
   fontWeight: {
     normal: '400',
-    medium: '500',
   },
   letterSpacing: {
     base: '-0.1px',
-  },
-  lineHeight: {
-    base: '1.4',
   },
 } as const;
 
 // Spacing
 export const SPACING = {
-  xs: '4px',
   sm: '5px',
   md: '10px',
-  lg: '16px',
-  xl: '24px',
-  xxl: '40px',
-  xxxl: '80px',
-  hero: '100px',
-  footer: '200px',
   /** Gap between page sections (e.g. About page) */
   sectionGap: '60px',
   /** Desktop About page: space between nav tab bottom and content start */
@@ -93,49 +73,19 @@ export const LAYOUT = {
     /** Extra inset past the content edges so the bar is not flush with the media. */
     sideInsetExtraPx: 10,
     padding: '0 10px',
-    /** Height of the nav bar in px for overlay positioning (must match LAYOUT.nav.height) */
-    heightPx: 40,
     /** Gap between nav tabs and between overlays and nav bar (same value for visual consistency) */
     gapPx: 10,
-    zIndex: 1000,
   },
-  /** Desktop: cap scroll this many px before bottom (logo sits in overscroll-reveal zone) */
-  scrollClampOffsetPx: 80,
-  /** Project overlay: side padding (mobile), insets (desktop), aspect ratio */
+  /** Mobile work-feed side inset */
   projectOverlay: {
     sidePaddingPx: 20,
-    insetRightPx: 20,
-    insetBottomPx: 10,
-    /** Slide offset for mobile overlay/dropdown translateY (e.g. calc(100% + 20px)) */
-    slideOffsetPx: 20,
-    /** Desktop overlay slide-off offset (e.g. translateX calc(-100% - 24px)) */
-    slideOffsetXPx: 24,
-    minWidthPx: 240,
-    /** Scroll fade mask size in px (top/bottom gradient) */
-    scrollFadePx: 10,
-    aspectRatio: 625 / 710,
   },
   content: {
-    padding: '10px 10px 0 10px',
     /** Desktop page inset. The nav stays 20px so it sits inside the media. */
     sideInsetPx: 10,
-    paddingMobile: '0 10px 0 10px',
     paddingBottomMobile: '80px',
-  },
-  hero: {
-    height: {
-      mobile: '300px',
-      desktop: '600px',
-    },
   },
   grid: {
     gap: '10px',
-    gapSmall: '5px',
-    gapMedium: '16px',
-    gapLarge: '24px',
-  },
-  footer: {
-    /** Mobile footer logo section padding (top, bottom) */
-    mobileLogoPadding: '48px 0 56px',
   },
 } as const;

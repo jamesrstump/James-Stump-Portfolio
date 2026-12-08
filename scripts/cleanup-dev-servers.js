@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 
 /**
- * Cleanup script to kill any existing Vite dev servers on ports 5173 and 5174
- * This prevents port conflicts when starting a new dev server
+ * Cleanup script to kill any existing dev server on port 5173.
+ * npm run dev leaves a busy port alone. This runs only from npm run dev:clean.
  */
 
 import { execSync } from 'child_process';
 
-const ports = [5173, 5174];
+const ports = [5173];
 
 console.log('🧹 Cleaning up old dev servers...');
 
@@ -38,9 +38,9 @@ function killProcessesOnPort(port) {
         });
       }
       
-      // Also kill any vite processes running on these specific ports
+      // Also kill any vite process whose command line names this port
       try {
-        execSync(`pkill -f "vite.*517[34]" 2>/dev/null || true`, { stdio: 'ignore' });
+        execSync(`pkill -f "vite.*5173" 2>/dev/null || true`, { stdio: 'ignore' });
       } catch (e) {
         // pkill might not be available or no processes found
       }

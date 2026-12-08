@@ -1,6 +1,6 @@
 # Work Page Videos (P0)
 
-Video assets for the work page are organized by project code (P001–P008). All imports are centralized in `src/constants/assets.ts`.
+Video assets for the work page are organized by project code (P001–P005, P007, P008). All imports are centralized in `src/constants/assets.ts`.
 
 ## Folder structure
 
@@ -16,7 +16,6 @@ P0/
 ├── P003/          # Chromebook
 ├── P004/          # Chromebook Gaming
 ├── P005/          # Polk Audio
-├── P006/          # Bowers & Wilkins (assets kept; hidden from feed for launch)
 ├── P007/          # Gemini Retail (static images in jpeg/ only)
 ├── P008/          # Googlebook (mp4 hero + row 3 right; jpeg stills for the other tiles)
 └── selected-work/ # Docs only (legacy)
@@ -38,7 +37,6 @@ P0/
 | P003  | chromebook           | Hero (01) + left/right (02, 03) |
 | P004  | chromebookGaming     | Hero (01) + left/right (02, 03); split tiles are physical copies of P003-02/03 |
 | P005  | selectedWork         | Polk Audio section (01, 01M, 02, 03) |
-| P006  | bowersWilkins        | Hero + left video + right image; **hidden from work feed for launch** |
 | P007  | geminiRetail         | Static hero (01/01M) + static left (02) + static right (03); feed position is directly under Googlebook |
 | P008  | googlebook           | MP4 hero (01/01M) + static row 2 (02, 03) + static left / MP4 right on row 3 (04, 05); WebM/poster TBD; feed position is directly under Gemini |
 

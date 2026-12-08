@@ -9,9 +9,5 @@ export default defineConfig({
     hmr: {
       overlay: true, // Show errors in browser overlay
     },
-    watch: {
-      usePolling: true, // Enable polling for better file watching reliability
-      interval: 300, // Check for changes every 300ms
-    },
   },
 })

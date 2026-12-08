@@ -13,12 +13,6 @@ export interface NavTabProps {
   variant: 'desktop' | 'mobile';
   width?: string;
   flex?: number;
-  children?: React.ReactNode;
-  buttonRef?: React.RefObject<HTMLButtonElement | null>;
-  minHeight?: string;
-  justifyContent?: 'flex-start' | 'center';
-  /** When true, label always uses secondary color (e.g. Contact tab) */
-  labelAlwaysSecondary?: boolean;
   /** Which tab in the row — controls outer corner rounding */
   position?: NavSectionPosition;
 }
@@ -33,11 +27,6 @@ export const NavTab: React.FC<NavTabProps> = ({
   variant,
   width,
   flex,
-  children,
-  buttonRef,
-  minHeight,
-  justifyContent = 'center',
-  labelAlwaysSecondary = false,
   position = 'middle',
 }) => {
   const baseStyle: React.CSSProperties = {
@@ -56,32 +45,24 @@ export const NavTab: React.FC<NavTabProps> = ({
     transition: TRANSITIONS.fast,
     textAlign: variant === 'desktop' ? 'left' : 'center',
     display: 'flex',
-    flexDirection: children ? 'column' : 'row',
-    alignItems: variant === 'desktop' ? (children ? 'flex-start' : 'center') : 'center',
-    justifyContent: variant === 'desktop' && !children ? 'flex-start' : (children ? justifyContent : 'center'),
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: variant === 'desktop' ? 'flex-start' : 'center',
+    height: LAYOUT.nav.height,
     ...(width && { width }),
     ...(flex !== undefined && { flex }),
-    ...(variant === 'desktop' && !children && {
-      height: LAYOUT.nav.height,
+    ...(variant === 'desktop' && {
       overflow: 'hidden' as const,
       minWidth: 0,
     }),
-    ...(variant === 'desktop' && children && { minHeight: minHeight ?? LAYOUT.nav.height }),
-    ...(variant === 'mobile' && { height: LAYOUT.nav.height }),
-    ...(minHeight && { minHeight }),
-    ...(children && { overflow: 'hidden' as const }),
   };
 
-  const labelColor = labelAlwaysSecondary
-    ? COLORS.text.secondary
-    : (isActive ? COLORS.text.primary : COLORS.text.secondary);
   const labelStyle: React.CSSProperties = {
     fontSize: TYPOGRAPHY.fontSize.base,
     fontWeight: TYPOGRAPHY.fontWeight.normal,
-    color: labelColor,
+    color: isActive ? COLORS.text.primary : COLORS.text.secondary,
     letterSpacing: TYPOGRAPHY.letterSpacing.base,
-    ...(variant === 'mobile' && { lineHeight: 1 }),
-    ...(variant === 'desktop' && !children && { lineHeight: 1 }),
+    lineHeight: 1,
     ...(variant === 'desktop' && {
       marginLeft: LAYOUT.nav.labelInsetLeft,
       flex: 1,
@@ -93,29 +74,13 @@ export const NavTab: React.FC<NavTabProps> = ({
   return (
     <button
       type="button"
-      ref={buttonRef}
+      aria-current={isActive ? 'page' : undefined}
       onClick={onClick}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       style={baseStyle}
     >
-      {children ? (
-        <>
-          <div
-            style={{
-              flexShrink: 0,
-              minHeight: '20px',
-              display: 'flex',
-              alignItems: 'center',
-            }}
-          >
-            <span style={labelStyle}>{label}</span>
-          </div>
-          {children}
-        </>
-      ) : (
-        <span style={labelStyle}>{label}</span>
-      )}
+      <span style={labelStyle}>{label}</span>
     </button>
   );
 };
